@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sub-3:15 Final 3 Weeks & KM Pacing Guide | 2026 BMW Dallas Marathon</title>
+<title>BMW Dallas Marathon (Dec 13, 2026) — Corral B, Hüma Fueling & 0.5 KM Pacing Guide</title>
 <style>
   :root {
     --bg-primary: #0a0f1d;
@@ -35,11 +35,10 @@
   }
 
   .container {
-    max-width: 1240px;
+    max-width: 1280px;
     margin: 0 auto;
   }
 
-  /* Header */
   .header {
     background: var(--bg-secondary);
     border: 1px solid var(--border);
@@ -54,7 +53,7 @@
   }
 
   .header h1 {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     color: var(--accent-blue);
     margin-bottom: 4px;
   }
@@ -77,7 +76,7 @@
     border-radius: 999px;
     font-size: 0.74rem;
     font-weight: 600;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
   }
 
   .badge.blue { color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.4); }
@@ -86,7 +85,6 @@
   .badge.emerald { color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
   .badge.purple { color: var(--accent-purple); border: 1px solid rgba(192, 132, 252, 0.4); }
 
-  /* Top View Tabs */
   .view-tabs {
     display: flex;
     gap: 8px;
@@ -116,14 +114,12 @@
     border-color: var(--accent-blue);
   }
 
-  /* Panels */
   .panel { display: none; }
   .panel.active { display: block; }
 
-  /* Week & Day Selectors */
   .week-selector {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
     margin-bottom: 12px;
   }
@@ -148,7 +144,7 @@
   }
 
   .week-btn .wk-title {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     font-weight: 700;
     color: var(--accent-blue);
   }
@@ -186,12 +182,8 @@
   }
 
   .day-btn.active .day-meta {
-    color: rgba(10, 15, 29, 0.85);
+    color: rgba(10, 15, 29, 0.88);
     font-weight: 600;
-  }
-
-  .day-btn.completed-day {
-    border-color: rgba(52, 211, 153, 0.55);
   }
 
   .day-btn.race-day { border-color: var(--accent-rose); }
@@ -210,7 +202,6 @@
     text-overflow: ellipsis;
   }
 
-  /* Cards & Summaries */
   .card {
     background: var(--bg-secondary);
     border: 1px solid var(--border);
@@ -228,7 +219,7 @@
     margin-bottom: 16px;
   }
 
-  .day-header h2 { font-size: 1.32rem; color: var(--text-primary); }
+  .day-header h2 { font-size: 1.3rem; color: var(--text-primary); }
   .day-header .subtitle { color: var(--text-muted); font-size: 0.88rem; margin-top: 2px; }
 
   .day-summary {
@@ -250,7 +241,7 @@
     margin-bottom: 4px;
   }
 
-  .metric-val { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+  .metric-val { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
   .metric-val.blue { color: var(--accent-blue); }
   .metric-val.emerald { color: var(--accent-emerald); }
   .metric-val.amber { color: var(--accent-amber); }
@@ -275,7 +266,6 @@
   }
   .guardrail-box.emerald-box strong { color: var(--accent-emerald); }
 
-  /* Timeline */
   .timeline {
     position: relative;
     border-left: 2px solid var(--border);
@@ -339,38 +329,39 @@
 
   .entry-body { font-size: 0.87rem; color: var(--text-secondary); }
 
-  /* Tables */
-  .table-wrap { overflow-x: auto; }
+  .table-wrap { overflow-x: auto; max-height: 700px; overflow-y: auto; }
+  .panel:not(#panel-halfkm) .table-wrap { max-height: none; overflow-y: visible; }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85rem;
+    font-size: 0.83rem;
   }
 
   th, td {
     text-align: left;
-    padding: 10px 11px;
+    padding: 9px 10px;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
   }
 
   th {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--text-muted);
     background: var(--bg-tertiary);
     position: sticky;
     top: 0;
+    z-index: 2;
   }
 
   tr.clickable { cursor: pointer; transition: background 0.12s ease; }
   tr.clickable:hover { background: rgba(56, 189, 248, 0.08); }
-  tr.race-row { background: rgba(244, 63, 94, 0.1); }
-  tr.milestone-row { background: rgba(56, 189, 248, 0.08); }
-  tr.split-row { background: rgba(251, 191, 36, 0.13); border-top: 1px solid rgba(251, 191, 36, 0.45); border-bottom: 1px solid rgba(251, 191, 36, 0.45); }
-  tr.half-row { background: rgba(52, 211, 153, 0.12); }
+  tr.race-row { background: rgba(244, 63, 94, 0.12); }
+  tr.fuel-row { background: rgba(52, 211, 153, 0.1); }
+  tr.station-row { background: rgba(56, 189, 248, 0.07); }
+  tr.climb-row { background: rgba(251, 191, 36, 0.1); }
 
   tr.week-divider td {
     background: var(--bg-tertiary);
@@ -386,17 +377,15 @@
     display: inline-block;
     padding: 2px 8px;
     border-radius: 999px;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 700;
     white-space: nowrap;
   }
-  .p-anchor { background: rgba(192, 132, 252, 0.18); color: var(--accent-purple); }
-  .p-split { background: rgba(251, 191, 36, 0.22); color: var(--accent-amber); }
+  .p-restraint { background: rgba(192, 132, 252, 0.18); color: var(--accent-purple); }
   .p-cruise { background: rgba(56, 189, 248, 0.18); color: var(--accent-blue); }
-  .p-climb { background: rgba(244, 63, 94, 0.18); color: var(--accent-rose); }
+  .p-climb { background: rgba(244, 63, 94, 0.2); color: var(--accent-rose); }
   .p-kick { background: rgba(52, 211, 153, 0.2); color: var(--accent-emerald); }
 
-  /* Filter Pills for KM table */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
@@ -421,7 +410,6 @@
     border-color: var(--accent-emerald);
   }
 
-  /* Reference Grid */
   .ref-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -458,38 +446,38 @@
 <div class="container">
   <div class="header">
     <div>
-      <h1>Sub-3:15 Final 3 Weeks &amp; KM Race Blueprint</h1>
-      <p>Nov 23 – Dec 13, 2026 &middot; 2026 BMW Dallas Marathon &middot; Corral B (8:10 AM Wave) &middot; Target: <strong>3:14:03</strong> (&le; 3:14:59)</p>
+      <h1>2026 BMW Dallas Marathon — Corral B, Hüma Fueling &amp; 0.5 KM Guide</h1>
+      <p>Nov 30 – Dec 13, 2026 &middot; Corral B: Closes <strong>8:00 AM</strong>, Starts <strong>8:10 AM CST</strong> &middot; Target: <strong>3:14:00</strong> (4:35.2/km | 7:22.7/mi)</p>
       <div class="badges">
-        <span class="badge emerald">Nov 26 Completed: 8.01 km (4.98 mi) in 32:36 (4:04/km)</span>
-        <span class="badge purple">km 1–11: Ride 1:40 Half Pacer (4:44/km)</span>
-        <span class="badge amber">km 12 (Greenville &rarr; Richmond): Half Split &amp; Ramp</span>
-        <span class="badge rose">Dec 13: Corral B 8:10 AM &middot; Negative Split 1:38:07 / 1:35:56</span>
+        <span class="badge blue">42-yr M · 5'5" (165 cm) · 160 lb (72.6 kg)</span>
+        <span class="badge emerald">Hüma Chia Gels (~24–25g CHO) · ~20 Pouches Available</span>
+        <span class="badge purple">2 Caffeinated (Chocolate, Raspberries) + 3 Decaf</span>
+        <span class="badge rose">Dec 13, 2026 · 843 ft (257 m) Gain · ~47–49°F (8–9°C)</span>
       </div>
     </div>
 
     <div class="view-tabs">
-      <button class="tab-btn active" onclick="switchPanel('daily', this)">Daily Plan</button>
-      <button class="tab-btn" onclick="switchPanel('overview', this)">21-Day Overview</button>
-      <button class="tab-btn" onclick="switchPanel('kmpacing', this)">KM-by-KM Pacing Guide</button>
-      <button class="tab-btn" onclick="switchPanel('reference', this)">Paces &amp; Anti-Bonk Rules</button>
+      <button class="tab-btn active" onclick="switchPanel('daily', this)">14-Day Plan</button>
+      <button class="tab-btn" onclick="switchPanel('overview', this)">14-Day Overview</button>
+      <button class="tab-btn" onclick="switchPanel('halfkm', this)">0.5 KM Pacing &amp; Hüma Fuel</button>
+      <button class="tab-btn" onclick="switchPanel('reference', this)">Assessment &amp; Fuel Rules</button>
     </div>
   </div>
 
-  <!-- PANEL 1: DAILY PLAN -->
+  <!-- PANEL 1: 14-DAY PLAN -->
   <div id="panel-daily" class="panel active">
     <div class="week-selector" id="weekSelector"></div>
     <div class="day-selector" id="daySelector"></div>
     <div id="dayDetail"></div>
   </div>
 
-  <!-- PANEL 2: 21-DAY OVERVIEW -->
+  <!-- PANEL 2: 14-DAY OVERVIEW -->
   <div id="panel-overview" class="panel">
     <div class="card">
       <div class="day-header">
         <div>
-          <h2>Full 21-Day Schedule (Nov 23 – Dec 13, 2026)</h2>
-          <p class="subtitle">Updated with your Nov 26 Turkey Trot 8K result (32:36) and evidence-based taper volume reduction (40–60% drop). Click any row for full timeline.</p>
+          <h2>Complete 14-Day Schedule (Mon, Nov 30 – Sun, Dec 13, 2026)</h2>
+          <p class="subtitle">All Fort Worth runs finish on or before local sunset (5:22–5:24 PM CST). Click any row to open its full timeline.</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -499,7 +487,7 @@
               <th>Date</th>
               <th>Workout — km (mi)</th>
               <th>Target Pace — min/km (min/mi)</th>
-              <th>Focus &amp; Guardrails</th>
+              <th>Finish Window / Sunset Rule &amp; Focus</th>
             </tr>
           </thead>
           <tbody id="overviewBody"></tbody>
@@ -508,160 +496,98 @@
     </div>
   </div>
 
-  <!-- PANEL 3: KM-BY-KM PACING GUIDE -->
-  <div id="panel-kmpacing" class="panel">
+  <!-- PANEL 3: 0.5 KM PACING & HUMA FUEL -->
+  <div id="panel-halfkm" class="panel">
     <div class="card">
       <div class="day-header">
         <div>
-          <h2>2026 BMW Dallas Marathon &mdash; KM-by-KM Race Execution Guide</h2>
-          <p class="subtitle">Mapped directly to the official 2026 BMW Dallas Marathon course map &amp; elevation profile (Corral B, 8:10 AM start, Runna 1 km / 0.5 km audio cues).</p>
+          <h2>0.5 KM by 0.5 KM Race Pacing, Hydration Stations &amp; Hüma Gel Plan (Dec 13, 2026)</h2>
+          <p class="subtitle">Corral B closes 8:00 AM, starts 8:10 AM CST &middot; Target finish: 3:14:00 (11:24 AM CST) &middot; ~60 g carbs/hr with Hüma Chia Energy Gels + water at hydration stations.</p>
         </div>
       </div>
 
       <div class="day-summary">
         <div>
-          <div class="metric-label">Projected Chip Finish</div>
-          <div class="metric-val emerald">3:14:03 (56s buffer &le; 3:14:59)</div>
+          <div class="metric-label">Target Finish Time</div>
+          <div class="metric-val emerald">3:14:00 (4:35.2/km | 7:22.7/mi)</div>
         </div>
         <div>
-          <div class="metric-label">km 1–11 (Miles 1–6.8): 1:40 Half Pacer</div>
-          <div class="metric-val purple">4:44/km (7:38/mi) &middot; 52:05 at 11K</div>
+          <div class="metric-label">Corral B Staging &amp; Start</div>
+          <div class="metric-val purple">In by 8:00 AM · Gun at 8:10 AM CST</div>
         </div>
         <div>
-          <div class="metric-label">Half Split (21.1 km / 13.1 mi)</div>
-          <div class="metric-val blue">1:38:07 (4:39.0/km avg)</div>
+          <div class="metric-label">Hüma Gel Budget (~60 g CHO/hr)</div>
+          <div class="metric-val blue">6–7 Pouches Race Day (of ~20 Total)</div>
         </div>
         <div>
-          <div class="metric-label">Second Half (21.1 km &rarr; 42.2 km)</div>
-          <div class="metric-val rose">1:35:56 (4:32.8/km avg &middot; -2:11 neg split)</div>
+          <div class="metric-label">Caffeine Timing (25 mg per pouch)</div>
+          <div class="metric-val rose">Stn 10 (Raspberries) &amp; Stn 12 (Chocolate)</div>
         </div>
       </div>
 
       <div class="guardrail-box emerald-box">
-        <strong>How the 1:40 Half Pacer + Split Strategy Works on the Official Dallas Course:</strong> From the start on Young/Marilla through Downtown, Turtle Creek, Fitzhugh, Cole, and Monticello up to the course high point (~580 ft at Mile 7 / km 11 on Greenville Ave), the Half Marathon and Full Marathon share the exact same roads. Tuck right behind the <strong>1:40 Half Marathon Pacer (4:44/km / 7:38/mi)</strong> in Corral B so you do not burn glycogen climbing to 580 ft. Just past Mile 7 (~km 12.1), the Half Marathon continues straight down Greenville/Ross while the Marathon turns <strong>LEFT onto Richmond Ave</strong>. That turn is your clean release cue: smoothly drop to <strong>4:31–4:34/km (7:16–7:21/mi)</strong> down Richmond/Gaston into White Rock Lake, run effort-controlled up the Mile 19–21 Gaston/Abrams climb (km 29–33), and close strong down Ross Ave to City Hall.
+        <strong>Corral B &amp; Hüma Gel Execution Logic:</strong> Corral B closes at <strong>8:00 AM</strong> and starts at <strong>8:10 AM CST</strong> (with a 3:15 pacer option if present in your corral, or self-paced restraint). Use <strong>caffeine-free Hüma gels</strong> (Mangoes, Blueberries, or Apples &amp; Cinnamon; ~24–25 g carbs, 0 mg caffeine) at <strong>Stations 2, 4, 6, and 8</strong>, then take your <strong>caffeinated Hüma gels</strong> (25 mg caffeine each) at <strong>Station 10 (Raspberries)</strong> and <strong>Station 12 (Chocolate, Mile 18.6 / 29.9 km)</strong> right ahead of the Mile 18–20 (~29.0–32.2 km) lake-exit climb, with an <strong>optional caffeine-free Hüma gel at Station 15</strong> (Mile 23.2 / 37.3 km). Wash every gel down with plain water.
       </div>
 
-      <div class="filter-bar" id="kmFilterBar">
-        <button class="filter-btn active" onclick="filterKmTable('all', this)">All 42 Kilometers</button>
-        <button class="filter-btn" onclick="filterKmTable('anchor', this)">km 1–11: 1:40 Half Pacer</button>
-        <button class="filter-btn" onclick="filterKmTable('split', this)">km 12–15: Half Split &amp; Descent</button>
-        <button class="filter-btn" onclick="filterKmTable('lake', this)">km 16–28: White Rock Cruise</button>
-        <button class="filter-btn" onclick="filterKmTable('climb', this)">km 29–33: Gaston Climb Defense</button>
-        <button class="filter-btn" onclick="filterKmTable('kick', this)">km 34–42.2: Ross Ave Surge &amp; Kick</button>
-        <button class="filter-btn" onclick="filterKmTable('milestones', this)">5K Mats &amp; Fuel Checkpoints Only</button>
+      <div class="filter-bar" id="halfKmFilterBar">
+        <button class="filter-btn active" onclick="filterHalfKm('all', this)">All 85 Half-KM Segments (0.0–42.195 km)</button>
+        <button class="filter-btn" onclick="filterHalfKm('gels', this)">Hüma Gel Stations Only</button>
+        <button class="filter-btn" onclick="filterHalfKm('stations', this)">All 16 Hydration Stations</button>
+        <button class="filter-btn" onclick="filterHalfKm('climb', this)">White Rock Exit Climb (km 29.0–32.5)</button>
+        <button class="filter-btn" onclick="filterHalfKm('close', this)">Final Push (km 33.5–42.195)</button>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>KM (Mile)</th>
+              <th>Segment KM (MI)</th>
+              <th>Cum. Dist KM (MI)</th>
               <th>Phase</th>
-              <th>Exact Course Street / Landmark</th>
-              <th>Elevation &amp; Terrain</th>
-              <th>Target Split /km (/mi)</th>
-              <th>Cum. Chip Time</th>
-              <th>Execution &amp; Fueling Cue</th>
+              <th>Seg. Pace /km (/mi)</th>
+              <th>Cum. Time</th>
+              <th>Est. Clock (8:10 AM Start)</th>
+              <th>Hydration Station &amp; Hüma Gel Action</th>
             </tr>
           </thead>
-          <tbody id="kmTableBody"></tbody>
+          <tbody id="halfKmBody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- PANEL 4: PACES & ANTI-BONK RULES -->
+  <!-- PANEL 4: ASSESSMENT & FUEL RULES -->
   <div id="panel-reference" class="panel">
     <div class="ref-grid">
       <div class="card ref-card">
-        <h3>Calibrated Pace Zones (Post-32:36 8K)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Zone</th>
-                <th>min/km</th>
-                <th>(min/mi)</th>
-                <th>Role in Final 17 Days &amp; Race</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Easy / Recovery</strong></td>
-                <td>5:25–5:55</td>
-                <td>(8:43–9:31)</td>
-                <td>Strictly conversational taper runs; keeps HR low</td>
-              </tr>
-              <tr>
-                <td><strong>Aerobic Steady</strong></td>
-                <td>5:05–5:20</td>
-                <td>(8:11–8:35)</td>
-                <td>Controlled aerobic flow</td>
-              </tr>
-              <tr>
-                <td><strong>1:40 Half Pacer (km 1–11)</strong></td>
-                <td>4:43–4:45</td>
-                <td>(7:35–7:39)</td>
-                <td>Corral B opening anchor up Highland Park climb</td>
-              </tr>
-              <tr>
-                <td><strong>Sub-3:15 Avg Cutoff</strong></td>
-                <td>4:37.3</td>
-                <td>(7:26.2)</td>
-                <td>Exact 42.195 km average for 3:14:59</td>
-              </tr>
-              <tr>
-                <td><strong>Post-Split Cruise (km 13–28)</strong></td>
-                <td>4:32–4:34</td>
-                <td>(7:18–7:21)</td>
-                <td>Flat White Rock Lake rhythm after Half split</td>
-              </tr>
-              <tr>
-                <td><strong>Downtown Finish (km 34–42.2)</strong></td>
-                <td>4:29–4:32</td>
-                <td>(7:13–7:18)</td>
-                <td>Net downhill Ross Ave negative-split close</td>
-              </tr>
-              <tr>
-                <td><strong>Half Marathon / Threshold</strong></td>
-                <td>4:15–4:20</td>
-                <td>(6:50–6:58)</td>
-                <td>Dec 7 race-week 1200m rhythm reps</td>
-              </tr>
-              <tr>
-                <td><strong>8K Proven Result (Nov 26)</strong></td>
-                <td>4:04</td>
-                <td>(6:33)</td>
-                <td>32:36 controlled above-threshold tune-up</td>
-              </tr>
-              <tr>
-                <td><strong>5K Strides / 400m Reps</strong></td>
-                <td>3:53–3:58</td>
-                <td>(6:15–6:23)</td>
-                <td>Short neuromuscular pop (never strained)</td>
-              </tr>
-            </tbody>
-          </table>
+        <h3>Objective Fitness &amp; Race-Day Assessment</h3>
+        <div class="strategy-item">
+          <div class="strategy-title">1. What Your Strava Log Proves (Strengths)</div>
+          <div class="strategy-text">You have real race speed and ~2.5–3 hour endurance: <strong>26.54 mi (42.71 km) in 3h 18m 46s (7:30/mi | 4:40/km)</strong> on Feb 23, 2025; <strong>26.45 mi (42.57 km) in 3h 24m 24s (7:44/mi | 4:48/km)</strong> on Mar 1, 2026; <strong>26.41 mi (42.50 km) in 3h 21m 11s (7:40/mi | 4:46/km)</strong> on Apr 25, 2026; <strong>13.22 mi (21.28 km) in ~1:31 (6:54/mi | 4:17/km)</strong> on Nov 8, 2026; <strong>20.09 mi (32.33 km) in 2h 52m 46s (8:36/mi | 5:21/km)</strong> on Nov 16, 2026; <strong>13.23 mi (21.29 km) in 1h 41m (7:42/mi | 4:47/km)</strong> on Nov 22, 2026; and <strong>4.97 mi (8.00 km) in 32:37 (6:33/mi | 4:04/km)</strong> on Nov 26, 2026.</div>
+        </div>
+        <div class="strategy-item">
+          <div class="strategy-title">2. What Limits 3:14:00 (7:23/mi | 4:35/km)</div>
+          <div class="strategy-text">Your 2026 marathons ran 3:21:11 and 3:24:24, weekly volume in fall 2026 generally sat around ~20–41 mi (~32–66 km) with recent dips, you carry <strong>160 lb (72.6 kg) at 5'5" (165 cm)</strong> over <strong>843 ft (257 m)</strong> of climbing mostly after flat Trinity Trails training, your Nov 30 run (12.49 mi / 20.10 km in 1:39:18, 7:57/mi / 4:56/km) showed a late fade after climbing/traffic while fasted on plain water in daily trainers, and second-hand plated shoes have unverified foam wear.</div>
+        </div>
+        <div class="strategy-item">
+          <div class="strategy-title">3. Realistic Forecast &amp; Confidence Interval</div>
+          <div class="strategy-text">With slowing on hills, <strong>~60 g carbs/hr</strong> via Hüma gels, and <strong>second-hand plated shoes</strong>, realistic sub-3:14:00 probability is <strong>~42% (95% CI: 30% – 54%)</strong>, with a most likely finish window of <strong>~3:15:30 – 3:19:00</strong> (~7:27–7:35/mi | ~4:38–4:43/km) and <strong>3:14:00</strong> achievable if carbs settle cleanly, shoes still snap, and you avoid redlining climbs.</div>
         </div>
       </div>
 
       <div class="card ref-card">
-        <h3>Masters (40+) Anti-Bonk &amp; Taper Rules</h3>
+        <h3>Hüma Gel Allocation (~20 Pouches), Aid Stations &amp; Sunset Rules</h3>
         <div class="strategy-item">
-          <div class="strategy-title">1. Why Riding the 1:40 Half Pacer (km 1–11) Prevents the Mile 20 Bonk</div>
-          <div class="strategy-text">Data from 78,912 marathon finishers shows opening &gt;5% faster than average increases bonking from <strong>1.5% to 26.6%</strong>. Because $\dot{V}\text{O}_{2\max}$ narrows slightly in your 40s while fuel economy stays high, climbing from ~420 ft to ~580 ft in Miles 1–7 at <strong>4:44/km</strong> instead of surging keeps you safely below lactate threshold, saving liver and muscle glycogen for Miles 19–26.</div>
+          <div class="strategy-title">4. How to Allocate Your ~20 Hüma Pouches</div>
+          <div class="strategy-text">Keep <strong>6–7 pouches</strong> reserved strictly for <strong>Dec 13 race day</strong> (4 caffeine-free: Mangoes, Blueberries, or Apples &amp; Cinnamon; 2 caffeinated at 25 mg each: Raspberries &amp; Chocolate; plus 1 optional caffeine-free pouch for Station 15). Use <strong>2–3 pouches</strong> across taper rehearsals (Dec 3 &amp; Dec 5) so your gut tests Hüma's chia/fruit formula at goal effort, leaving <strong>~10–12 pouches</strong> as buffer/post-taper stock.</div>
         </div>
         <div class="strategy-item">
-          <div class="strategy-title">2. Never Chase the 3:15 Pacer in Corral A</div>
-          <div class="strategy-text">Corral A starts at <strong>8:00 AM</strong> and Corral B starts at <strong>8:10 AM</strong>. Confirm exact pacer corrals at the Expo on Friday Dec 11, but never sprint early to bridge a 10-minute wave gap—your chip time starts when you cross the mat at 8:10 AM.</div>
+          <div class="strategy-title">5. Exact Gel + Water Aid Station Schedule (~60 g CHO/hr)</div>
+          <div class="strategy-text">Each of the <strong>16 hydration stations</strong> (Mile 2.1 / 3.4 km to Mile 24.6 / 39.6 km) provides water and Gatorade Endurance Formula. Take a Hüma gel (~24–25 g carbs) + plain water at <strong>Station 2 (Mi 4.2 | 6.8 km, decaf)</strong>, <strong>Station 4 (Mi 7.3 | 11.7 km, decaf)</strong>, <strong>Station 6 (Mi 9.3 | 15.0 km, decaf)</strong>, <strong>Station 8 (Mi 12.5 | 20.1 km, decaf)</strong>, <strong>Station 10 (Mi 15.3 | 24.6 km, Raspberries 25 mg caf)</strong>, <strong>Station 12 (Mi 18.6 | 29.9 km, Chocolate 25 mg caf)</strong>, and optional <strong>Station 15 (Mi 23.2 | 37.3 km, decaf)</strong>.</div>
         </div>
         <div class="strategy-item">
-          <div class="strategy-title">3. Exogenous Fueling: 65–80 g Carbs/Hr + Sodium</div>
-          <div class="strategy-text">Take <strong>1 Gu gel (~22–25g carbs) 15 min pre-gun (7:55 AM)</strong>, then take <strong>1 Gu gel every ~6 km (approx. km 6, 12, 18, 24, 30, 35)</strong> washed down with water at aid stations. Take caffeinated Gu gels at <strong>km 24 and km 30</strong> right before the Gaston/Abrams climb.</div>
-        </div>
-        <div class="strategy-item">
-          <div class="strategy-title">4. Taper Discipline &amp; Daily Supplement Stack</div>
-          <div class="strategy-text">After today's 32:36 8K, your fitness is built. Cut weekly volume by 40–60% over the next 16 days and stop all lower-body strength work after Dec 6. Maintain <strong>140g protein/day</strong>, <strong>5g creatine</strong> through Dec 12, 2 softgels NOW Omega-3 w/ dinner, <strong>355 mL (12 oz)</strong> Tart Cherry (separated from iron-rich meals), and <strong>200mg Magnesium Bisglycinate</strong> at 9:00 PM.</div>
+          <div class="strategy-title">6. Fort Worth Sunset &amp; Corral B Timing Rules</div>
+          <div class="strategy-text">All Fort Worth runs finish <strong>at or before local sunset</strong> (5:22 PM CST early Dec; 5:23 PM CST Dec 7–12; 5:24 PM CST Dec 13). On Dec 13 in Dallas, Corral B closes at <strong>8:00 AM CST</strong> and starts at <strong>8:10 AM CST</strong> (with a 6.5-hour overall course limit).</div>
         </div>
       </div>
     </div>
@@ -669,404 +595,453 @@
 </div>
 
 <script>
-const kmSplits = [
-  { km: 1,  mi: "0.62", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Young St → Riverfront Blvd", terrain: "Flat (~420 ft) · Corral B Start (8:10 AM)", paceKm: "4:45", paceMi: "7:39", cum: "0:04:45", cue: "Controlled Corral B start; locate 1:40 Half Pacer flag/singlet ahead." },
-  { km: 2,  mi: "1.24", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Riverfront → Continental → Houston", terrain: "Flat (~425 ft) · Settling into pack", paceKm: "4:44", paceMi: "7:37", cum: "0:09:29", cue: "Tuck behind 1:40 Half Pacer; let group block wind and restrain early adrenaline." },
-  { km: 3,  mi: "1.86", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Houston St → Cedar Springs Rd", terrain: "Gentle rise (~440 ft)", paceKm: "4:44", paceMi: "7:37", cum: "0:14:13", cue: "Conversational breathing; shoulders loose, cadence ~176–180 spm." },
-  { km: 4,  mi: "2.49", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Cedar Springs → Turtle Creek Blvd", terrain: "Rolling (~455 ft)", paceKm: "4:44", paceMi: "7:37", cum: "0:18:57", cue: "Smooth shaded rollers through Turtle Creek; drink water at aid station." },
-  { km: 5,  mi: "3.11", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Turtle Creek Blvd (5K Timing Mat)", terrain: "Rolling (~460 ft) · 5K Checkpoint", paceKm: "4:44", paceMi: "7:37", cum: "0:23:41", cue: "5K MAT (~23:41): Right on 1:40 Half schedule (~33s behind even 3:15 pace—intentional).", milestone: true },
-  { km: 6,  mi: "3.73", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Turtle Creek → Fitzhugh Ave", terrain: "Gradual climb begins (~475 ft)", paceKm: "4:45", paceMi: "7:39", cum: "0:28:26", cue: "FUEL #1: Take Gu Gel #1 + water (~28 min in) as Highland Park climb starts." },
-  { km: 7,  mi: "4.35", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Fitzhugh Ave → Cole Ave", terrain: "Steady climb (~510 ft)", paceKm: "4:45", paceMi: "7:39", cum: "0:33:11", cue: "Shorten stride slightly uphill; stay tucked with 1:40 Half group—do not surge." },
-  { km: 8,  mi: "4.97", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Cole Ave (Northbound)", terrain: "Sustained climb (~545 ft)", paceKm: "4:45", paceMi: "7:39", cum: "0:37:56", cue: "Keep HR/breathing below threshold; legs stay fresh while others overcook the hill." },
-  { km: 9,  mi: "5.59", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Cole Ave → Monticello Ave", terrain: "Approaching high point (~570 ft)", paceKm: "4:45", paceMi: "7:39", cum: "0:42:41", cue: "Turn right onto Monticello; cresting Highland Park." },
-  { km: 10, mi: "6.21", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Monticello → Greenville Ave (10K Mat)", terrain: "Course crest (~580 ft) · 10K Checkpoint", paceKm: "4:43", paceMi: "7:35", cum: "0:47:24", cue: "10K MAT (~47:24): High point reached (~580 ft). You are ~71s back of even 3:15 with fresh legs.", milestone: true },
-  { km: 11, mi: "6.84", phase: "anchor", phaseLabel: "1:40 Half Pacer", street: "Greenville Ave (Southbound)", terrain: "High plateau (~575 ft)", paceKm: "4:41", paceMi: "7:32", cum: "0:52:05", cue: "Final kilometer with 1:40 Half Pacer; prepare mentally for the course split ahead." },
-  { km: 12, mi: "7.46", phase: "split",  phaseLabel: "HALF SPLIT / RAMP", street: "Greenville Ave → LEFT onto Richmond Ave", terrain: "Slight drop (~565 ft) · HALF/FULL SPLIT", paceKm: "4:37", paceMi: "7:26", cum: "0:56:42", cue: "KEY MOVE: Half goes straight down Ross; you turn LEFT onto Richmond and smoothly step up to 4:33–4:37/km.", isSplit: true },
-  { km: 13, mi: "8.08", phase: "split",  phaseLabel: "Split & Descent", street: "Richmond Ave (Eastbound)", terrain: "Net downhill (~550 ft)", paceKm: "4:34", paceMi: "7:21", cum: "1:01:16", cue: "FUEL #2: Take Gu Gel #2 + water (~61 min). Settle into smooth sub-3:15 cruise." },
-  { km: 14, mi: "8.70", phase: "split",  phaseLabel: "Split & Descent", street: "Richmond Ave → Gaston Ave", terrain: "Net downhill (~520 ft)", paceKm: "4:32", paceMi: "7:18", cum: "1:05:48", cue: "Let gravity carry you down Gaston toward White Rock Lake without braking." },
-  { km: 15, mi: "9.32", phase: "split",  phaseLabel: "Split & Descent", street: "Gaston → White Rock / W Lawther (15K)", terrain: "Descent to lake (~485 ft) · 15K Checkpoint", paceKm: "4:31", paceMi: "7:16", cum: "1:10:19", cue: "15K MARK (~1:10:19): Entering White Rock Lake; already recovered ~21s of the opening hill cushion.", milestone: true },
-  { km: 16, mi: "9.94", phase: "lake",   phaseLabel: "White Rock Cruise", street: "W Lawther Dr (Entering West Shore)", terrain: "Flat lakeside (~470 ft)", paceKm: "4:33", paceMi: "7:20", cum: "1:14:52", cue: "Lock cruise metronome at 4:33/km; find a marathon runner/pack moving at ~4:33/km to share wind." },
-  { km: 17, mi: "10.56", phase: "lake",  phaseLabel: "White Rock Cruise", street: "W Lawther Dr (West Shore)", terrain: "Flat (~470 ft)", paceKm: "4:33", paceMi: "7:20", cum: "1:19:25", cue: "Steady aerobic rhythm; verify Runna 1 km audio alerts match effort." },
-  { km: 18, mi: "11.18", phase: "lake",  phaseLabel: "White Rock Cruise", street: "W Lawther Dr (Mid-West Shore)", terrain: "Flat (~475 ft)", paceKm: "4:33", paceMi: "7:20", cum: "1:23:58", cue: "FUEL #3: Take Gu Gel #3 + water (~84 min). Keep sodium/fluid intake steady." },
-  { km: 19, mi: "11.81", phase: "lake",  phaseLabel: "White Rock Cruise", street: "W Lawther → Dalgreen / Fisher", terrain: "Minor lakeside roller (~495 ft)", paceKm: "4:35", paceMi: "7:23", cum: "1:28:33", cue: "Relax over the small West Lawther roller; don't spike effort." },
-  { km: 20, mi: "12.43", phase: "lake",  phaseLabel: "White Rock Cruise", street: "W Lawther Dr (North End Approach, 20K)", terrain: "Flat/rolling (~485 ft) · 20K Checkpoint", paceKm: "4:34", paceMi: "7:21", cum: "1:33:07", cue: "20K MARK (~1:33:07): Smooth, controlled, strong aerobic posture.", milestone: true },
-  { km: 21, mi: "13.05", phase: "lake",  phaseLabel: "HALF MARATHON MAT", street: "North Tip of White Rock Lake (21.1K)", terrain: "Flat (~480 ft) · HALFWAY TIMING MAT", paceKm: "4:33", paceMi: "7:20", cum: "1:37:40", cue: "HALF MARATHON MAT: 1:38:07 at 21.0975 km! Need 1:36:52 in 2nd half (on pace for 3:14:03).", isHalf: true },
-  { km: 22, mi: "13.67", phase: "lake",  phaseLabel: "White Rock Cruise", street: "E Lawther Dr (Northeast Shore)", terrain: "Flat (~485 ft)", paceKm: "4:33", paceMi: "7:20", cum: "1:42:13", cue: "Cross onto East Lawther; stay patient—the real marathon starts at 30K." },
-  { km: 23, mi: "14.29", phase: "lake",  phaseLabel: "White Rock Cruise", street: "E Lawther Dr (Emerald Isle Loop Entry)", terrain: "Gentle roller (~500 ft)", paceKm: "4:34", paceMi: "7:21", cum: "1:46:47", cue: "Maintain cadence through the East Lawther neighborhood loop." },
-  { km: 24, mi: "14.91", phase: "lake",  phaseLabel: "White Rock Cruise", street: "E Lawther Loop (East Side)", terrain: "Rolling (~505 ft)", paceKm: "4:35", paceMi: "7:23", cum: "1:51:22", cue: "FUEL #4 (CAFFEINE): Take Caffeinated Gu Gel #4 + water (~111 min) to prime CNS for late miles." },
-  { km: 25, mi: "15.53", phase: "lake",  phaseLabel: "White Rock Cruise", street: "E Lawther Dr (25K Timing Mat)", terrain: "Drop back to shore (~480 ft) · 25K Checkpoint", paceKm: "4:33", paceMi: "7:20", cum: "1:55:55", cue: "25K MAT (~1:55:55): Banked ~20 seconds ahead of even 3:14:59 pace.", milestone: true },
-  { km: 26, mi: "16.16", phase: "lake",  phaseLabel: "White Rock Cruise", street: "E Lawther / White Rock Lake Trail", terrain: "Flat (~475 ft)", paceKm: "4:33", paceMi: "7:20", cum: "2:00:28", cue: "Cruising along the southeast shore; keep shoulders dropped and jaw relaxed." },
-  { km: 27, mi: "16.78", phase: "lake",  phaseLabel: "White Rock Cruise", street: "White Rock Lake Trail (Southeast Shore)", terrain: "Flat (~475 ft)", paceKm: "4:33", paceMi: "7:20", cum: "2:05:01", cue: "Prepare mentally for exiting the lake onto Winsted/Gaston." },
-  { km: 28, mi: "17.40", phase: "lake",  phaseLabel: "White Rock Cruise", street: "White Rock Lake Trail → Winsted Dr", terrain: "Flat (~475 ft)", paceKm: "4:33", paceMi: "7:20", cum: "2:09:34", cue: "Final flat kilometer before the Mile 19–21 climb out of the lake basin." },
-  { km: 29, mi: "18.02", phase: "climb", phaseLabel: "Gaston Climb Defense", street: "Winsted Dr → Gaston Ave", terrain: "Climb begins (~490 ft)", paceKm: "4:36", paceMi: "7:24", cum: "2:14:10", cue: "FUEL #5 (CAFFEINE): Take Caffeinated Gu Gel #5 + water (~134 min) right as Gaston climb starts." },
-  { km: 30, mi: "18.64", phase: "climb", phaseLabel: "Gaston Climb Defense", street: "Gaston Ave approaching Abrams (30K Mat)", terrain: "Steady climb (~520 ft) · 30K Checkpoint", paceKm: "4:38", paceMi: "7:27", cum: "2:18:48", cue: "30K MAT (~2:18:48): Run by effort uphill—accept 4:38–4:39/km rather than redlining quads.", milestone: true },
-  { km: 31, mi: "19.26", phase: "climb", phaseLabel: "Gaston Climb Defense", street: "Gaston Ave past Abrams Rd", terrain: "Sustained grade (~545 ft)", paceKm: "4:39", paceMi: "7:29", cum: "2:23:27", cue: "Quick, light steps; pump arms slightly to carry legs up the steepest section." },
-  { km: 32, mi: "19.88", phase: "climb", phaseLabel: "Gaston Climb Defense", street: "Gaston Ave → Greenville Ave", terrain: "Approaching second crest (~560 ft)", paceKm: "4:38", paceMi: "7:27", cum: "2:28:05", cue: "Almost at the top! You still hold a ~35-second cushion under 3:14:59." },
-  { km: 33, mi: "20.51", phase: "climb", phaseLabel: "Gaston Climb Defense", street: "Greenville Ave (Southbound)", terrain: "Crest (~565 ft) · Top of climb", paceKm: "4:35", paceMi: "7:23", cum: "2:32:40", cue: "Crested ~565 ft! From here to City Hall is net downhill—shift into racing gear." },
-  { km: 34, mi: "21.13", phase: "kick",  phaseLabel: "Ross Ave Surge", street: "Greenville Ave → Ross Ave", terrain: "Net downhill begins (~545 ft)", paceKm: "4:32", paceMi: "7:18", cum: "2:37:12", cue: "Turn onto Ross Ave; open stride naturally down the gradual grade." },
-  { km: 35, mi: "21.75", phase: "kick",  phaseLabel: "Ross Ave Surge", street: "Ross Ave (35K Timing Mat)", terrain: "Gentle downhill (~525 ft) · 35K Checkpoint", paceKm: "4:31", paceMi: "7:16", cum: "2:41:43", cue: "35K MAT (~2:41:43) + FUEL #6: Optional final Gu Gel #6 (or sips of water/electrolyte); 7.2 km left!", milestone: true },
-  { km: 36, mi: "22.37", phase: "kick",  phaseLabel: "Ross Ave Surge", street: "Ross Ave past Live Oak St", terrain: "Net drop (~505 ft)", paceKm: "4:31", paceMi: "7:16", cum: "2:46:14", cue: "Pass runners who went out too hot in Miles 1–7; stay locked on 4:30–4:31/km." },
-  { km: 37, mi: "22.99", phase: "kick",  phaseLabel: "Ross Ave Surge", street: "Ross Ave past Fitzhugh Ave", terrain: "Gradual descent (~490 ft)", paceKm: "4:30", paceMi: "7:15", cum: "2:50:44", cue: "5.2 km to go—every kilometer banks another 7 seconds under 3:14:59." },
-  { km: 38, mi: "23.61", phase: "kick",  phaseLabel: "Ross Ave Surge", street: "Ross Ave past Haskell Ave", terrain: "Net drop (~475 ft)", paceKm: "4:30", paceMi: "7:15", cum: "2:55:14", cue: "Keep cadence crisp; focus only on the runner 20 meters ahead of you." },
-  { km: 39, mi: "24.23", phase: "kick",  phaseLabel: "Ross Ave Surge", street: "Ross Ave → Field / San Jacinto", terrain: "Flat/slight drop (~455 ft)", paceKm: "4:30", paceMi: "7:15", cum: "2:59:44", cue: "Entering Downtown Dallas! Crowd energy builds—hold form." },
-  { km: 40, mi: "24.85", phase: "kick",  phaseLabel: "Final Kick", street: "Downtown Loop → Commerce St (40K Mat)", terrain: "Flat (~440 ft) · 40K Checkpoint", paceKm: "4:30", paceMi: "7:15", cum: "3:04:14", cue: "40K MAT (~3:04:14): Just 2.195 km (1.36 mi) left—you have 10:45 to break 3:14:59!", milestone: true },
-  { km: 41, mi: "25.48", phase: "kick",  phaseLabel: "Final Kick", street: "Commerce St → Ervay St", terrain: "Flat (~435 ft)", paceKm: "4:29", paceMi: "7:13", cum: "3:08:43", cue: "Final full kilometer—drive arms, stay tall, empty the tank." },
-  { km: 42, mi: "26.22", phase: "kick",  phaseLabel: "FINISH LINE", street: "Young / Marilla St → City Hall Finish (+195m)", terrain: "Flat (~430 ft) · 42.195 km Total", paceKm: "4:28", paceMi: "7:11", cum: "3:14:03", cue: "SUB-3:15 ACHIEVED (~3:14:03)! Cross the mat strong and stop your watch.", isFinish: true }
+const fwSunsets = {
+  "Nov 30": "5:23 PM CST",
+  "Dec 1":  "5:22 PM CST",
+  "Dec 2":  "5:22 PM CST",
+  "Dec 3":  "5:22 PM CST",
+  "Dec 4":  "5:22 PM CST",
+  "Dec 5":  "5:22 PM CST",
+  "Dec 6":  "5:22 PM CST",
+  "Dec 7":  "5:23 PM CST",
+  "Dec 8":  "5:23 PM CST",
+  "Dec 9":  "5:23 PM CST",
+  "Dec 10": "5:23 PM CST",
+  "Dec 11": "5:23 PM CST",
+  "Dec 12": "5:23 PM CST",
+  "Dec 13": "5:24 PM CST"
+};
+
+const aidStations = [
+  { num: 1,  mi: 2.1,  km: 3.4,  area: "West of downtown toward Victory Park" },
+  { num: 2,  mi: 4.2,  km: 6.8,  area: "Turtle Creek area" },
+  { num: 3,  mi: 5.7,  km: 9.2,  area: "Fitzhugh Ave & Cole Ave climb" },
+  { num: 4,  mi: 7.3,  km: 11.7, area: "Greenville Ave before half split" },
+  { num: 5,  mi: 8.9,  km: 14.3, area: "Richmond Ave toward Gaston Ave" },
+  { num: 6,  mi: 9.3,  km: 15.0, area: "Gaston Ave descent toward lake" },
+  { num: 7,  mi: 11.5, km: 18.5, area: "West side of White Rock Lake" },
+  { num: 8,  mi: 12.5, km: 20.1, area: "Northwest side of White Rock Lake" },
+  { num: 9,  mi: 14.1, km: 22.7, area: "East Lawther Dr (east lakeside)" },
+  { num: 10, mi: 15.3, km: 24.6, area: "East side of White Rock Lake" },
+  { num: 11, mi: 16.7, km: 26.9, area: "White Rock Lake Trail (southeast)" },
+  { num: 12, mi: 18.6, km: 29.9, area: "Exiting lake near Winsted/Gaston climb" },
+  { num: 13, mi: 20.0, km: 32.2, area: "Gaston Ave near top of climb" },
+  { num: 14, mi: 21.5, km: 34.6, area: "Greenville Ave return" },
+  { num: 15, mi: 23.2, km: 37.3, area: "Ross Ave toward downtown" },
+  { num: 16, mi: 24.6, km: 39.6, area: "Approaching downtown finish" }
 ];
 
-const planWeeks = [
+// Hüma gel schedule tied to hydration stations (~24-25g CHO per gel -> ~60g/hr)
+// Caffeinated (25 mg each): Raspberries (Stn 10) & Chocolate (Stn 12)
+// Caffeine-free (0 mg): Mangoes, Blueberries, Apples & Cinnamon
+const humaGelStations = {
+  2:  { note: "Hüma Gel #1 (Caffeine-Free — Mangoes/Blueberries/Apples & Cinnamon, ~24–25g CHO, 0mg caf) + plain water at Station 2 (Mi 4.2 | 6.8 km)." },
+  4:  { note: "Hüma Gel #2 (Caffeine-Free — ~24–25g CHO, 0mg caf) + plain water at Station 4 (Mi 7.3 | 11.7 km)." },
+  6:  { note: "Hüma Gel #3 (Caffeine-Free — ~24–25g CHO, 0mg caf) + plain water at Station 6 (Mi 9.3 | 15.0 km)." },
+  8:  { note: "Hüma Gel #4 (Caffeine-Free — ~24–25g CHO, 0mg caf) + plain water at Station 8 (Mi 12.5 | 20.1 km)." },
+  10: { note: "Hüma Gel #5 (CAFFEINATED — Raspberries, ~24–25g CHO, 25mg caf) + plain water at Station 10 (Mi 15.3 | 24.6 km)." },
+  12: { note: "Hüma Gel #6 (CAFFEINATED — Chocolate, ~24–25g CHO, 25mg caf) + plain water at Station 12 (Mi 18.6 | 29.9 km) just ahead of the Mile 18–20 climb." },
+  15: { note: "Hüma Gel #7 (OPTIONAL Caffeine-Free — ~24–25g CHO, 0mg caf) + plain water at Station 15 (Mi 23.2 | 37.3 km) if stomach feels settled." }
+};
+
+function fmtTime(totalSec) {
+  const s = Math.round(totalSec);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+}
+
+function fmtClock810(totalSec) {
+  const startSec = 8 * 3600 + 10 * 60; // Corral B starts at 8:10:00 AM CST
+  let cur = Math.round(startSec + totalSec);
+  const h24 = Math.floor(cur / 3600) % 24;
+  const m = Math.floor((cur % 3600) / 60);
+  const sec = cur % 60;
+  const ampm = h24 >= 12 ? "PM" : "AM";
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${h12}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")} ${ampm}`;
+}
+
+function fmtPacePair(secPerKm) {
+  const kmMin = Math.floor(secPerKm / 60);
+  const kmSec = Math.round(secPerKm % 60);
+  const kmStr = `${kmMin}:${String(kmSec === 60 ? 0 : kmSec).padStart(2, "0")}`;
+
+  const secPerMi = secPerKm * 1.609344;
+  const miMin = Math.floor(secPerMi / 60);
+  const miSec = Math.round(secPerMi % 60);
+  const miStr = `${miMin}:${String(miSec === 60 ? 0 : miSec).padStart(2, "0")}`;
+  return { kmStr, miStr };
+}
+
+function buildHalfKmSegments() {
+  const segments = [];
+  let cumKm = 0;
+  let cumSec = 0;
+  const targetTotalSec = 3 * 3600 + 14 * 60; // 11640s = 3:14:00
+
+  const rawSteps = [];
+  for (let i = 0; i < 84; i++) {
+    const startKm = +(i * 0.5).toFixed(1);
+    const endKm = +((i + 1) * 0.5).toFixed(1);
+    const midKm = startKm + 0.25;
+
+    let paceSecKm;
+    let phase;
+    let phaseLabel;
+
+    if (midKm <= 11.0) {
+      paceSecKm = 282.0;
+      phase = "restraint";
+      phaseLabel = "Early Climb Restraint";
+    } else if (midKm <= 28.5) {
+      paceSecKm = 273.5;
+      phase = "cruise";
+      phaseLabel = "Lake & Rolling Cruise";
+    } else if (midKm <= 32.5) {
+      paceSecKm = 281.5;
+      phase = "climb";
+      phaseLabel = "White Rock Climb Defense";
+    } else {
+      paceSecKm = 270.5;
+      phase = "kick";
+      phaseLabel = "Downtown Return & Kick";
+    }
+
+    rawSteps.push({ startKm, endKm, lenKm: 0.5, paceSecKm, phase, phaseLabel });
+  }
+
+  rawSteps.push({
+    startKm: 42.0,
+    endKm: 42.195,
+    lenKm: 0.195,
+    paceSecKm: 268.0,
+    phase: "kick",
+    phaseLabel: "Finish Line Kick"
+  });
+
+  const rawSum = rawSteps.reduce((acc, s) => acc + s.lenKm * s.paceSecKm, 0);
+  const scale = targetTotalSec / rawSum;
+
+  for (let idx = 0; idx < rawSteps.length; idx++) {
+    const s = rawSteps[idx];
+    const adjPaceSecKm = s.paceSecKm * scale;
+    const stepSec = s.lenKm * adjPaceSecKm;
+    cumKm = +(cumKm + s.lenKm).toFixed(3);
+    cumSec += stepSec;
+
+    const matchedStations = aidStations.filter(st => st.km > s.startKm && st.km <= s.endKm);
+    let cueParts = [];
+    let hasGel = false;
+    let hasStation = false;
+
+    matchedStations.forEach(st => {
+      hasStation = true;
+      if (humaGelStations[st.num]) {
+        hasGel = true;
+        cueParts.push(`<strong>Stn ${st.num} (${st.mi} mi / ${st.km} km):</strong> ${humaGelStations[st.num].note}`);
+      } else {
+        cueParts.push(`<strong>Stn ${st.num} (${st.mi} mi / ${st.km} km):</strong> Light water/Gatorade sips (${st.area}).`);
+      }
+    });
+
+    if (cueParts.length === 0) {
+      if (s.phase === "restraint") cueParts.push("Hold controlled effort; resist surging in cool morning air.");
+      else if (s.phase === "cruise") cueParts.push("Steady aerobic rhythm; protect quads and keep turnover smooth.");
+      else if (s.phase === "climb") cueParts.push("Effort over clock up the lake-exit climb; shorten stride slightly.");
+      else cueParts.push(idx === rawSteps.length - 1 ? "Cross City Hall Plaza finish at 3:14:00 target!" : "Stay tall and drive toward downtown.");
+    }
+
+    const pacePair = fmtPacePair(adjPaceSecKm);
+    const startMi = (s.startKm * 0.621371).toFixed(2);
+    const endMi = (s.endKm * 0.621371).toFixed(2);
+    const cumMi = (cumKm * 0.621371).toFixed(2);
+
+    segments.push({
+      segLabel: `${s.startKm.toFixed(1)}–${s.endKm === 42.195 ? "42.195" : s.endKm.toFixed(1)} km`,
+      segMiLabel: `${startMi}–${endMi} mi`,
+      cumKmLabel: `${s.endKm === 42.195 ? "42.195" : s.endKm.toFixed(1)} km`,
+      cumMiLabel: `${cumMi} mi`,
+      phase: s.phase,
+      phaseLabel: s.phaseLabel,
+      paceKm: `${pacePair.kmStr}/km`,
+      paceMi: `${pacePair.miStr}/mi`,
+      cumTime: idx === rawSteps.length - 1 ? "3:14:00" : fmtTime(cumSec),
+      clockTime: idx === rawSteps.length - 1 ? "11:24:00 AM" : fmtClock810(cumSec),
+      cue: cueParts.join(" "),
+      hasGel,
+      hasStation
+    });
+  }
+
+  return segments;
+}
+
+const halfKmData = buildHalfKmSegments();
+
+const taperWeeks = [
   {
-    id: 18,
-    label: "Week 18: Peak & Turkey Trot",
-    dates: "Nov 23 – Nov 29",
-    theme: "Nov 26 Turkey Trot 8.01 km (4.98 mi) executed in 32:36 (4:04/km); controlled taper begins.",
+    id: 1,
+    label: "Days 1–7: Taper & Hüma Gut/Shoe Check",
+    dates: "Mon, Nov 30 – Sun, Dec 6, 2026",
+    theme: "Shed fatigue after your Nov 30 run (12.49 mi / 20.10 km); finish every Fort Worth run on/before local sunset (5:22–5:23 PM CST).",
     days: [
       {
-        shortDay: "Mon", date: "Nov 23", shortMeta: "Off Day",
-        title: "Recovery / Off Day (Completed)",
-        workout: "Off Day",
-        pace: "No Running",
-        focus: "Full recovery from Sunday's 21.2 km (13.2 mi) @ 4:58/km (8:00/mi).",
-        nutrition: "140g protein target · Normal carbs",
+        shortDay: "Mon", date: "Nov 30", shortMeta: "Post-Run Recovery",
+        title: "Post-12.49 mi (20.10 km) Recovery & Evening Reset",
+        workout: "Rest / No Additional Running (12.49 mi / 20.10 km completed earlier today)",
+        pace: "Recovery Only",
+        focus: "Rehydrate, replenish glycogen after running fasted on water earlier, and sleep well.",
+        guardrail: "Fort Worth Sunset Today: 5:23 PM CST. Reserve 6–7 Hüma pouches for Dec 13 and test 2–3 pouches on upcoming taper rehearsals.",
+        nutrition: "High-protein meal + carbs + electrolytes · ~20 Hüma pouches on hand",
         isRest: true,
         timeline: [
-          { time: "07:15 AM – 05:30 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Hydrated steadily (2 L (68 oz) water) with midday mobility." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "NUTRITION", title: "Dinner & Sleep Protocol", body: "High-protein dinner + 2 softgels Omega-3. 355 mL (12 oz) Tart Cherry + 200mg Magnesium Bisglycinate at 9:00 PM." }
+          { time: "09:51 PM (Tonight)", type: "nutrition", tag: "RECOVERY", title: "Post-Run Glycogen & Fluid Replenishment", body: "Pair lean protein with easily digestible carbs and sodium/water after today's fasted 12.49 mi (20.10 km) session." },
+          { time: "10:15 PM", type: "recovery", tag: "SLEEP", title: "Wind Down for Sleep", body: "Aim for 7.5–9 hours of sleep to start cutting fatigue 13 days before Dallas." }
         ]
       },
       {
-        shortDay: "Tue", date: "Nov 24", shortMeta: "8 km (5 mi) + Strides",
-        title: "Easy Run + Strides (Completed)",
-        workout: "8.0 km (5 mi) Easy + 4 x 20s strides",
-        pace: "Easy: 5:25–5:45/km (8:43–9:15/mi) · Strides: ~3:55/km (~6:18/mi)",
-        focus: "Primed leg turnover ahead of Thursday's Turkey Trot 8K.",
-        nutrition: "140g protein · Pre-run banana/honey",
-        timeline: [
-          { time: "05:00 PM – 05:50 PM", type: "run", tag: "RUN", title: "8.0 km (5 mi) Easy + 4 x 20s Strides", body: "Conversational aerobic run finished with 4 x 20s smooth strides." },
-          { time: "06:00 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Post-Run Fuel & Sleep", body: "Whey + 5g Creatine post-run, iron-rich dinner + Omega-3s, 200mg Mg Bisglycinate." }
-        ]
-      },
-      {
-        shortDay: "Wed", date: "Nov 25", shortMeta: "5 km (3.1 mi) Easy",
-        title: "Pre-Race Shakeout (Completed)",
-        workout: "5.0 km (3.1 mi) Easy Shakeout",
-        pace: "5:35–5:55/km (8:59–9:31/mi)",
-        focus: "Kept legs fresh for Thursday morning's 8K.",
-        nutrition: "Carb-focused dinner · Electrolytes",
-        timeline: [
-          { time: "05:00 PM – 05:30 PM", type: "run", tag: "RUN", title: "5.0 km (3.1 mi) Easy Shakeout", body: "Relaxed blood-flow jog in Near Southside." },
-          { time: "06:30 PM – 09:30 PM", type: "recovery", tag: "RACE PREP", title: "Kit Prep & Sleep", body: "Prepped Turkey Trot gear, carb-rich dinner, 200mg Mg Bisglycinate." }
-        ]
-      },
-      {
-        shortDay: "Thu", date: "Nov 26", shortMeta: "DONE: 8.01 km 32:36",
-        title: "COMPLETED: Fort Worth Turkey Trot 8K (32:36)",
-        workout: "8.01 km (4.98 mi) Controlled Above-Threshold Race — 32:36",
-        pace: "4:04/km (6:33/mi) avg · Splits: 3:40, 3:58, 4:00, 4:03, 4:09, 4:17, 4:09, 4:09",
-        focus: "Strong legs, 49m gain, second wind in km 8 without emptying the tank. Confirms ~3:12–3:15 marathon fitness.",
-        guardrail: "Key Takeaway Applied to Dec 13: You opened km 1 in 3:40/km and felt lungs working on hills before stabilizing at 4:09/km. Riding the 1:40 Half Pacer (4:44/km) in Corral B for km 1–11 on Dec 13 prevents an early glycolytic spike up the Highland Park climb.",
-        nutrition: "Thanksgiving recovery · 140g protein · Hydrate",
-        isCompleted: true,
-        timeline: [
-          { time: "Morning (Completed)", type: "race", tag: "8K RESULT", title: "2026 Fort Worth Turkey Trot 8K — 32:36 (4:04/km)", body: "Ran 8.01 km with 49m elevation gain in 32:36 (6:33/mi). Faster than threshold with strong legs and a late surge—ideal final sharpening stimulus 17 days out from Dallas." },
-          { time: "Afternoon / Evening", type: "nutrition", tag: "RECOVERY", title: "Glycogen Replenishment & Anti-Inflammatory Stack", body: "Enjoy Thanksgiving meal with balanced carbs + lean turkey (hit 140g protein). Take 5g Creatine, 2 softgels Omega-3 w/ dinner, 355 mL (12 oz) Tart Cherry evening, and 200mg Mg Bisglycinate at 9:00 PM." }
-        ]
-      },
-      {
-        shortDay: "Fri", date: "Nov 27", shortMeta: "Off / 5 km (3.1 mi)",
-        title: "Post-8K Recovery Day",
-        workout: "Off Day (or optional 5.0 km (3.1 mi) ultra-easy flush)",
-        pace: "5:50–6:10/km (9:23–9:49/mi) if jogging",
-        focus: "Clear residual lactate and let calves/quads absorb Thursday's 4:04/km effort.",
-        nutrition: "140g protein · High hydration",
-        isRest: true,
-        timeline: [
-          { time: "06:30 AM – 07:00 AM", type: "recovery", tag: "RECOVERY", title: "Full Rest (Default) or 5.0 km (3.1 mi) Shakeout", body: "Default to full running rest. Only jog 5.0 km (3.1 mi) @ 5:50–6:10/km (9:23–9:49/mi) if legs feel completely springy with zero soreness." },
-          { time: "Evening", type: "nutrition", tag: "RECOVERY", title: "Anti-Inflammatory Stack", body: "140g protein across the day, Omega-3s w/ dinner, 355 mL (12 oz) Tart Cherry, 200mg Mg Bisglycinate at 9:00 PM." }
-        ]
-      },
-      {
-        shortDay: "Sat", date: "Nov 28", shortMeta: "6.4 km (4 mi) Easy",
-        title: "Easy Aerobic Shakeout",
+        shortDay: "Tue", date: "Dec 1", shortMeta: "6.4 km (4 mi) Easy",
+        title: "Easy Aerobic Flush (Finishes Before 5:22 PM Sunset)",
         workout: "6.4 km (4.0 mi) Easy",
-        pace: "5:35–5:55/km (8:59–9:31/mi)",
-        focus: "Keep HR strictly Zone 2; prep legs for Sunday's final taper long run.",
-        nutrition: "Extra carbs at dinner for Sunday's 19.3–21.1 km (12–13.1 mi)",
+        pace: "5:30–5:50/km (8:51–9:23/mi)",
+        focus: "Gentle blood flow along Trinity Trails; zero tempo or hill pushing.",
+        nutrition: "Normal balanced meals + steady hydration",
         timeline: [
-          { time: "07:00 AM – 07:40 AM", type: "run", tag: "RUN", title: "6.4 km (4.0 mi) Easy on Near Southside / Trinity Trails", body: "Strictly conversational 5:35–5:55/km (8:59–9:31/mi). Confirm legs feel bounced back 48h post-8K." },
-          { time: "Evening", type: "nutrition", tag: "DINNER", title: "Pre-Long Run Carb Dinner", body: "Lean protein + white rice/potatoes + Omega-3s. 355 mL (12 oz) Tart Cherry + 200mg Mg Bisglycinate." }
+          { time: "07:15 AM – 04:15 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Drink ~2.0–2.5 L (68–85 oz) water across the workday." },
+          { time: "04:30 PM – 05:05 PM", type: "run", tag: "RUN", title: "6.4 km (4.0 mi) Easy Run", body: "Conversational 5:30–5:50/km (8:51–9:23/mi) on Trinity Trails; finishes ~17 min before Fort Worth's 5:22 PM CST sunset." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Dinner & Sleep", body: "Balanced meal with carbs + protein; in bed early enough for full recovery." }
         ]
       },
       {
-        shortDay: "Sun", date: "Nov 29", shortMeta: "20 km (12.4 mi) MP",
-        title: "Final Taper Long Run (Race-Specific Simulation)",
-        workout: "20.0 km (12.4 mi): 12.0 km (7.5 mi) Easy → 6.4 km (4.0 mi) @ Race Pace → 1.6 km (1.0 mi) WD",
-        pace: "Easy: 5:30–5:45/km (8:51–9:15/mi) · Race Block: 4:33–4:36/km (7:20–7:24/mi)",
-        focus: "Updated volume (20 km instead of 25.7 km) protects post-8K freshness while rehearsing the exact km 12 transition to 4:34/km.",
-        guardrail: "Evidence-Based Volume Adjustment: Because you already logged a 20-miler (11/16), a 13.2-miler (11/22), and a fast 8K (11/26), capping Sunday at 20.0 km (12.4 mi) with 6.4 km (4 mi) at 4:33–4:36/km gives full glycogen/neuromuscular stimulus without digging a fatigue hole 14 days before Dec 13.",
-        nutrition: "Rehearse race-morning bagel/honey + 2 Gu gels",
+        shortDay: "Wed", date: "Dec 2", shortMeta: "Rest / Mobility",
+        title: "Complete Rest & Mobility (Sunset 5:22 PM CST)",
+        workout: "Rest Day",
+        pace: "No Running",
+        focus: "Let legs absorb Tuesday's easy run ahead of Thursday's controlled MP touch.",
+        nutrition: "Steady carbs & protein",
+        isRest: true,
         timeline: [
-          { time: "06:00 AM – 06:30 AM", type: "nutrition", tag: "PRE-RUN", title: "Race-Rehearsal Breakfast", body: "Plain bagel w/ 30 mL (2 tbsp) honey + banana + 500mg sodium in 400 mL (13.5 oz) water." },
-          { time: "06:45 AM – 08:35 AM", type: "run", tag: "KEY WORKOUT", title: "20.0 km (12.4 mi) on Trinity Trails", body: "Run 12.0 km (7.5 mi) easy @ 5:30–5:45/km (simulating patient early miles), then smoothly shift into 6.4 km (4.0 mi) locked @ 4:33–4:36/km (7:20–7:24/mi) (simulating the post-Half-split cruise), plus 1.6 km (1.0 mi) easy cooldown. Take 1 Gu at 35 min and 1 Gu at 70 min." },
-          { time: "08:45 AM – 09:30 AM", type: "nutrition", tag: "RECOVERY", title: "Immediate Recovery", body: "40g Whey + 5g Creatine + high-carb brunch." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "DINNER & SLEEP", title: "Dinner & Sleep Protocol", body: "Iron-rich dinner + Omega-3s. 355 mL (12 oz) Tart Cherry at 8:30 PM; 200mg Mg Bisglycinate at 9:00 PM." }
+          { time: "07:15 AM – 05:22 PM", type: "recovery", tag: "REST", title: "Off Feet / Light Mobility", body: "No running. Light hip/ankle mobility only; Fort Worth sunset is 5:22 PM CST." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Restorative Sleep", body: "Prioritize 8+ hours of sleep." }
+        ]
+      },
+      {
+        shortDay: "Thu", date: "Dec 3", shortMeta: "11.3 km (7 mi) + Hüma 1",
+        title: "Controlled MP Touch & Hüma Gel Test (Before 5:22 PM Sunset)",
+        workout: "11.3 km (7.0 mi): 3.2 km (2.0 mi) Easy → 4.8 km (3.0 mi) @ 4:34–4:36/km (7:21–7:24/mi) → 3.3 km (2.0 mi) Easy",
+        pace: "MP Touch: 4:34–4:36/km (7:21–7:24/mi) · Easy: 5:30–5:50/km (8:51–9:23/mi)",
+        focus: "Short, controlled sub-3:15 rhythm check (10 days out) while testing 1 caffeine-free Hüma gel + water.",
+        guardrail: "Test 1 Caffeine-Free Hüma Gel (~24–25g CHO, 0mg caf) + Water During the 4.8 km (3.0 mi) Block: Verify gut comfort with chia/fruit puree at goal effort; finish well before 5:22 PM CST sunset.",
+        nutrition: "Pre-run carb snack + 1 caffeine-free Hüma gel + water",
+        timeline: [
+          { time: "07:15 AM – 04:00 PM", type: "work", tag: "WORK", title: "Remote Work + Afternoon Carb Top-Up", body: "Eat a light carb snack (banana/toast/pretzels) around 3:15 PM." },
+          { time: "04:10 PM – 05:05 PM", type: "run", tag: "KEY WORKOUT", title: "11.3 km (7.0 mi) Controlled MP Touch + Hüma Test", body: "3.2 km (2.0 mi) easy → 4.8 km (3.0 mi) @ 4:34–4:36/km (7:21–7:24/mi) with 1 caffeine-free Hüma gel + water → 3.3 km (2.0 mi) easy. Finishes ~17 min before 5:22 PM CST sunset." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Post-Session Refuel & Sleep", body: "Protein + carbs at dinner; 8+ hours of sleep." }
+        ]
+      },
+      {
+        shortDay: "Fri", date: "Dec 4", shortMeta: "Rest Day",
+        title: "Complete Rest Day (Sunset 5:22 PM CST)",
+        workout: "Rest Day",
+        pace: "No Running",
+        focus: "Keep legs fresh for Saturday's rolling-hills & shoe rehearsal.",
+        nutrition: "Balanced nutrition + hydration",
+        isRest: true,
+        timeline: [
+          { time: "07:15 AM – 05:22 PM", type: "recovery", tag: "REST", title: "Full Rest Day", body: "Zero running; keep walking light and feet fresh ahead of Saturday." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Early wind-down for Saturday morning." }
+        ]
+      },
+      {
+        shortDay: "Sat", date: "Dec 5", shortMeta: "12.9 km (8 mi) + Shoe/Gel",
+        title: "Rolling Rehearsal, Second-Hand Plated Shoe & Hüma Check (Before 5:22 PM)",
+        workout: "12.9 km (8.0 mi): 4.8 km (3.0 mi) @ 4:42/km (7:34/mi) → 4.8 km (3.0 mi) @ 4:34/km (7:21/mi) → 3.3 km (2.0 mi) Easy",
+        pace: "Opener: 4:42/km (7:34/mi) · Cruise: 4:34/km (7:21/mi) · Easy: 5:35/km (8:59/mi)",
+        focus: "Rehearses patient opening + steady cruise over rolling terrain; test your second-hand plated shoes and 1 Hüma gel + water.",
+        guardrail: "Shoe & Gel Audit: Confirm second-hand plated shoes feel stable and blister-free, and verify 1 Hüma gel + water sits smoothly before race week.",
+        nutrition: "Pre-run carbs + 1 Hüma gel + water",
+        timeline: [
+          { time: "07:15 AM – 08:20 AM", type: "run", tag: "KEY WORKOUT", title: "12.9 km (8.0 mi) Rolling & Shoe/Gel Rehearsal", body: "4.8 km (3.0 mi) controlled @ 4:42/km (7:34/mi) → 4.8 km (3.0 mi) @ 4:34/km (7:21/mi) → 3.3 km (2.0 mi) easy with 1 Hüma gel + water. Finishes hours before 5:22 PM CST sunset." },
+          { time: "08:30 AM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Refuel & Sleep", body: "Protein + carbs post-run; normal evening recovery." }
+        ]
+      },
+      {
+        shortDay: "Sun", date: "Dec 6", shortMeta: "8.0 km (5 mi) Easy",
+        title: "Easy Aerobic Run (Finishes Before 5:22 PM Sunset)",
+        workout: "8.0 km (5.0 mi) Easy + 4 x 20s relaxed strides",
+        pace: "Easy: 5:35–5:55/km (8:59–9:31/mi) · Strides: ~4:00/km (~6:26/mi)",
+        focus: "Relaxed aerobic miles one week out from race day; cut any heavy lower-body strength work after today.",
+        nutrition: "Balanced carbs + protein",
+        timeline: [
+          { time: "03:30 PM – 04:20 PM", type: "run", tag: "RUN", title: "8.0 km (5.0 mi) Easy + Strides", body: "Finish by 4:20 PM CST (at least 60 min before Fort Worth's 5:22 PM CST sunset)." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Consistent sleep routine entering Race Week." }
         ]
       }
     ]
   },
   {
-    id: 19,
-    label: "Week 19: Taper Week 1",
-    dates: "Nov 30 – Dec 6",
-    theme: "Cut volume ~45% while preserving neuromuscular sharpness; stop heavy lower-body work by Dec 6.",
+    id: 2,
+    label: "Days 8–14: Race Week & Dec 13 Marathon",
+    dates: "Mon, Dec 7 – Sun, Dec 13, 2026",
+    theme: "Sharp low-volume tune-ups, 3-day carb load (Dec 10–12), Corral B check, and BMW Dallas Marathon on Dec 13.",
     days: [
       {
-        shortDay: "Mon", date: "Nov 30", shortMeta: "Off Day",
-        title: "Post-Long Run Complete Rest",
-        workout: "Off Day",
+        shortDay: "Mon", date: "Dec 7", shortMeta: "8.0 km (5 mi) Tune",
+        title: "Race-Week Rhythm Tune-Up (Finishes Before 5:23 PM Sunset)",
+        workout: "8.0 km (5.0 mi): 2.4 km (1.5 mi) Easy → 3 x 1.0 km (0.62 mi) @ 4:28–4:32/km (7:11–7:18/mi) w/ 90s jog → 2.6 km (1.64 mi) Easy",
+        pace: "Reps: 4:28–4:32/km (7:11–7:18/mi) · Easy: 5:35–5:55/km (8:59–9:31/mi)",
+        focus: "Brief sub-3:15 rhythm reminder 6 days out; stop well short of fatigue.",
+        nutrition: "140g protein + steady carbs",
+        timeline: [
+          { time: "07:15 AM – 04:00 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Hydrate steadily; afternoon carb snack around 3:15 PM." },
+          { time: "04:15 PM – 05:00 PM", type: "run", tag: "KEY WORKOUT", title: "8.0 km (5.0 mi) Rhythm Tune-Up", body: "Finish by 5:00 PM CST (23 min before Fort Worth's 5:23 PM CST sunset)." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Aim for 8+ hours of sleep." }
+        ]
+      },
+      {
+        shortDay: "Tue", date: "Dec 8", shortMeta: "4.8 km (3 mi) Easy",
+        title: "Short Easy Flush (Finishes Before 5:23 PM Sunset)",
+        workout: "4.8 km (3.0 mi) Easy",
+        pace: "5:40–6:00/km (9:07–9:39/mi)",
+        focus: "Keep legs loose with minimal volume.",
+        nutrition: "Balanced carbs + protein + fluids",
+        timeline: [
+          { time: "04:20 PM – 04:50 PM", type: "run", tag: "RUN", title: "4.8 km (3.0 mi) Easy Flush", body: "Finishes ~33 min before Fort Worth's 5:23 PM CST sunset." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Relaxed evening and 8+ hours sleep." }
+        ]
+      },
+      {
+        shortDay: "Wed", date: "Dec 9", shortMeta: "4.8 km (3 mi) Easy",
+        title: "Easy Shakeout & Sodium/Carb Prep (Sunset 5:23 PM CST)",
+        workout: "4.8 km (3.0 mi) Easy",
+        pace: "5:40–6:00/km (9:07–9:39/mi)",
+        focus: "Prep low-fiber carbohydrate foods and sodium electrolytes ahead of tomorrow's carb load.",
+        nutrition: "Increase fluids/sodium; prep low-fiber carbs",
+        timeline: [
+          { time: "04:20 PM – 04:50 PM", type: "run", tag: "RUN", title: "4.8 km (3.0 mi) Easy Shakeout", body: "Finishes ~33 min before Fort Worth's 5:23 PM CST sunset." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "PREP", title: "Dinner & Carb-Load Prep", body: "Stage bagels, honey, white rice, bananas, pretzels, and electrolyte packets." }
+        ]
+      },
+      {
+        shortDay: "Thu", date: "Dec 10", shortMeta: "6.4 km (4 mi) + Carb 1",
+        title: "Dress Rehearsal & Carb Load Day 1 (Sunset 5:23 PM CST)",
+        workout: "6.4 km (4.0 mi): 3.2 km (2.0 mi) Easy → 1.6 km (1.0 mi) @ 4:34/km (7:21/mi) → 1.6 km (1.0 mi) Easy",
+        pace: "Cruise Touch: 4:34/km (7:21/mi) · Easy: 5:40–6:00/km (9:07–9:39/mi)",
+        focus: "Test race kit/shoes briefly and begin 3-day glycogen loading (~580–725 g carbs/day, low fiber).",
+        nutrition: "CARB LOAD DAY 1: ~580–725 g carbs (8–10 g/kg for 160 lb / 72.6 kg), low fiber/fat",
+        timeline: [
+          { time: "07:15 AM – 04:15 PM", type: "work", tag: "CARB LOAD DAY 1", title: "Work + High-Carb Low-Fiber Meals", body: "Distribute carbs every 2–3 hours; expect normal 2–3 lb water/glycogen weight gain." },
+          { time: "04:20 PM – 04:55 PM", type: "run", tag: "DRESS REHEARSAL", title: "6.4 km (4.0 mi) Kit & Shoe Check", body: "Finishes ~28 min before Fort Worth's 5:23 PM CST sunset." },
+          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "High-Carb Dinner & Sleep", body: "Low-fiber carb dinner; 8+ hours sleep." }
+        ]
+      },
+      {
+        shortDay: "Fri", date: "Dec 11", shortMeta: "Rest + Expo + Carb 2",
+        title: "Rest, Expo Bib Pickup & Carb Load Day 2 (Sunset 5:23 PM CST)",
+        workout: "Rest Day (No Running)",
         pace: "No Running",
-        focus: "Absorb Sunday's 20.0 km (12.4 mi) session as main taper begins.",
-        nutrition: "140g protein · Normal carbs",
+        focus: "Pick up packet at Kay Bailey Hutchison Convention Center (11:00 AM–6:00 PM), stay off feet, and continue carb loading.",
+        guardrail: "Fort Worth Sunset Today: 5:23 PM CST. Keep walking minimal at the Expo so calves and quads stay fresh.",
+        nutrition: "CARB LOAD DAY 2: ~580–725 g carbs, low fiber, steady sodium",
         isRest: true,
         timeline: [
-          { time: "07:15 AM – 05:30 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Hydrate steadily (2 L (68 oz) water)." },
-          { time: "05:30 PM – 06:00 PM", type: "recovery", tag: "RECOVERY", title: "Tissue Care & Mobility", body: "Gentle foam rolling and calf/hip mobility. Zero running." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "NUTRITION", title: "Dinner & Sleep", body: "Protein-rich dinner + Omega-3s. 355 mL (12 oz) Tart Cherry + 200mg Mg Bisglycinate." }
+          { time: "07:15 AM – 04:30 PM", type: "nutrition", tag: "CARB LOAD DAY 2", title: "Carb Load & Hydration", body: "Steady low-fiber carbs + 500–750 mg sodium with morning/evening fluids." },
+          { time: "01:00 PM – 03:30 PM", type: "recovery", tag: "EXPO", title: "Dallas Expo Bib & Corral B Check", body: "Pick up bib during Expo hours (11:00 AM–6:00 PM; no race-day pickup) and verify Corral B staging." },
+          { time: "08:30 PM – 09:30 PM", type: "recovery", tag: "KEY SLEEP", title: "Sleep Night (2 Nights Out)", body: "Prioritize deep sleep two nights before race day." }
         ]
       },
       {
-        shortDay: "Tue", date: "Dec 1", shortMeta: "8 km (5 mi) + Strides",
-        title: "Easy Aerobic Run + Strides",
-        workout: "8.0 km (5.0 mi) Easy + 4 x 100m strides",
-        pace: "Easy: 5:30–5:50/km (8:51–9:23/mi) · Strides: ~3:55/km (~6:18/mi)",
-        focus: "Keep legs light and crisp ahead of Wednesday's threshold/10K touch.",
-        nutrition: "140g protein · Moderate carbs",
+        shortDay: "Sat", date: "Dec 12", shortMeta: "3.2 km (2 mi) + Carb 3",
+        title: "Pre-Race Shakeout & Carb Load Day 3 (Sunset 5:23 PM CST)",
+        workout: "3.2 km (2.0 mi) Very Easy + 3 x 15s relaxed strides",
+        pace: "5:45–6:05/km (9:15–9:47/mi)",
+        focus: "Biggest carb meal at lunch, light low-fiber dinner by ~6:00 PM, pack 6–7 Hüma gels (4 decaf + 2 caffeinated + 1 optional decaf).",
+        nutrition: "CARB LOAD DAY 3: Big lunch · Light dinner by 6:00 PM · Pack 6–7 Hüma gels",
         timeline: [
-          { time: "07:15 AM – 05:00 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "12:00 PM caffeine cutoff." },
-          { time: "05:00 PM – 05:50 PM", type: "run", tag: "RUN", title: "8.0 km (5.0 mi) Easy + 4 x 100m Strides", body: "Conversational 5:30–5:50/km (8:51–9:23/mi), then 4 x 100m smooth strides with 60s walk/jog rest." },
-          { time: "06:00 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Dinner & Sleep", body: "Whey + 5g Creatine post-run. Dinner + Omega-3s. 200mg Mg Bisglycinate." }
+          { time: "08:30 AM – 08:50 AM", type: "run", tag: "SHAKEOUT", title: "3.2 km (2.0 mi) Easy Shakeout", body: "Short, easy morning jog in Fort Worth (well before 5:23 PM CST sunset)." },
+          { time: "12:00 PM – 06:00 PM", type: "nutrition", tag: "CARB LOAD DAY 3", title: "Carb Lunch, Rest & Early Light Dinner", body: "Eat main carbs at lunch; stage second-hand plated shoes, bib, phone/Runna, and 6–7 Hüma pouches; eat a simple, low-fiber dinner around 5:30–6:00 PM." },
+          { time: "08:30 PM – 09:00 PM", type: "recovery", tag: "SLEEP", title: "Pre-Race Sleep", body: "Set alarms for early race-morning fueling." }
         ]
       },
       {
-        shortDay: "Wed", date: "Dec 2", shortMeta: "10 km (6.2 mi) Sharp",
-        title: "Taper Sharpening Intervals",
-        workout: "10.0 km (6.2 mi): 2.8 km WU → 4 x 1.0 km @ 4:10–4:15/km (90s rest) → 3 x 200m @ 3:55/km (45s rest) → 2.6 km WD",
-        pace: "1k: 4:10–4:15/km (6:42–6:50/mi) · 200m: 3:55/km (6:18/mi)",
-        focus: "Tightened from 5x1k to 4x1k so you maintain lactate clearance and VO2 without accumulating fatigue.",
-        nutrition: "Pre-run carbs · Post-run 40g Whey + Creatine",
-        timeline: [
-          { time: "07:15 AM – 04:45 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Balanced lunch at noon; light carb snack (banana/honey) at 3:30 PM." },
-          { time: "05:00 PM – 05:55 PM", type: "run", tag: "KEY WORKOUT", title: "10.0 km (6.2 mi) Taper Sharpening on Trinity Trails", body: "2.8 km (1.75 mi) WU → 4 x 1.0 km (0.62 mi) @ 4:10–4:15/km (6:42–6:50/mi) w/ 90s easy jog → 3 x 200m @ 3:55/km (6:18/mi) w/ 45s rest → 2.6 km (1.6 mi) WD. Finish feeling like you could easily do 2 more." },
-          { time: "06:05 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Post-Workout Fuel & Sleep", body: "40g Whey + 5g Creatine immediately. High-protein dinner + Omega-3s. 355 mL (12 oz) Tart Cherry + 200mg Mg Bisglycinate." }
-        ]
-      },
-      {
-        shortDay: "Thu", date: "Dec 3", shortMeta: "6.4 km (4 mi) Easy",
-        title: "Easy Recovery Flush",
-        workout: "6.4 km (4.0 mi) Easy",
-        pace: "5:35–5:55/km (8:59–9:31/mi)",
-        focus: "Strictly Zone 2 blood flow; expect normal 'taper heavy legs'—do not test pace.",
-        nutrition: "140g protein · Hydrate",
-        timeline: [
-          { time: "07:15 AM – 05:00 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Standard workday." },
-          { time: "05:00 PM – 05:40 PM", type: "run", tag: "RUN", title: "6.4 km (4.0 mi) Easy", body: "Relaxed 5:35–5:55/km (8:59–9:31/mi) flush." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Dinner & Sleep", body: "Dinner + Omega-3s. 200mg Mg Bisglycinate by 9:00 PM." }
-        ]
-      },
-      {
-        shortDay: "Fri", date: "Dec 4", shortMeta: "Off / 5 km (3.1 mi)",
-        title: "Light Aerobic or Rest Day",
-        workout: "5.0 km (3.1 mi) Easy (or Off Day if fatigued)",
-        pace: "5:40–6:00/km (9:07–9:39/mi)",
-        focus: "Keep effort effortless; save energy for Saturday's rolling-hills rehearsal.",
-        nutrition: "140g protein",
-        timeline: [
-          { time: "07:15 AM – 05:00 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Standard workday." },
-          { time: "05:00 PM – 05:30 PM", type: "run", tag: "RUN", title: "5.0 km (3.1 mi) Easy", body: "Easy 5:40–6:00/km (9:07–9:39/mi) jog in Near Southside." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Dinner & Sleep", body: "Balanced dinner + Omega-3s. 200mg Mg Bisglycinate." }
-        ]
-      },
-      {
-        shortDay: "Sat", date: "Dec 5", shortMeta: "13 km (8 mi) Hills/MP",
-        title: "Rolling Hills & Split Rehearsal (8 Days Out)",
-        workout: "13.0 km (8.1 mi): 5.0 km (3.1 mi) @ 4:44/km (1:40 Pacer) → 5.0 km (3.1 mi) @ 4:33/km (Cruise) → 3.0 km (1.9 mi) Easy",
-        pace: "Block 1: 4:44/km (7:37/mi) · Block 2: 4:33/km (7:20/mi) · WD: 5:35/km (8:59/mi)",
-        focus: "Rehearses your exact Dallas race gear-shift (4:44/km pacer pace → 4:33/km post-split pace) on rolling Near Southside/Trinity hills.",
-        nutrition: "Pre-run bagel/honey · Post-run 40g Whey + Creatine",
-        timeline: [
-          { time: "06:45 AM – 08:00 AM", type: "run", tag: "KEY WORKOUT", title: "13.0 km (8.1 mi) Race-Gear Rehearsal", body: "Run 5.0 km (3.1 mi) at your 1:40 Half Pacer pace (4:44/km / 7:37/mi) over rolling hills, then smoothly shift to 5.0 km (3.1 mi) at your post-split cruise pace (4:33/km / 7:20/mi), followed by 3.0 km (1.9 mi) easy cooldown (~66 min total)." },
-          { time: "08:15 AM – 09:30 AM", type: "nutrition", tag: "RECOVERY", title: "Post-Run Recovery & Brunch", body: "40g Whey + 5g Creatine + hearty breakfast." },
-          { time: "Evening", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Dinner + Omega-3s. 355 mL (12 oz) Tart Cherry + 200mg Mg Bisglycinate." }
-        ]
-      },
-      {
-        shortDay: "Sun", date: "Dec 6", shortMeta: "Off Day (1 Wk Out)",
-        title: "Complete Rest (Exactly 7 Days Out)",
-        workout: "Off Day (Complete Rest — Stop All Lower-Body Strength Work)",
-        pace: "No Running",
-        focus: "Total CNS reset entering Race Week; zero dumbbell/leg exercises from today through Dec 13.",
-        nutrition: "140g protein · Hydrate well",
-        isRest: true,
-        timeline: [
-          { time: "All Day", type: "recovery", tag: "REST", title: "Complete Rest & Relaxation", body: "Zero running and final cutoff for any lower-body strength/wall-sit exercises. Enjoy your afternoon (The Nutcracker at 3:00 PM) and keep feet comfortable." },
-          { time: "09:00 PM", type: "nutrition", tag: "SLEEP", title: "Sleep Banking Begins", body: "200mg Mg Bisglycinate. Target 8–9 hours of sleep every night this week." }
-        ]
-      }
-    ]
-  },
-  {
-    id: 20,
-    label: "Week 20: Race Week",
-    dates: "Dec 7 – Dec 13",
-    theme: "Sharp 8 km tune-up, 3-day carb load (8–10g/kg), Expo pacer check, execute 3:14:03.",
-    days: [
-      {
-        shortDay: "Mon", date: "Dec 7", shortMeta: "8.5 km (5.3 mi) Tune",
-        title: "Race-Week Rhythm Tune-Up",
-        workout: "8.5 km (5.3 mi): 2.5 km WU → 3 x 1.0 km @ 4:25–4:30/km (90s rest) → 3 x 200m @ 3:55/km (60s rest) → 2.4 km WD",
-        pace: "1k: 4:25–4:30/km (7:06–7:15/mi) · 200m: 3:55/km (6:18/mi)",
-        focus: "Trimmed from 11.3 km to 8.5 km so you lock in sub-3:15 rhythm with zero residual soreness 6 days out.",
-        guardrail: "Keep Reps Controlled: Finish every 1.0 km rep feeling smooth and springy—this is a neuromuscular reminder, not a fitness test.",
-        nutrition: "140g protein · Post-run Whey + Creatine",
-        timeline: [
-          { time: "07:15 AM – 04:45 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Hydrate steadily. Light carb snack at 3:30 PM." },
-          { time: "05:00 PM – 05:45 PM", type: "run", tag: "KEY WORKOUT", title: "8.5 km (5.3 mi) Race-Week Tune-Up", body: "2.5 km (1.55 mi) WU → 3 x 1.0 km (0.62 mi) @ 4:25–4:30/km (7:06–7:15/mi) w/ 90s easy jog → 3 x 200m @ 3:55/km (6:18/mi) w/ 60s walk/jog → 2.4 km (1.5 mi) WD." },
-          { time: "06:00 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Recovery & Sleep", body: "40g Whey + 5g Creatine. Dinner + Omega-3s. 200mg Mg Bisglycinate; asleep by 9:30 PM." }
-        ]
-      },
-      {
-        shortDay: "Tue", date: "Dec 8", shortMeta: "5 km (3.1 mi) Easy",
-        title: "Light Aerobic Shakeout",
-        workout: "5.0 km (3.1 mi) Easy",
-        pace: "5:40–6:00/km (9:07–9:39/mi)",
-        focus: "Effortless blood flow; protect freshness.",
-        nutrition: "140g protein · Hydrate",
-        timeline: [
-          { time: "07:15 AM – 05:00 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Standard workday." },
-          { time: "05:00 PM – 05:30 PM", type: "run", tag: "RUN", title: "5.0 km (3.1 mi) Easy", body: "Effortless 5:40–6:00/km (9:07–9:39/mi) jog." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Dinner & Sleep", body: "Dinner + Omega-3s. 200mg Mg Bisglycinate." }
-        ]
-      },
-      {
-        shortDay: "Wed", date: "Dec 9", shortMeta: "5 km (3.1 mi) Easy",
-        title: "Easy Run & Carb/Sodium Ramp",
-        workout: "5.0 km (3.1 mi) Easy",
-        pace: "5:40–6:00/km (9:07–9:39/mi)",
-        focus: "Increase fluids/electrolytes and stage carb-load foods.",
-        nutrition: "Ramp carbs & sodium · Prep carb-load groceries",
-        timeline: [
-          { time: "07:15 AM – 05:00 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Add sodium electrolyte packet to water." },
-          { time: "05:00 PM – 05:30 PM", type: "run", tag: "RUN", title: "5.0 km (3.1 mi) Easy", body: "Relaxed 5:40–6:00/km (9:07–9:39/mi)." },
-          { time: "06:00 PM – 09:30 PM", type: "nutrition", tag: "CARB RAMP", title: "Carb Ramp & Early Bed", body: "Extra white rice/potatoes at dinner. Stage carb-load staples (bagels, white jasmine rice, honey, bananas, pretzels, juice). 200mg Mg Bisglycinate at 9:00 PM." }
-        ]
-      },
-      {
-        shortDay: "Thu", date: "Dec 10", shortMeta: "6.4 km (4 mi) Dress",
-        title: "Race-Gear Dress Rehearsal & Carb Load Day 1",
-        workout: "6.4 km (4.0 mi): 2.4 km (1.5 mi) Easy → 2.4 km (1.5 mi) @ 4:33/km → 1.6 km (1.0 mi) Easy",
-        pace: "Cruise Touch: 4:33/km (7:20/mi) · Easy: 5:40/km (9:07/mi)",
-        focus: "Shortened from 9.7 km to 6.4 km so you test race shoes/singlet and feel 4:33/km without draining glycogen on Carb Load Day 1.",
-        nutrition: "CARB LOAD DAY 1: ~580–680g carbs (8–9g/kg), low fiber/fat",
-        timeline: [
-          { time: "07:15 AM – 04:45 PM", type: "work", tag: "CARB LOAD DAY 1", title: "Remote Work + Carb Load Day 1", body: "Hit 580–680g carbs via low-fiber foods (bagels w/ honey, white rice, bananas, pretzels, electrolyte drinks). Expect normal 2–4 lb water/glycogen weight gain." },
-          { time: "05:00 PM – 05:35 PM", type: "run", tag: "KEY WORKOUT", title: "6.4 km (4.0 mi) Full Race-Kit Dress Rehearsal", body: "2.4 km (1.5 mi) easy → 2.4 km (1.5 mi) locked @ 4:33/km (7:20/mi) → 1.6 km (1.0 mi) easy. Wear exact race shoes, socks, shorts, singlet, and Runna audio setup." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "CARB LOAD", title: "High-Carb Dinner & Sleep", body: "White jasmine rice + lean protein + Omega-3s. 200mg Mg Bisglycinate; asleep by 9:30 PM." }
-        ]
-      },
-      {
-        shortDay: "Fri", date: "Dec 11", shortMeta: "Off / Expo Pickup",
-        title: "Complete Rest, Expo Pacer Check & Carb Load Day 2",
-        workout: "Off Day (Complete Rest)",
-        pace: "No Running",
-        focus: "Pick up bib early at Kay Bailey Hutchison Convention Center (11 AM–6 PM), meet 1:40 Half Pacer, stay off feet.",
-        nutrition: "CARB LOAD DAY 2: ~600–700g carbs, low fiber, steady sodium",
-        isRest: true,
-        timeline: [
-          { time: "07:15 AM – 05:00 PM", type: "work", tag: "CARB LOAD DAY 2", title: "Work & Peak Carb Load Day 2", body: "Continue easy-to-digest carbs every 2–3 hours (bagels, white rice, juice, pretzels, bananas) + 5g Creatine." },
-          { time: "Afternoon (11 AM – 6 PM)", type: "recovery", tag: "EXPO", title: "Dallas Expo Bib Pickup & DRC Pacer Booth", body: "Pick up bib at Kay Bailey Hutchison Convention Center (no race-day pickup). Stop by the Dallas Running Club (DRC) Pacer Booth to confirm the 1:40 Half Pacer is in Corral B (8:10 AM) and check their singlet/flag color. Leave immediately—do not walk around." },
-          { time: "08:30 PM – 09:30 PM", type: "recovery", tag: "KEY SLEEP", title: "Key Sleep Night (2 Nights Out)", body: "Most important sleep night before Sunday. 200mg Mg Bisglycinate; lights out early." }
-        ]
-      },
-      {
-        shortDay: "Sat", date: "Dec 12", shortMeta: "3.2 km (2 mi) Shakeout",
-        title: "Pre-Race Shakeout & Carb Load Day 3",
-        workout: "3.2 km (2.0 mi) Easy + 3 x 80m relaxed strides @ 4:30/km (7:15/mi)",
-        pace: "Easy: 5:45–6:00/km (9:15–9:39/mi) · Strides: 4:30/km (7:15/mi)",
-        focus: "Make lunch your biggest carb meal; eat a small, low-fiber dinner by 6:00 PM; lay out 6 Gu gels & kit.",
-        nutrition: "CARB LOAD DAY 3: Biggest meal at lunch · Early light dinner by 6 PM",
-        timeline: [
-          { time: "07:30 AM – 07:55 AM", type: "run", tag: "SHAKEOUT", title: "3.2 km (2.0 mi) Shakeout + 3 x 80m Strides", body: "Easy 5:45–6:00/km (9:15–9:39/mi) jog with 3 x 80m smooth strides @ 4:30/km (7:15/mi)." },
-          { time: "12:00 PM – 05:00 PM", type: "recovery", tag: "REST & GEAR", title: "Big Carb Lunch, Horizontal Rest & Gear Lay-Out", body: "Eat largest carb meal at lunch. Stay off your feet all afternoon. Lay out singlet w/ pinned bib, shorts, socks, race shoes, charged Samsung phone (Runna set to 1 km / 0.5 km cues), and 6 Gu gels (including 2 caffeinated for km 24 & km 29)." },
-          { time: "05:30 PM – 06:00 PM", type: "nutrition", tag: "PRE-RACE DINNER", title: "Light, Early Low-Fiber Dinner", body: "Simple white rice/pasta + lean chicken/fish. Zero heavy fat, spice, or high fiber." },
-          { time: "08:30 PM – 09:00 PM", type: "recovery", tag: "SLEEP", title: "Lights Out Early", body: "200mg Mg Bisglycinate. Set dual alarms for 4:45 AM." }
-        ]
-      },
-      {
-        shortDay: "Sun", date: "Dec 13", shortMeta: "42.2 km: 3:14:03",
-        title: "2026 BMW DALLAS MARATHON — CORRAL B (8:10 AM)",
-        workout: "42.195 km (26.2 mi) — Target: 3:14:03 (≤ 3:14:59)",
-        pace: "km 1–11: 4:44/km (1:40 Half Pacer) → km 12–42.2: 4:32.8/km avg",
-        focus: "Ride 1:40 Half Pacer up Highland Park climb (km 1–11), break away at Richmond Ave split (km 12), negative-split 1:38:07 / 1:35:56.",
-        nutrition: "Pre-race: Bagel + honey + banana + 500mg Na · Race: 1 Gu pre-gun + 6 Gu gels (~75g CHO/hr)",
+        shortDay: "Sun", date: "Dec 13", shortMeta: "RACE: 3:14:00 (8:10 AM)",
+        title: "2026 BMW DALLAS MARATHON — CORRAL B (Closes 8:00 AM / Starts 8:10 AM CST)",
+        workout: "42.195 km (26.22 mi) — Target: 3:14:00 (4:35.2/km | 7:22.7/mi)",
+        pace: "Controlled early climb → steady cruise → effort-paced Mile 18–20 climb → strong close",
+        focus: "Be in Corral B before 8:00 AM close for the 8:10 AM CST start; take Hüma gels (~24–25g CHO) with water at Stations 2, 4, 6, 8, 10, 12 (and optional 15).",
+        nutrition: "Pre-race: 120–150 g carbs + 500–700 mg Na · Race: ~60 g carbs/hr with Hüma + water",
         isRace: true,
         timeline: [
-          { time: "04:45 AM – 05:45 AM", type: "nutrition", tag: "RACE MORNING", title: "Pre-Race Fuel & Hydration", body: "Wake 4:45 AM. Eat plain bagel w/ 30 mL (2 tbsp) honey + 1 banana + 500mg sodium in 400 mL (13.5 oz) water + black coffee by 5:30 AM." },
-          { time: "06:45 AM – 08:05 AM", type: "race", tag: "CORRAL B", title: "Dallas City Hall Plaza & Corral B Entry", body: "Arrive downtown by 7:00 AM. Restrooms, dynamic leg swings, take Gu Gel #0 (pre-race) at 7:55 AM. Enter Corral B before 8:05 AM close and spot the 1:40 Half Pacer." },
-          { time: "08:10 AM – 11:24 AM", type: "race", tag: "RACE EXECUTION", title: "Execute 3:14:03 Sub-3:15 Blueprint (See KM-by-KM Tab)", body: "km 1–11 (8:10 AM gun): Tuck behind 1:40 Half Pacer at 4:44/km (7:37/mi) up Turtle Creek/Cole/Monticello to the ~580 ft high point (10K in 47:24). km 12 (Greenville → Richmond): Half goes straight; turn LEFT onto Richmond and ramp to 4:32–4:34/km down into White Rock Lake (Half mat in 1:38:07). km 29–33 (Gaston/Abrams climb): Run by effort (4:36–4:39/km) after caffeinated Gu #4 & #5. km 34–42.2 (Ross Ave downhill to City Hall): Surge at 4:29–4:31/km to cross in ~3:14:03!" },
-          { time: "11:25 AM – Evening", type: "nutrition", tag: "CELEBRATION", title: "Sub-3:15 Finish & Recovery", body: "Collect your medal! 40g Whey + electrolytes immediately, followed by a celebratory post-race feast." }
+          { time: "04:45 AM – 05:30 AM", type: "nutrition", tag: "PRE-RACE FUEL", title: "Pre-Race Breakfast & Hydration", body: "Consume ~120–150 g easily digestible carbs (bagel, honey, banana) + ~16 oz (475 mL) fluid with 500–700 mg sodium + coffee; finish heavy drinking ~45 min before start." },
+          { time: "07:00 AM – 08:00 AM", type: "race", tag: "CORRAL B", title: "Dallas City Hall Plaza & Corral B Entry (Closes 8:00 AM)", body: "Arrive by 7:00 AM; enter Corral B before it closes at 8:00 AM CST for the 8:10 AM CST start." },
+          { time: "08:10 AM – 11:24 AM", type: "race", tag: "MARATHON EXECUTION", title: "0.5 KM Pacing & Hüma Fueling (Target 3:14:00)", body: "Start at 8:10 AM CST. Hold ~4:42/km (7:34/mi) early into the climb, settle into ~4:33.5/km (7:20/mi) toward/around White Rock Lake, ease pace to ~4:41.5/km (7:32/mi) by effort on the Mile 18–20 climb, and push ~4:30.5/km (7:17/mi) to the finish (~11:24 AM CST). Fort Worth sunset is 5:24 PM CST." },
+          { time: "11:30 AM – Evening", type: "nutrition", tag: "POST-RACE", title: "Recovery & Refuel", body: "Rehydrate with water/electrolytes, eat protein + carbs, and rest legs." }
         ]
       }
     ]
   }
 ];
 
-let currentWeekIdx = 0;
-let currentDayIdx = 3; // Default to Thu Nov 26 (Today's 8K result)
+let curWeek = 0;
+let curDay = 0;
 
-function switchPanel(panelName, btn) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('panel-' + panelName).classList.add('active');
-  if (btn) btn.classList.add('active');
+function switchPanel(name, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("panel-" + name).classList.add("active");
+  if (btn) btn.classList.add("active");
 }
 
 function jumpToDay(wIdx, dIdx) {
-  currentWeekIdx = wIdx;
-  currentDayIdx = dIdx;
-  const dailyBtn = document.querySelector('.tab-btn');
-  switchPanel('daily', dailyBtn);
+  curWeek = wIdx;
+  curDay = dIdx;
+  switchPanel("daily", document.querySelector(".tab-btn"));
+  renderDaily();
+}
+
+function selectWeek(idx) {
+  curWeek = idx;
+  curDay = 0;
+  renderDaily();
+}
+
+function selectDay(idx) {
+  curDay = idx;
   renderDaily();
 }
 
 function renderWeekSelector() {
-  const el = document.getElementById('weekSelector');
-  el.innerHTML = planWeeks.map((w, idx) => `
-    <button class="week-btn ${idx === currentWeekIdx ? 'active' : ''}" onclick="selectWeek(${idx})">
+  const el = document.getElementById("weekSelector");
+  el.innerHTML = taperWeeks.map((w, idx) => `
+    <button class="week-btn ${idx === curWeek ? "active" : ""}" onclick="selectWeek(${idx})">
       <div class="wk-title">${w.label}</div>
       <div class="wk-sub">${w.dates}</div>
     </button>
-  `).join('');
+  `).join("");
 }
 
 function renderDaySelector() {
-  const el = document.getElementById('daySelector');
-  const week = planWeeks[currentWeekIdx];
+  const el = document.getElementById("daySelector");
+  const week = taperWeeks[curWeek];
   el.innerHTML = week.days.map((d, idx) => `
-    <button class="day-btn ${idx === currentDayIdx ? 'active' : ''} ${d.isRace ? 'race-day' : ''} ${d.isCompleted ? 'completed-day' : ''}" onclick="selectDay(${idx})">
+    <button class="day-btn ${idx === curDay ? "active" : ""} ${d.isRace ? "race-day" : ""}" onclick="selectDay(${idx})">
       <div class="day-name">${d.shortDay}, ${d.date}</div>
       <div class="day-meta">${d.shortMeta}</div>
     </button>
-  `).join('');
+  `).join("");
 }
 
 function renderDayDetail() {
-  const week = planWeeks[currentWeekIdx];
-  const d = week.days[currentDayIdx];
-  const el = document.getElementById('dayDetail');
+  const week = taperWeeks[curWeek];
+  const d = week.days[curDay];
+  const el = document.getElementById("dayDetail");
+  const sunsetNote = fwSunsets[d.date] || "5:23 PM CST";
 
   const guardrailHtml = d.guardrail
-    ? `<div class="guardrail-box"><strong>Execution Note:</strong> ${d.guardrail}</div>`
-    : '';
+    ? `<div class="guardrail-box"><strong>Guardrail:</strong> ${d.guardrail}</div>`
+    : `<div class="guardrail-box emerald-box"><strong>Daylight / Sunset Guardrail:</strong> Fort Worth sunset on ${d.date}, 2026 is <strong>${sunsetNote}</strong>; all Fort Worth runs are scheduled to finish at or before sunset.</div>`;
 
   const timelineHtml = d.timeline.map(item => `
     <div class="timeline-item ${item.type}">
@@ -1079,21 +1054,21 @@ function renderDayDetail() {
         <div class="entry-body">${item.body}</div>
       </div>
     </div>
-  `).join('');
+  `).join("");
 
   el.innerHTML = `
     <div class="card">
       <div class="day-header">
         <div>
-          <h2>${d.shortDay}, ${d.date} &mdash; ${d.title}</h2>
-          <p class="subtitle">${week.label} (${week.dates}) &middot; ${week.theme}</p>
+          <h2>${d.shortDay}, ${d.date}, 2026 &mdash; ${d.title}</h2>
+          <p class="subtitle">${week.label} (${week.dates}) &middot; Fort Worth Sunset: ${sunsetNote}</p>
         </div>
       </div>
 
       <div class="day-summary">
         <div>
           <div class="metric-label">Workout</div>
-          <div class="metric-val ${d.isRace ? 'rose' : (d.isCompleted ? 'emerald' : 'blue')}">${d.workout}</div>
+          <div class="metric-val ${d.isRace ? "rose" : "blue"}">${d.workout}</div>
         </div>
         <div>
           <div class="metric-label">Target Pace</div>
@@ -1104,7 +1079,7 @@ function renderDayDetail() {
           <div class="metric-val">${d.focus}</div>
         </div>
         <div>
-          <div class="metric-label">Fuel &amp; Recovery</div>
+          <div class="metric-label">Fuel &amp; Hydration</div>
           <div class="metric-val amber">${d.nutrition}</div>
         </div>
       </div>
@@ -1119,17 +1094,18 @@ function renderDayDetail() {
 }
 
 function renderOverview() {
-  const tbody = document.getElementById('overviewBody');
-  let rows = '';
-  planWeeks.forEach((week, wIdx) => {
+  const tbody = document.getElementById("overviewBody");
+  let rows = "";
+  taperWeeks.forEach((week, wIdx) => {
     rows += `<tr class="week-divider"><td colspan="4">${week.label} (${week.dates})</td></tr>`;
     week.days.forEach((d, dIdx) => {
+      const sunsetNote = fwSunsets[d.date] || "5:23 PM CST";
       rows += `
-        <tr class="clickable ${d.isRace ? 'race-row' : ''}" onclick="jumpToDay(${wIdx}, ${dIdx})">
+        <tr class="clickable ${d.isRace ? "race-row" : ""}" onclick="jumpToDay(${wIdx}, ${dIdx})">
           <td><strong>${d.shortDay}, ${d.date}</strong></td>
           <td>${d.workout}</td>
           <td>${d.pace}</td>
-          <td>${d.focus}</td>
+          <td>${d.focus} <em>(FW Sunset: ${sunsetNote})</em></td>
         </tr>
       `;
     });
@@ -1138,57 +1114,48 @@ function renderOverview() {
 }
 
 function getPhaseClass(phase) {
-  if (phase === 'anchor') return 'p-anchor';
-  if (phase === 'split') return 'p-split';
-  if (phase === 'lake') return 'p-cruise';
-  if (phase === 'climb') return 'p-climb';
-  return 'p-kick';
+  if (phase === "restraint") return "p-restraint";
+  if (phase === "cruise") return "p-cruise";
+  if (phase === "climb") return "p-climb";
+  return "p-kick";
 }
 
-function renderKmTable(filter = 'all') {
-  const tbody = document.getElementById('kmTableBody');
-  const filtered = kmSplits.filter(row => {
-    if (filter === 'all') return true;
-    if (filter === 'milestones') return row.milestone || row.isSplit || row.isHalf || row.isFinish || row.cue.includes('FUEL');
-    return row.phase === filter;
+function renderHalfKm(filter = "all") {
+  const tbody = document.getElementById("halfKmBody");
+  const list = halfKmData.filter(r => {
+    if (filter === "all") return true;
+    if (filter === "gels") return r.hasGel;
+    if (filter === "stations") return r.hasStation;
+    if (filter === "climb") return r.phase === "climb";
+    if (filter === "close") return r.phase === "kick";
+    return true;
   });
 
-  tbody.innerHTML = filtered.map(r => {
-    let rowClass = '';
-    if (r.isSplit) rowClass = 'split-row';
-    else if (r.isHalf) rowClass = 'half-row';
-    else if (r.isFinish) rowClass = 'race-row';
-    else if (r.milestone) rowClass = 'milestone-row';
+  tbody.innerHTML = list.map((r, i) => {
+    let rowClass = "";
+    if (i === list.length - 1 && filter === "all") rowClass = "race-row";
+    else if (r.hasGel) rowClass = "fuel-row";
+    else if (r.phase === "climb") rowClass = "climb-row";
+    else if (r.hasStation) rowClass = "station-row";
 
     return `
       <tr class="${rowClass}">
-        <td><strong>${r.km === 42 ? '42.2' : r.km} km</strong> <span style="color:var(--text-muted);font-size:0.78rem;">(${r.mi} mi)</span></td>
+        <td><strong>${r.segLabel}</strong> <span style="color:var(--text-muted);font-size:0.75rem;">(${r.segMiLabel})</span></td>
+        <td><strong>${r.cumKmLabel}</strong> <span style="color:var(--text-muted);font-size:0.75rem;">(${r.cumMiLabel})</span></td>
         <td><span class="phase-pill ${getPhaseClass(r.phase)}">${r.phaseLabel}</span></td>
-        <td><strong>${r.street}</strong></td>
-        <td style="color:var(--text-secondary);font-size:0.81rem;">${r.terrain}</td>
-        <td><strong style="color:var(--accent-emerald);">${r.paceKm}/km</strong> <span style="color:var(--text-muted);font-size:0.78rem;">(${r.paceMi}/mi)</span></td>
-        <td><strong>${r.cum}</strong></td>
-        <td style="font-size:0.82rem;color:var(--text-secondary);">${r.cue}</td>
+        <td><strong style="color:var(--accent-emerald);">${r.paceKm}</strong> <span style="color:var(--text-muted);font-size:0.75rem;">(${r.paceMi})</span></td>
+        <td><strong>${r.cumTime}</strong></td>
+        <td>${r.clockTime}</td>
+        <td style="font-size:0.8rem;color:var(--text-secondary);">${r.cue}</td>
       </tr>
     `;
-  }).join('');
+  }).join("");
 }
 
-function filterKmTable(filter, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderKmTable(filter);
-}
-
-function selectWeek(idx) {
-  currentWeekIdx = idx;
-  currentDayIdx = 0;
-  renderDaily();
-}
-
-function selectDay(idx) {
-  currentDayIdx = idx;
-  renderDaily();
+function filterHalfKm(filter, btn) {
+  document.querySelectorAll("#halfKmFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderHalfKm(filter);
 }
 
 function renderDaily() {
@@ -1199,7 +1166,7 @@ function renderDaily() {
 
 renderDaily();
 renderOverview();
-renderKmTable('all');
+renderHalfKm("all");
 </script>
 
 </body>
