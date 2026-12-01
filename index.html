@@ -3,591 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BMW Dallas Marathon (Dec 13, 2026) — Corral B, Hüma Fueling & 0.5 KM Pacing Guide</title>
+<title>BMW Dallas Marathon (Dec 13, 2026) — Minimalist Taper & 0.5 KM Guide</title>
 <style>
   :root {
-    --bg-primary: #0a0f1d;
-    --bg-secondary: #131d31;
-    --bg-tertiary: #1c2942;
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --accent-blue: #38bdf8;
-    --accent-emerald: #34d399;
-    --accent-amber: #fbbf24;
-    --accent-rose: #f43f5e;
-    --accent-purple: #c084fc;
-    --border: #2d3e5e;
+    --bg: #0b1020;
+    --card: #131c31;
+    --card-2: #192540;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #f43f5e;
+    --purple: #c084fc;
+    --line: #273754;
   }
 
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   body {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    line-height: 1.5;
-    padding: 20px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 12px;
+    font-size: 14px;
   }
 
-  .container {
-    max-width: 1280px;
+  .wrap {
+    max-width: 920px;
     margin: 0 auto;
   }
 
-  .header {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
+  .top {
+    background: var(--card);
+    border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 22px 24px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
   }
 
-  .header h1 {
-    font-size: 1.5rem;
-    color: var(--accent-blue);
+  .top h1 {
+    font-size: 1.22rem;
+    color: var(--blue);
     margin-bottom: 4px;
   }
 
-  .header p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
+  .top p {
+    font-size: 0.84rem;
+    color: var(--muted);
   }
 
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-top: 10px;
+    margin-bottom: 12px;
   }
 
-  .badge {
-    background: var(--bg-tertiary);
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-  }
-
-  .badge.blue { color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.4); }
-  .badge.rose { color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.45); }
-  .badge.amber { color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.4); }
-  .badge.emerald { color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.4); }
-  .badge.purple { color: var(--accent-purple); border: 1px solid rgba(192, 132, 252, 0.4); }
-
-  .view-tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .tab-btn {
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
+  .nav button {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 8px;
+    font-weight: 700;
+    font-size: 0.82rem;
     cursor: pointer;
-    transition: all 0.15s ease;
   }
 
-  .tab-btn:hover {
-    border-color: var(--accent-blue);
-    color: var(--text-primary);
-  }
-
-  .tab-btn.active {
-    background: var(--accent-blue);
-    color: var(--bg-primary);
-    border-color: var(--accent-blue);
+  .nav button.active {
+    background: var(--blue);
+    color: var(--bg);
+    border-color: var(--blue);
   }
 
   .panel { display: none; }
   .panel.active { display: block; }
 
-  .week-selector {
+  .week-bar {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .week-bar button {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 9px 10px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.8rem;
+  }
+
+  .week-bar button.active {
+    border-color: var(--green);
+    background: rgba(52, 211, 153, 0.12);
+  }
+
+  .week-bar strong { display: block; color: var(--green); }
+  .week-bar span { color: var(--muted); font-size: 0.74rem; }
+
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
     margin-bottom: 12px;
   }
 
-  .week-btn {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    color: var(--text-secondary);
-    padding: 12px 14px;
-    border-radius: 10px;
+  .day-strip button {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 4px;
+    text-align: center;
     cursor: pointer;
-    text-align: left;
-    transition: all 0.15s ease;
   }
 
-  .week-btn:hover { border-color: var(--accent-blue); }
-
-  .week-btn.active {
-    background: rgba(56, 189, 248, 0.14);
-    border-color: var(--accent-blue);
-    color: var(--text-primary);
-  }
-
-  .week-btn .wk-title {
-    font-size: 0.92rem;
+  .day-strip button.active {
+    background: var(--green);
+    color: var(--bg);
+    border-color: var(--green);
     font-weight: 700;
-    color: var(--accent-blue);
   }
 
-  .week-btn .wk-sub {
-    font-size: 0.78rem;
-    color: var(--text-muted);
+  .day-strip button.race {
+    border-color: var(--rose);
+  }
+
+  .day-strip button.race.active {
+    background: var(--rose);
+    color: #fff;
+    border-color: var(--rose);
+  }
+
+  .d-top { font-size: 0.75rem; font-weight: 700; }
+  .d-sub { font-size: 0.66rem; color: var(--muted); margin-top: 2px; }
+  .day-strip button.active .d-sub { color: rgba(11, 16, 32, 0.85); }
+  .day-strip button.race.active .d-sub { color: #fff; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .card h2 {
+    font-size: 1.08rem;
+    margin-bottom: 4px;
+  }
+
+  .sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .kv-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.4px;
+  }
+
+  .kv-val {
+    font-size: 0.86rem;
+    font-weight: 700;
     margin-top: 2px;
   }
 
-  .day-selector {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
-    margin-bottom: 18px;
+  .c-blue { color: var(--blue); }
+  .c-green { color: var(--green); }
+  .c-amber { color: var(--amber); }
+  .c-rose { color: var(--rose); }
+  .c-purple { color: var(--purple); }
+
+  .note {
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid var(--blue);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: var(--text);
+    margin-bottom: 12px;
   }
 
-  .day-btn {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    color: var(--text-secondary);
-    padding: 10px 6px;
-    border-radius: 10px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.15s ease;
+  .step {
+    border-left: 2px solid var(--line);
+    padding-left: 12px;
+    margin-left: 4px;
+    margin-bottom: 12px;
   }
 
-  .day-btn:hover { border-color: var(--accent-emerald); }
+  .step:last-child { margin-bottom: 0; }
+  .step-time { font-size: 0.75rem; font-weight: 700; color: var(--amber); }
+  .step-title { font-size: 0.9rem; font-weight: 700; margin: 2px 0; }
+  .step-body { font-size: 0.82rem; color: var(--muted); }
 
-  .day-btn.active {
-    background: var(--accent-emerald);
-    color: var(--bg-primary);
-    border-color: var(--accent-emerald);
-  }
-
-  .day-btn.active .day-meta {
-    color: rgba(10, 15, 29, 0.88);
-    font-weight: 600;
-  }
-
-  .day-btn.race-day { border-color: var(--accent-rose); }
-  .day-btn.race-day .day-name { color: var(--accent-rose); }
-  .day-btn.race-day.active { background: var(--accent-rose); color: #fff; }
-  .day-btn.race-day.active .day-name,
-  .day-btn.race-day.active .day-meta { color: #fff; }
-
-  .day-name { font-size: 0.82rem; font-weight: 700; }
-  .day-meta {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    margin-top: 3px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 18px;
-  }
-
-  .day-header {
+  .filters {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 6px;
+    margin-bottom: 10px;
   }
 
-  .day-header h2 { font-size: 1.3rem; color: var(--text-primary); }
-  .day-header .subtitle { color: var(--text-muted); font-size: 0.88rem; margin-top: 2px; }
-
-  .day-summary {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 20px;
+  .filters button {
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
   }
 
-  .metric-label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--text-muted);
-    margin-bottom: 4px;
+  .filters button.active {
+    background: var(--green);
+    color: var(--bg);
+    border-color: var(--green);
   }
 
-  .metric-val { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
-  .metric-val.blue { color: var(--accent-blue); }
-  .metric-val.emerald { color: var(--accent-emerald); }
-  .metric-val.amber { color: var(--accent-amber); }
-  .metric-val.rose { color: var(--accent-rose); }
-  .metric-val.purple { color: var(--accent-purple); }
-
-  .guardrail-box {
-    background: rgba(251, 191, 36, 0.1);
-    border-left: 3px solid var(--accent-amber);
-    border-radius: 6px;
-    padding: 12px 14px;
-    margin-bottom: 20px;
-    font-size: 0.88rem;
-    color: var(--text-primary);
+  .table-box {
+    overflow-x: auto;
+    max-height: 560px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 9px;
   }
-
-  .guardrail-box strong { color: var(--accent-amber); }
-
-  .guardrail-box.emerald-box {
-    background: rgba(52, 211, 153, 0.1);
-    border-left-color: var(--accent-emerald);
-  }
-  .guardrail-box.emerald-box strong { color: var(--accent-emerald); }
-
-  .timeline {
-    position: relative;
-    border-left: 2px solid var(--border);
-    margin-left: 12px;
-    padding-left: 20px;
-  }
-
-  .timeline-item { position: relative; margin-bottom: 16px; }
-  .timeline-item:last-child { margin-bottom: 0; }
-
-  .timeline-item::before {
-    content: "";
-    position: absolute;
-    left: -27px;
-    top: 6px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--border);
-  }
-
-  .timeline-item.run::before { background: var(--accent-blue); box-shadow: 0 0 6px var(--accent-blue); }
-  .timeline-item.race::before { background: var(--accent-rose); box-shadow: 0 0 8px var(--accent-rose); }
-  .timeline-item.nutrition::before { background: var(--accent-emerald); }
-  .timeline-item.recovery::before { background: var(--accent-purple); }
-  .timeline-item.work::before { background: var(--accent-amber); }
-
-  .time-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
-
-  .entry-box {
-    background: var(--bg-primary);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 16px;
-  }
-
-  .entry-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 4px;
-  }
-
-  .entry-title { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
-
-  .tag {
-    font-size: 0.66rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
-
-  .tag.run { background: rgba(56, 189, 248, 0.18); color: var(--accent-blue); }
-  .tag.race { background: rgba(244, 63, 94, 0.2); color: var(--accent-rose); }
-  .tag.nutrition { background: rgba(52, 211, 153, 0.18); color: var(--accent-emerald); }
-  .tag.recovery { background: rgba(192, 132, 252, 0.18); color: var(--accent-purple); }
-  .tag.work { background: rgba(251, 191, 36, 0.18); color: var(--accent-amber); }
-
-  .entry-body { font-size: 0.87rem; color: var(--text-secondary); }
-
-  .table-wrap { overflow-x: auto; max-height: 700px; overflow-y: auto; }
-  .panel:not(#panel-halfkm) .table-wrap { max-height: none; overflow-y: visible; }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.83rem;
+    font-size: 0.78rem;
   }
 
   th, td {
+    padding: 8px 8px;
+    border-bottom: 1px solid var(--line);
     text-align: left;
-    padding: 9px 10px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: middle;
+    vertical-align: top;
   }
 
   th {
-    font-size: 0.7rem;
+    background: var(--card-2);
+    color: var(--muted);
+    font-size: 0.68rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-muted);
-    background: var(--bg-tertiary);
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 1;
   }
 
-  tr.clickable { cursor: pointer; transition: background 0.12s ease; }
-  tr.clickable:hover { background: rgba(56, 189, 248, 0.08); }
-  tr.race-row { background: rgba(244, 63, 94, 0.12); }
-  tr.fuel-row { background: rgba(52, 211, 153, 0.1); }
-  tr.station-row { background: rgba(56, 189, 248, 0.07); }
-  tr.climb-row { background: rgba(251, 191, 36, 0.1); }
+  tr.gel-row { background: rgba(52, 211, 153, 0.1); }
+  tr.stn-row { background: rgba(56, 189, 248, 0.06); }
+  tr.race-end { background: rgba(244, 63, 94, 0.14); }
 
-  tr.week-divider td {
-    background: var(--bg-tertiary);
-    color: var(--accent-blue);
-    font-weight: 700;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    padding: 8px 12px;
-  }
-
-  .phase-pill {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 0.69rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .p-restraint { background: rgba(192, 132, 252, 0.18); color: var(--accent-purple); }
-  .p-cruise { background: rgba(56, 189, 248, 0.18); color: var(--accent-blue); }
-  .p-climb { background: rgba(244, 63, 94, 0.2); color: var(--accent-rose); }
-  .p-kick { background: rgba(52, 211, 153, 0.2); color: var(--accent-emerald); }
-
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .filter-btn {
-    background: var(--bg-tertiary);
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .filter-btn.active {
-    background: var(--accent-emerald);
-    color: var(--bg-primary);
-    border-color: var(--accent-emerald);
-  }
-
-  .ref-grid {
+  .stack {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 10px;
   }
 
-  .ref-card h3 {
-    font-size: 1.05rem;
-    color: var(--accent-blue);
-    margin-bottom: 12px;
+  .item {
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 12px;
   }
 
-  .strategy-item {
-    background: var(--bg-primary);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-  }
+  .item strong { display: block; color: var(--green); margin-bottom: 3px; font-size: 0.88rem; }
+  .item p { font-size: 0.82rem; color: var(--muted); }
 
-  .strategy-item:last-child { margin-bottom: 0; }
-  .strategy-title { font-size: 0.9rem; font-weight: 700; color: var(--accent-emerald); margin-bottom: 4px; }
-  .strategy-text { font-size: 0.85rem; color: var(--text-secondary); }
-
-  @media (max-width: 860px) {
-    .week-selector { grid-template-columns: 1fr; }
-    .day-selector { grid-template-columns: repeat(4, 1fr); }
-    .ref-grid { grid-template-columns: 1fr; }
+  @media (max-width: 600px) {
+    .day-strip { grid-template-columns: repeat(4, 1fr); }
+    .kv-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-
-<div class="container">
-  <div class="header">
-    <div>
-      <h1>2026 BMW Dallas Marathon — Corral B, Hüma Fueling &amp; 0.5 KM Guide</h1>
-      <p>Nov 30 – Dec 13, 2026 &middot; Corral B: Closes <strong>8:00 AM</strong>, Starts <strong>8:10 AM CST</strong> &middot; Target: <strong>3:14:00</strong> (4:35.2/km | 7:22.7/mi)</p>
-      <div class="badges">
-        <span class="badge blue">42-yr M · 5'5" (165 cm) · 160 lb (72.6 kg)</span>
-        <span class="badge emerald">Hüma Chia Gels (~24–25g CHO) · ~20 Pouches Available</span>
-        <span class="badge purple">2 Caffeinated (Chocolate, Raspberries) + 3 Decaf</span>
-        <span class="badge rose">Dec 13, 2026 · 843 ft (257 m) Gain · ~47–49°F (8–9°C)</span>
-      </div>
-    </div>
-
-    <div class="view-tabs">
-      <button class="tab-btn active" onclick="switchPanel('daily', this)">14-Day Plan</button>
-      <button class="tab-btn" onclick="switchPanel('overview', this)">14-Day Overview</button>
-      <button class="tab-btn" onclick="switchPanel('halfkm', this)">0.5 KM Pacing &amp; Hüma Fuel</button>
-      <button class="tab-btn" onclick="switchPanel('reference', this)">Assessment &amp; Fuel Rules</button>
-    </div>
+<div class="wrap">
+  <div class="top">
+    <h1>BMW Dallas Marathon — Taper &amp; 0.5 KM Guide</h1>
+    <p>Dec 1–13, 2026 &middot; Target: 3:14:00 (4:35/km | 7:23/mi) &middot; Corral B: 8:00 AM close / 8:10 AM CST start</p>
   </div>
 
-  <!-- PANEL 1: 14-DAY PLAN -->
-  <div id="panel-daily" class="panel active">
-    <div class="week-selector" id="weekSelector"></div>
-    <div class="day-selector" id="daySelector"></div>
-    <div id="dayDetail"></div>
+  <div class="nav">
+    <button class="active" onclick="showTab('plan', this)">Daily Taper</button>
+    <button onclick="showTab('splits', this)">0.5 KM Splits</button>
+    <button onclick="showTab('rules', this)">Assessment &amp; Fuel</button>
   </div>
 
-  <!-- PANEL 2: 14-DAY OVERVIEW -->
-  <div id="panel-overview" class="panel">
+  <!-- TAB 1: DAILY TAPER -->
+  <div id="tab-plan" class="panel active">
+    <div class="week-bar" id="weekBar"></div>
+    <div class="day-strip" id="dayStrip"></div>
+    <div id="dayView"></div>
+  </div>
+
+  <!-- TAB 2: 0.5 KM SPLITS -->
+  <div id="tab-splits" class="panel">
     <div class="card">
-      <div class="day-header">
+      <h2>0.5 KM (0.31 MI) Pacing &amp; Hüma Fueling</h2>
+      <p class="sub">8:10 AM CST Corral B start &middot; ~60 g carbs/hr with Hüma gels (~24–25 g each) + plain water at aid stations</p>
+
+      <div class="kv-grid">
         <div>
-          <h2>Complete 14-Day Schedule (Mon, Nov 30 – Sun, Dec 13, 2026)</h2>
-          <p class="subtitle">All Fort Worth runs finish on or before local sunset (5:22–5:24 PM CST). Click any row to open its full timeline.</p>
+          <div class="kv-label">Target Finish</div>
+          <div class="kv-val c-green">3:14:00 (4:35/km | 7:23/mi)</div>
+        </div>
+        <div>
+          <div class="kv-label">Corral B Timing</div>
+          <div class="kv-val c-purple">In by 8:00 AM &middot; Gun 8:10 AM CST</div>
+        </div>
+        <div>
+          <div class="kv-label">Hüma Gels (Race Day)</div>
+          <div class="kv-val c-blue">6–7 of ~20 pouches (Stns 2,4,6,8,10,12 + opt 15)</div>
+        </div>
+        <div>
+          <div class="kv-label">Caffeine (25 mg each)</div>
+          <div class="kv-val c-rose">Stn 10 (Raspberries) &amp; Stn 12 (Chocolate)</div>
         </div>
       </div>
-      <div class="table-wrap">
+
+      <div class="filters" id="splitFilters">
+        <button class="active" onclick="renderSplits('all', this)">All 85 Splits</button>
+        <button onclick="renderSplits('gels', this)">Gel Stations</button>
+        <button onclick="renderSplits('stations', this)">16 Aid Stations</button>
+        <button onclick="renderSplits('climb', this)">Mi 18–20 Climb</button>
+      </div>
+
+      <div class="table-box">
         <table>
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Workout — km (mi)</th>
-              <th>Target Pace — min/km (min/mi)</th>
-              <th>Finish Window / Sunset Rule &amp; Focus</th>
+              <th>Seg KM (MI)</th>
+              <th>Cum Dist</th>
+              <th>Pace /km (/mi)</th>
+              <th>Cum Time</th>
+              <th>Station &amp; Hüma Action</th>
             </tr>
           </thead>
-          <tbody id="overviewBody"></tbody>
+          <tbody id="splitsBody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- PANEL 3: 0.5 KM PACING & HUMA FUEL -->
-  <div id="panel-halfkm" class="panel">
+  <!-- TAB 3: ASSESSMENT & FUEL -->
+  <div id="tab-rules" class="panel">
     <div class="card">
-      <div class="day-header">
-        <div>
-          <h2>0.5 KM by 0.5 KM Race Pacing, Hydration Stations &amp; Hüma Gel Plan (Dec 13, 2026)</h2>
-          <p class="subtitle">Corral B closes 8:00 AM, starts 8:10 AM CST &middot; Target finish: 3:14:00 (11:24 AM CST) &middot; ~60 g carbs/hr with Hüma Chia Energy Gels + water at hydration stations.</p>
+      <h2>Objective Assessment &amp; Race Rules</h2>
+      <p class="sub">Grounded in your Strava history, 160 lb (72.6 kg) / 5'5" (165 cm) mechanics, 843 ft (257 m) climb, and Hüma gel stash</p>
+      <div class="stack">
+        <div class="item">
+          <strong>Realistic Sub-3:14:00 Odds: ~42% (CI 30%–54%)</strong>
+          <p>Your ~1:31 half marathon (11/8/26), 32:37 8K (11/26/26), 20.09 mi (32.33 km) run (11/16/26), and 3:18:46 prior marathon best support sub-3:15 speed, while 2026 marathons (3:21:11, 3:24:24), ~20–41 mi (~32–66 km) weekly volume, hill cost at 160 lb / 5'5", fasted water-only late fade on 11/30, and second-hand plated shoes keep 3:14 on the razor's edge. Expected window: ~3:15:30–3:19:00 (~7:27–7:35/mi | ~4:38–4:43/km).</p>
         </div>
-      </div>
-
-      <div class="day-summary">
-        <div>
-          <div class="metric-label">Target Finish Time</div>
-          <div class="metric-val emerald">3:14:00 (4:35.2/km | 7:22.7/mi)</div>
+        <div class="item">
+          <strong>Hüma Gel Plan (~20 Pouches Total)</strong>
+          <p>Use caffeine-free Hüma gels (Mangoes, Blueberries, Apples &amp; Cinnamon; ~24–25 g CHO, 0 mg caffeine) at Stations 2, 4, 6, and 8; caffeinated Hüma gels (25 mg each) at Station 10 (Raspberries) and Station 12 (Chocolate, Mi 18.6 / 29.9 km); optional caffeine-free gel at Station 15 (Mi 23.2 / 37.3 km). Wash every gel down with plain water.</p>
         </div>
-        <div>
-          <div class="metric-label">Corral B Staging &amp; Start</div>
-          <div class="metric-val purple">In by 8:00 AM · Gun at 8:10 AM CST</div>
-        </div>
-        <div>
-          <div class="metric-label">Hüma Gel Budget (~60 g CHO/hr)</div>
-          <div class="metric-val blue">6–7 Pouches Race Day (of ~20 Total)</div>
-        </div>
-        <div>
-          <div class="metric-label">Caffeine Timing (25 mg per pouch)</div>
-          <div class="metric-val rose">Stn 10 (Raspberries) &amp; Stn 12 (Chocolate)</div>
-        </div>
-      </div>
-
-      <div class="guardrail-box emerald-box">
-        <strong>Corral B &amp; Hüma Gel Execution Logic:</strong> Corral B closes at <strong>8:00 AM</strong> and starts at <strong>8:10 AM CST</strong> (with a 3:15 pacer option if present in your corral, or self-paced restraint). Use <strong>caffeine-free Hüma gels</strong> (Mangoes, Blueberries, or Apples &amp; Cinnamon; ~24–25 g carbs, 0 mg caffeine) at <strong>Stations 2, 4, 6, and 8</strong>, then take your <strong>caffeinated Hüma gels</strong> (25 mg caffeine each) at <strong>Station 10 (Raspberries)</strong> and <strong>Station 12 (Chocolate, Mile 18.6 / 29.9 km)</strong> right ahead of the Mile 18–20 (~29.0–32.2 km) lake-exit climb, with an <strong>optional caffeine-free Hüma gel at Station 15</strong> (Mile 23.2 / 37.3 km). Wash every gel down with plain water.
-      </div>
-
-      <div class="filter-bar" id="halfKmFilterBar">
-        <button class="filter-btn active" onclick="filterHalfKm('all', this)">All 85 Half-KM Segments (0.0–42.195 km)</button>
-        <button class="filter-btn" onclick="filterHalfKm('gels', this)">Hüma Gel Stations Only</button>
-        <button class="filter-btn" onclick="filterHalfKm('stations', this)">All 16 Hydration Stations</button>
-        <button class="filter-btn" onclick="filterHalfKm('climb', this)">White Rock Exit Climb (km 29.0–32.5)</button>
-        <button class="filter-btn" onclick="filterHalfKm('close', this)">Final Push (km 33.5–42.195)</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Segment KM (MI)</th>
-              <th>Cum. Dist KM (MI)</th>
-              <th>Phase</th>
-              <th>Seg. Pace /km (/mi)</th>
-              <th>Cum. Time</th>
-              <th>Est. Clock (8:10 AM Start)</th>
-              <th>Hydration Station &amp; Hüma Gel Action</th>
-            </tr>
-          </thead>
-          <tbody id="halfKmBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL 4: ASSESSMENT & FUEL RULES -->
-  <div id="panel-reference" class="panel">
-    <div class="ref-grid">
-      <div class="card ref-card">
-        <h3>Objective Fitness &amp; Race-Day Assessment</h3>
-        <div class="strategy-item">
-          <div class="strategy-title">1. What Your Strava Log Proves (Strengths)</div>
-          <div class="strategy-text">You have real race speed and ~2.5–3 hour endurance: <strong>26.54 mi (42.71 km) in 3h 18m 46s (7:30/mi | 4:40/km)</strong> on Feb 23, 2025; <strong>26.45 mi (42.57 km) in 3h 24m 24s (7:44/mi | 4:48/km)</strong> on Mar 1, 2026; <strong>26.41 mi (42.50 km) in 3h 21m 11s (7:40/mi | 4:46/km)</strong> on Apr 25, 2026; <strong>13.22 mi (21.28 km) in ~1:31 (6:54/mi | 4:17/km)</strong> on Nov 8, 2026; <strong>20.09 mi (32.33 km) in 2h 52m 46s (8:36/mi | 5:21/km)</strong> on Nov 16, 2026; <strong>13.23 mi (21.29 km) in 1h 41m (7:42/mi | 4:47/km)</strong> on Nov 22, 2026; and <strong>4.97 mi (8.00 km) in 32:37 (6:33/mi | 4:04/km)</strong> on Nov 26, 2026.</div>
-        </div>
-        <div class="strategy-item">
-          <div class="strategy-title">2. What Limits 3:14:00 (7:23/mi | 4:35/km)</div>
-          <div class="strategy-text">Your 2026 marathons ran 3:21:11 and 3:24:24, weekly volume in fall 2026 generally sat around ~20–41 mi (~32–66 km) with recent dips, you carry <strong>160 lb (72.6 kg) at 5'5" (165 cm)</strong> over <strong>843 ft (257 m)</strong> of climbing mostly after flat Trinity Trails training, your Nov 30 run (12.49 mi / 20.10 km in 1:39:18, 7:57/mi / 4:56/km) showed a late fade after climbing/traffic while fasted on plain water in daily trainers, and second-hand plated shoes have unverified foam wear.</div>
-        </div>
-        <div class="strategy-item">
-          <div class="strategy-title">3. Realistic Forecast &amp; Confidence Interval</div>
-          <div class="strategy-text">With slowing on hills, <strong>~60 g carbs/hr</strong> via Hüma gels, and <strong>second-hand plated shoes</strong>, realistic sub-3:14:00 probability is <strong>~42% (95% CI: 30% – 54%)</strong>, with a most likely finish window of <strong>~3:15:30 – 3:19:00</strong> (~7:27–7:35/mi | ~4:38–4:43/km) and <strong>3:14:00</strong> achievable if carbs settle cleanly, shoes still snap, and you avoid redlining climbs.</div>
-        </div>
-      </div>
-
-      <div class="card ref-card">
-        <h3>Hüma Gel Allocation (~20 Pouches), Aid Stations &amp; Sunset Rules</h3>
-        <div class="strategy-item">
-          <div class="strategy-title">4. How to Allocate Your ~20 Hüma Pouches</div>
-          <div class="strategy-text">Keep <strong>6–7 pouches</strong> reserved strictly for <strong>Dec 13 race day</strong> (4 caffeine-free: Mangoes, Blueberries, or Apples &amp; Cinnamon; 2 caffeinated at 25 mg each: Raspberries &amp; Chocolate; plus 1 optional caffeine-free pouch for Station 15). Use <strong>2–3 pouches</strong> across taper rehearsals (Dec 3 &amp; Dec 5) so your gut tests Hüma's chia/fruit formula at goal effort, leaving <strong>~10–12 pouches</strong> as buffer/post-taper stock.</div>
-        </div>
-        <div class="strategy-item">
-          <div class="strategy-title">5. Exact Gel + Water Aid Station Schedule (~60 g CHO/hr)</div>
-          <div class="strategy-text">Each of the <strong>16 hydration stations</strong> (Mile 2.1 / 3.4 km to Mile 24.6 / 39.6 km) provides water and Gatorade Endurance Formula. Take a Hüma gel (~24–25 g carbs) + plain water at <strong>Station 2 (Mi 4.2 | 6.8 km, decaf)</strong>, <strong>Station 4 (Mi 7.3 | 11.7 km, decaf)</strong>, <strong>Station 6 (Mi 9.3 | 15.0 km, decaf)</strong>, <strong>Station 8 (Mi 12.5 | 20.1 km, decaf)</strong>, <strong>Station 10 (Mi 15.3 | 24.6 km, Raspberries 25 mg caf)</strong>, <strong>Station 12 (Mi 18.6 | 29.9 km, Chocolate 25 mg caf)</strong>, and optional <strong>Station 15 (Mi 23.2 | 37.3 km, decaf)</strong>.</div>
-        </div>
-        <div class="strategy-item">
-          <div class="strategy-title">6. Fort Worth Sunset &amp; Corral B Timing Rules</div>
-          <div class="strategy-text">All Fort Worth runs finish <strong>at or before local sunset</strong> (5:22 PM CST early Dec; 5:23 PM CST Dec 7–12; 5:24 PM CST Dec 13). On Dec 13 in Dallas, Corral B closes at <strong>8:00 AM CST</strong> and starts at <strong>8:10 AM CST</strong> (with a 6.5-hour overall course limit).</div>
+        <div class="item">
+          <strong>Sunset Cutoff Rule</strong>
+          <p>Fort Worth runs are set so their scheduled end equals local sunset (5:22 PM CST Dec 1–6; 5:23 PM CST Dec 7–12; 5:24 PM CST Dec 13). Race day starts in Dallas at 8:10 AM CST (Corral B closes 8:00 AM).</p>
         </div>
       </div>
     </div>
@@ -595,8 +394,7 @@
 </div>
 
 <script>
-const fwSunsets = {
-  "Nov 30": "5:23 PM CST",
+const sunTimes = {
   "Dec 1":  "5:22 PM CST",
   "Dec 2":  "5:22 PM CST",
   "Dec 3":  "5:22 PM CST",
@@ -612,562 +410,262 @@ const fwSunsets = {
   "Dec 13": "5:24 PM CST"
 };
 
-const aidStations = [
-  { num: 1,  mi: 2.1,  km: 3.4,  area: "West of downtown toward Victory Park" },
-  { num: 2,  mi: 4.2,  km: 6.8,  area: "Turtle Creek area" },
-  { num: 3,  mi: 5.7,  km: 9.2,  area: "Fitzhugh Ave & Cole Ave climb" },
-  { num: 4,  mi: 7.3,  km: 11.7, area: "Greenville Ave before half split" },
-  { num: 5,  mi: 8.9,  km: 14.3, area: "Richmond Ave toward Gaston Ave" },
-  { num: 6,  mi: 9.3,  km: 15.0, area: "Gaston Ave descent toward lake" },
-  { num: 7,  mi: 11.5, km: 18.5, area: "West side of White Rock Lake" },
-  { num: 8,  mi: 12.5, km: 20.1, area: "Northwest side of White Rock Lake" },
-  { num: 9,  mi: 14.1, km: 22.7, area: "East Lawther Dr (east lakeside)" },
-  { num: 10, mi: 15.3, km: 24.6, area: "East side of White Rock Lake" },
-  { num: 11, mi: 16.7, km: 26.9, area: "White Rock Lake Trail (southeast)" },
-  { num: 12, mi: 18.6, km: 29.9, area: "Exiting lake near Winsted/Gaston climb" },
-  { num: 13, mi: 20.0, km: 32.2, area: "Gaston Ave near top of climb" },
-  { num: 14, mi: 21.5, km: 34.6, area: "Greenville Ave return" },
-  { num: 15, mi: 23.2, km: 37.3, area: "Ross Ave toward downtown" },
-  { num: 16, mi: 24.6, km: 39.6, area: "Approaching downtown finish" }
+const stations = [
+  { n: 1,  mi: 2.1,  km: 3.4 },
+  { n: 2,  mi: 4.2,  km: 6.8 },
+  { n: 3,  mi: 5.7,  km: 9.2 },
+  { n: 4,  mi: 7.3,  km: 11.7 },
+  { n: 5,  mi: 8.9,  km: 14.3 },
+  { n: 6,  mi: 9.3,  km: 15.0 },
+  { n: 7,  mi: 11.5, km: 18.5 },
+  { n: 8,  mi: 12.5, km: 20.1 },
+  { n: 9,  mi: 14.1, km: 22.7 },
+  { n: 10, mi: 15.3, km: 24.6 },
+  { n: 11, mi: 16.7, km: 26.9 },
+  { n: 12, mi: 18.6, km: 29.9 },
+  { n: 13, mi: 20.0, km: 32.2 },
+  { n: 14, mi: 21.5, km: 34.6 },
+  { n: 15, mi: 23.2, km: 37.3 },
+  { n: 16, mi: 24.6, km: 39.6 }
 ];
 
-// Hüma gel schedule tied to hydration stations (~24-25g CHO per gel -> ~60g/hr)
-// Caffeinated (25 mg each): Raspberries (Stn 10) & Chocolate (Stn 12)
-// Caffeine-free (0 mg): Mangoes, Blueberries, Apples & Cinnamon
-const humaGelStations = {
-  2:  { note: "Hüma Gel #1 (Caffeine-Free — Mangoes/Blueberries/Apples & Cinnamon, ~24–25g CHO, 0mg caf) + plain water at Station 2 (Mi 4.2 | 6.8 km)." },
-  4:  { note: "Hüma Gel #2 (Caffeine-Free — ~24–25g CHO, 0mg caf) + plain water at Station 4 (Mi 7.3 | 11.7 km)." },
-  6:  { note: "Hüma Gel #3 (Caffeine-Free — ~24–25g CHO, 0mg caf) + plain water at Station 6 (Mi 9.3 | 15.0 km)." },
-  8:  { note: "Hüma Gel #4 (Caffeine-Free — ~24–25g CHO, 0mg caf) + plain water at Station 8 (Mi 12.5 | 20.1 km)." },
-  10: { note: "Hüma Gel #5 (CAFFEINATED — Raspberries, ~24–25g CHO, 25mg caf) + plain water at Station 10 (Mi 15.3 | 24.6 km)." },
-  12: { note: "Hüma Gel #6 (CAFFEINATED — Chocolate, ~24–25g CHO, 25mg caf) + plain water at Station 12 (Mi 18.6 | 29.9 km) just ahead of the Mile 18–20 climb." },
-  15: { note: "Hüma Gel #7 (OPTIONAL Caffeine-Free — ~24–25g CHO, 0mg caf) + plain water at Station 15 (Mi 23.2 | 37.3 km) if stomach feels settled." }
+const gelMap = {
+  2:  "Gel #1 (Decaf Hüma) + water @ Stn 2 (4.2 mi / 6.8 km)",
+  4:  "Gel #2 (Decaf Hüma) + water @ Stn 4 (7.3 mi / 11.7 km)",
+  6:  "Gel #3 (Decaf Hüma) + water @ Stn 6 (9.3 mi / 15.0 km)",
+  8:  "Gel #4 (Decaf Hüma) + water @ Stn 8 (12.5 mi / 20.1 km)",
+  10: "Gel #5 (Raspberries 25mg caf) + water @ Stn 10 (15.3 mi / 24.6 km)",
+  12: "Gel #6 (Chocolate 25mg caf) + water @ Stn 12 (18.6 mi / 29.9 km)",
+  15: "Gel #7 (Opt. Decaf Hüma) + water @ Stn 15 (23.2 mi / 37.3 km)"
 };
 
-function fmtTime(totalSec) {
-  const s = Math.round(totalSec);
+function fmtDur(sec) {
+  const s = Math.round(sec);
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
-  return `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  const r = s % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}` : `${m}:${String(r).padStart(2,"0")}`;
 }
 
-function fmtClock810(totalSec) {
-  const startSec = 8 * 3600 + 10 * 60; // Corral B starts at 8:10:00 AM CST
-  let cur = Math.round(startSec + totalSec);
-  const h24 = Math.floor(cur / 3600) % 24;
-  const m = Math.floor((cur % 3600) / 60);
-  const sec = cur % 60;
-  const ampm = h24 >= 12 ? "PM" : "AM";
-  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-  return `${h12}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")} ${ampm}`;
-}
+function fmtPaces(secKm) {
+  const kmM = Math.floor(secKm / 60);
+  const kmS = Math.round(secKm % 60);
+  const kmStr = `${kmM}:${String(kmS === 60 ? 0 : kmS).padStart(2,"0")}`;
 
-function fmtPacePair(secPerKm) {
-  const kmMin = Math.floor(secPerKm / 60);
-  const kmSec = Math.round(secPerKm % 60);
-  const kmStr = `${kmMin}:${String(kmSec === 60 ? 0 : kmSec).padStart(2, "0")}`;
-
-  const secPerMi = secPerKm * 1.609344;
-  const miMin = Math.floor(secPerMi / 60);
-  const miSec = Math.round(secPerMi % 60);
-  const miStr = `${miMin}:${String(miSec === 60 ? 0 : miSec).padStart(2, "0")}`;
+  const secMi = secKm * 1.609344;
+  const miM = Math.floor(secMi / 60);
+  const miS = Math.round(secMi % 60);
+  const miStr = `${miM}:${String(miS === 60 ? 0 : miS).padStart(2,"0")}`;
   return { kmStr, miStr };
 }
 
-function buildHalfKmSegments() {
-  const segments = [];
-  let cumKm = 0;
-  let cumSec = 0;
-  const targetTotalSec = 3 * 3600 + 14 * 60; // 11640s = 3:14:00
+function buildSplits() {
+  const out = [];
+  const target = 3 * 3600 + 14 * 60; // 11640s = 3:14:00
+  const raw = [];
 
-  const rawSteps = [];
   for (let i = 0; i < 84; i++) {
-    const startKm = +(i * 0.5).toFixed(1);
-    const endKm = +((i + 1) * 0.5).toFixed(1);
-    const midKm = startKm + 0.25;
+    const a = +(i * 0.5).toFixed(1);
+    const b = +((i + 1) * 0.5).toFixed(1);
+    const mid = a + 0.25;
+    let p = 273.5, ph = "cruise";
+    if (mid <= 11.0) { p = 282.0; ph = "restraint"; }
+    else if (mid > 28.5 && mid <= 32.5) { p = 281.5; ph = "climb"; }
+    else if (mid > 32.5) { p = 270.5; ph = "kick"; }
+    raw.push({ a, b, len: 0.5, p, ph });
+  }
+  raw.push({ a: 42.0, b: 42.195, len: 0.195, p: 268.0, ph: "kick" });
 
-    let paceSecKm;
-    let phase;
-    let phaseLabel;
+  const scale = target / raw.reduce((acc, x) => acc + x.len * x.p, 0);
+  let cumKm = 0, cumSec = 0;
 
-    if (midKm <= 11.0) {
-      paceSecKm = 282.0;
-      phase = "restraint";
-      phaseLabel = "Early Climb Restraint";
-    } else if (midKm <= 28.5) {
-      paceSecKm = 273.5;
-      phase = "cruise";
-      phaseLabel = "Lake & Rolling Cruise";
-    } else if (midKm <= 32.5) {
-      paceSecKm = 281.5;
-      phase = "climb";
-      phaseLabel = "White Rock Climb Defense";
+  raw.forEach((x, idx) => {
+    const pace = x.p * scale;
+    cumKm = +(cumKm + x.len).toFixed(3);
+    cumSec += x.len * pace;
+
+    const hits = stations.filter(st => st.km > x.a && st.km <= x.b);
+    let hasGel = false, hasStn = false, action = "";
+
+    if (hits.length) {
+      hasStn = true;
+      action = hits.map(st => {
+        if (gelMap[st.n]) { hasGel = true; return gelMap[st.n]; }
+        return `Water/Gatorade sips @ Stn ${st.n} (${st.mi} mi / ${st.km} km)`;
+      }).join(" · ");
+    } else if (x.ph === "restraint") {
+      action = "Restrained early pace";
+    } else if (x.ph === "climb") {
+      action = "Effort over pace on climb";
+    } else if (x.ph === "kick") {
+      action = idx === raw.length - 1 ? "Finish (3:14:00 target)" : "Steady push to finish";
     } else {
-      paceSecKm = 270.5;
-      phase = "kick";
-      phaseLabel = "Downtown Return & Kick";
+      action = "Even aerobic cruise";
     }
 
-    rawSteps.push({ startKm, endKm, lenKm: 0.5, paceSecKm, phase, phaseLabel });
-  }
-
-  rawSteps.push({
-    startKm: 42.0,
-    endKm: 42.195,
-    lenKm: 0.195,
-    paceSecKm: 268.0,
-    phase: "kick",
-    phaseLabel: "Finish Line Kick"
+    const pair = fmtPaces(pace);
+    const bStr = x.b === 42.195 ? "42.195" : x.b.toFixed(1);
+    out.push({
+      segKm: `${x.a.toFixed(1)}–${bStr} km`,
+      segMi: `${(x.a*0.621371).toFixed(2)}–${(x.b*0.621371).toFixed(2)} mi`,
+      cumKm: `${bStr} km`,
+      cumMi: `${(cumKm*0.621371).toFixed(2)} mi`,
+      paceKm: `${pair.kmStr}/km`,
+      paceMi: `${pair.miStr}/mi`,
+      cumTime: idx === raw.length - 1 ? "3:14:00" : fmtDur(cumSec),
+      action,
+      hasGel,
+      hasStn,
+      ph: x.ph
+    });
   });
 
-  const rawSum = rawSteps.reduce((acc, s) => acc + s.lenKm * s.paceSecKm, 0);
-  const scale = targetTotalSec / rawSum;
-
-  for (let idx = 0; idx < rawSteps.length; idx++) {
-    const s = rawSteps[idx];
-    const adjPaceSecKm = s.paceSecKm * scale;
-    const stepSec = s.lenKm * adjPaceSecKm;
-    cumKm = +(cumKm + s.lenKm).toFixed(3);
-    cumSec += stepSec;
-
-    const matchedStations = aidStations.filter(st => st.km > s.startKm && st.km <= s.endKm);
-    let cueParts = [];
-    let hasGel = false;
-    let hasStation = false;
-
-    matchedStations.forEach(st => {
-      hasStation = true;
-      if (humaGelStations[st.num]) {
-        hasGel = true;
-        cueParts.push(`<strong>Stn ${st.num} (${st.mi} mi / ${st.km} km):</strong> ${humaGelStations[st.num].note}`);
-      } else {
-        cueParts.push(`<strong>Stn ${st.num} (${st.mi} mi / ${st.km} km):</strong> Light water/Gatorade sips (${st.area}).`);
-      }
-    });
-
-    if (cueParts.length === 0) {
-      if (s.phase === "restraint") cueParts.push("Hold controlled effort; resist surging in cool morning air.");
-      else if (s.phase === "cruise") cueParts.push("Steady aerobic rhythm; protect quads and keep turnover smooth.");
-      else if (s.phase === "climb") cueParts.push("Effort over clock up the lake-exit climb; shorten stride slightly.");
-      else cueParts.push(idx === rawSteps.length - 1 ? "Cross City Hall Plaza finish at 3:14:00 target!" : "Stay tall and drive toward downtown.");
-    }
-
-    const pacePair = fmtPacePair(adjPaceSecKm);
-    const startMi = (s.startKm * 0.621371).toFixed(2);
-    const endMi = (s.endKm * 0.621371).toFixed(2);
-    const cumMi = (cumKm * 0.621371).toFixed(2);
-
-    segments.push({
-      segLabel: `${s.startKm.toFixed(1)}–${s.endKm === 42.195 ? "42.195" : s.endKm.toFixed(1)} km`,
-      segMiLabel: `${startMi}–${endMi} mi`,
-      cumKmLabel: `${s.endKm === 42.195 ? "42.195" : s.endKm.toFixed(1)} km`,
-      cumMiLabel: `${cumMi} mi`,
-      phase: s.phase,
-      phaseLabel: s.phaseLabel,
-      paceKm: `${pacePair.kmStr}/km`,
-      paceMi: `${pacePair.miStr}/mi`,
-      cumTime: idx === rawSteps.length - 1 ? "3:14:00" : fmtTime(cumSec),
-      clockTime: idx === rawSteps.length - 1 ? "11:24:00 AM" : fmtClock810(cumSec),
-      cue: cueParts.join(" "),
-      hasGel,
-      hasStation
-    });
-  }
-
-  return segments;
+  return out;
 }
 
-const halfKmData = buildHalfKmSegments();
+const splitsData = buildSplits();
 
-const taperWeeks = [
+// Latest start time ending at sunset for Fort Worth runs:
+// Sunset 5:22 PM CST -> e.g. 35 min run starts at 4:47 PM CST (ends 5:22 PM CST)
+// Sunset 5:23 PM CST -> e.g. 25 min run starts at 4:58 PM CST (ends 5:23 PM CST)
+const weeks = [
   {
-    id: 1,
-    label: "Days 1–7: Taper & Hüma Gut/Shoe Check",
-    dates: "Mon, Nov 30 – Sun, Dec 6, 2026",
-    theme: "Shed fatigue after your Nov 30 run (12.49 mi / 20.10 km); finish every Fort Worth run on/before local sunset (5:22–5:23 PM CST).",
+    name: "Week 1 (Dec 1–7)",
+    range: "Tue, Dec 1 – Mon, Dec 7",
     days: [
-      {
-        shortDay: "Mon", date: "Nov 30", shortMeta: "Post-Run Recovery",
-        title: "Post-12.49 mi (20.10 km) Recovery & Evening Reset",
-        workout: "Rest / No Additional Running (12.49 mi / 20.10 km completed earlier today)",
-        pace: "Recovery Only",
-        focus: "Rehydrate, replenish glycogen after running fasted on water earlier, and sleep well.",
-        guardrail: "Fort Worth Sunset Today: 5:23 PM CST. Reserve 6–7 Hüma pouches for Dec 13 and test 2–3 pouches on upcoming taper rehearsals.",
-        nutrition: "High-protein meal + carbs + electrolytes · ~20 Hüma pouches on hand",
-        isRest: true,
-        timeline: [
-          { time: "09:51 PM (Tonight)", type: "nutrition", tag: "RECOVERY", title: "Post-Run Glycogen & Fluid Replenishment", body: "Pair lean protein with easily digestible carbs and sodium/water after today's fasted 12.49 mi (20.10 km) session." },
-          { time: "10:15 PM", type: "recovery", tag: "SLEEP", title: "Wind Down for Sleep", body: "Aim for 7.5–9 hours of sleep to start cutting fatigue 13 days before Dallas." }
-        ]
-      },
-      {
-        shortDay: "Tue", date: "Dec 1", shortMeta: "6.4 km (4 mi) Easy",
-        title: "Easy Aerobic Flush (Finishes Before 5:22 PM Sunset)",
-        workout: "6.4 km (4.0 mi) Easy",
-        pace: "5:30–5:50/km (8:51–9:23/mi)",
-        focus: "Gentle blood flow along Trinity Trails; zero tempo or hill pushing.",
-        nutrition: "Normal balanced meals + steady hydration",
-        timeline: [
-          { time: "07:15 AM – 04:15 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Drink ~2.0–2.5 L (68–85 oz) water across the workday." },
-          { time: "04:30 PM – 05:05 PM", type: "run", tag: "RUN", title: "6.4 km (4.0 mi) Easy Run", body: "Conversational 5:30–5:50/km (8:51–9:23/mi) on Trinity Trails; finishes ~17 min before Fort Worth's 5:22 PM CST sunset." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Dinner & Sleep", body: "Balanced meal with carbs + protein; in bed early enough for full recovery." }
-        ]
-      },
-      {
-        shortDay: "Wed", date: "Dec 2", shortMeta: "Rest / Mobility",
-        title: "Complete Rest & Mobility (Sunset 5:22 PM CST)",
-        workout: "Rest Day",
-        pace: "No Running",
-        focus: "Let legs absorb Tuesday's easy run ahead of Thursday's controlled MP touch.",
-        nutrition: "Steady carbs & protein",
-        isRest: true,
-        timeline: [
-          { time: "07:15 AM – 05:22 PM", type: "recovery", tag: "REST", title: "Off Feet / Light Mobility", body: "No running. Light hip/ankle mobility only; Fort Worth sunset is 5:22 PM CST." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Restorative Sleep", body: "Prioritize 8+ hours of sleep." }
-        ]
-      },
-      {
-        shortDay: "Thu", date: "Dec 3", shortMeta: "11.3 km (7 mi) + Hüma 1",
-        title: "Controlled MP Touch & Hüma Gel Test (Before 5:22 PM Sunset)",
-        workout: "11.3 km (7.0 mi): 3.2 km (2.0 mi) Easy → 4.8 km (3.0 mi) @ 4:34–4:36/km (7:21–7:24/mi) → 3.3 km (2.0 mi) Easy",
-        pace: "MP Touch: 4:34–4:36/km (7:21–7:24/mi) · Easy: 5:30–5:50/km (8:51–9:23/mi)",
-        focus: "Short, controlled sub-3:15 rhythm check (10 days out) while testing 1 caffeine-free Hüma gel + water.",
-        guardrail: "Test 1 Caffeine-Free Hüma Gel (~24–25g CHO, 0mg caf) + Water During the 4.8 km (3.0 mi) Block: Verify gut comfort with chia/fruit puree at goal effort; finish well before 5:22 PM CST sunset.",
-        nutrition: "Pre-run carb snack + 1 caffeine-free Hüma gel + water",
-        timeline: [
-          { time: "07:15 AM – 04:00 PM", type: "work", tag: "WORK", title: "Remote Work + Afternoon Carb Top-Up", body: "Eat a light carb snack (banana/toast/pretzels) around 3:15 PM." },
-          { time: "04:10 PM – 05:05 PM", type: "run", tag: "KEY WORKOUT", title: "11.3 km (7.0 mi) Controlled MP Touch + Hüma Test", body: "3.2 km (2.0 mi) easy → 4.8 km (3.0 mi) @ 4:34–4:36/km (7:21–7:24/mi) with 1 caffeine-free Hüma gel + water → 3.3 km (2.0 mi) easy. Finishes ~17 min before 5:22 PM CST sunset." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Post-Session Refuel & Sleep", body: "Protein + carbs at dinner; 8+ hours of sleep." }
-        ]
-      },
-      {
-        shortDay: "Fri", date: "Dec 4", shortMeta: "Rest Day",
-        title: "Complete Rest Day (Sunset 5:22 PM CST)",
-        workout: "Rest Day",
-        pace: "No Running",
-        focus: "Keep legs fresh for Saturday's rolling-hills & shoe rehearsal.",
-        nutrition: "Balanced nutrition + hydration",
-        isRest: true,
-        timeline: [
-          { time: "07:15 AM – 05:22 PM", type: "recovery", tag: "REST", title: "Full Rest Day", body: "Zero running; keep walking light and feet fresh ahead of Saturday." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Early wind-down for Saturday morning." }
-        ]
-      },
-      {
-        shortDay: "Sat", date: "Dec 5", shortMeta: "12.9 km (8 mi) + Shoe/Gel",
-        title: "Rolling Rehearsal, Second-Hand Plated Shoe & Hüma Check (Before 5:22 PM)",
-        workout: "12.9 km (8.0 mi): 4.8 km (3.0 mi) @ 4:42/km (7:34/mi) → 4.8 km (3.0 mi) @ 4:34/km (7:21/mi) → 3.3 km (2.0 mi) Easy",
-        pace: "Opener: 4:42/km (7:34/mi) · Cruise: 4:34/km (7:21/mi) · Easy: 5:35/km (8:59/mi)",
-        focus: "Rehearses patient opening + steady cruise over rolling terrain; test your second-hand plated shoes and 1 Hüma gel + water.",
-        guardrail: "Shoe & Gel Audit: Confirm second-hand plated shoes feel stable and blister-free, and verify 1 Hüma gel + water sits smoothly before race week.",
-        nutrition: "Pre-run carbs + 1 Hüma gel + water",
-        timeline: [
-          { time: "07:15 AM – 08:20 AM", type: "run", tag: "KEY WORKOUT", title: "12.9 km (8.0 mi) Rolling & Shoe/Gel Rehearsal", body: "4.8 km (3.0 mi) controlled @ 4:42/km (7:34/mi) → 4.8 km (3.0 mi) @ 4:34/km (7:21/mi) → 3.3 km (2.0 mi) easy with 1 Hüma gel + water. Finishes hours before 5:22 PM CST sunset." },
-          { time: "08:30 AM – 09:30 PM", type: "nutrition", tag: "RECOVERY", title: "Refuel & Sleep", body: "Protein + carbs post-run; normal evening recovery." }
-        ]
-      },
-      {
-        shortDay: "Sun", date: "Dec 6", shortMeta: "8.0 km (5 mi) Easy",
-        title: "Easy Aerobic Run (Finishes Before 5:22 PM Sunset)",
-        workout: "8.0 km (5.0 mi) Easy + 4 x 20s relaxed strides",
-        pace: "Easy: 5:35–5:55/km (8:59–9:31/mi) · Strides: ~4:00/km (~6:26/mi)",
-        focus: "Relaxed aerobic miles one week out from race day; cut any heavy lower-body strength work after today.",
-        nutrition: "Balanced carbs + protein",
-        timeline: [
-          { time: "03:30 PM – 04:20 PM", type: "run", tag: "RUN", title: "8.0 km (5.0 mi) Easy + Strides", body: "Finish by 4:20 PM CST (at least 60 min before Fort Worth's 5:22 PM CST sunset)." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Consistent sleep routine entering Race Week." }
-        ]
-      }
+      { d: "Tue", date: "Dec 1", tag: "6.4 km (4 mi)", title: "Easy Run", dist: "6.4 km (4.0 mi)", dur: "36 min", start: "4:46 PM CST", end: "5:22 PM CST", pace: "5:30–5:50/km (8:51–9:23/mi)", fuel: "Water + post-run meal", steps: [
+        { t: "4:46 PM – 5:22 PM CST (36 min)", title: "6.4 km (4.0 mi) Easy Run", body: "Ends at Fort Worth sunset (5:22 PM CST). Easy effort." }
+      ]},
+      { d: "Wed", date: "Dec 2", tag: "Rest", title: "Rest Day", dist: "0 km (0 mi)", dur: "0 min", start: "—", end: "Sunset 5:22 PM CST", pace: "No run", fuel: "Normal meals + water", steps: [
+        { t: "All Day (Sunset 5:22 PM CST)", title: "Rest & Recovery", body: "No running. Light mobility if desired." }
+      ]},
+      { d: "Thu", date: "Dec 3", tag: "11.3 km (7 mi)", title: "Controlled MP Touch", dist: "11.3 km (7.0 mi)", dur: "55 min", start: "4:27 PM CST", end: "5:22 PM CST", pace: "4.8 km (3 mi) @ 4:34–4:36/km (7:21–7:24/mi)", fuel: "1 Decaf Hüma gel + water", steps: [
+        { t: "4:27 PM – 5:22 PM CST (55 min)", title: "11.3 km (7.0 mi) MP Touch + Hüma Test", body: "3.2 km (2 mi) easy, 4.8 km (3 mi) @ 4:34–4:36/km with 1 Decaf Hüma gel + water, 3.3 km (2 mi) easy. Ends at 5:22 PM CST sunset." }
+      ]},
+      { d: "Fri", date: "Dec 4", tag: "Rest", title: "Rest Day", dist: "0 km (0 mi)", dur: "0 min", start: "—", end: "Sunset 5:22 PM CST", pace: "No run", fuel: "Normal meals + water", steps: [
+        { t: "All Day (Sunset 5:22 PM CST)", title: "Rest Day", body: "Zero running ahead of Saturday's shoe/hill check." }
+      ]},
+      { d: "Sat", date: "Dec 5", tag: "12.9 km (8 mi)", title: "Hills & Shoe Check", dist: "12.9 km (8.0 mi)", dur: "63 min", start: "4:19 PM CST", end: "5:22 PM CST", pace: "4:42/km (7:34/mi) → 4:34/km (7:21/mi)", fuel: "1 Hüma gel + water", steps: [
+        { t: "4:19 PM – 5:22 PM CST (63 min)", title: "12.9 km (8.0 mi) Rolling & Plated Shoe Check", body: "Test second-hand plated shoes and 1 Hüma gel + water; ends at 5:22 PM CST sunset." }
+      ]},
+      { d: "Sun", date: "Dec 6", tag: "8.0 km (5 mi)", title: "Easy + Strides", dist: "8.0 km (5.0 mi)", dur: "45 min", start: "4:37 PM CST", end: "5:22 PM CST", pace: "5:35–5:55/km (8:59–9:31/mi)", fuel: "Normal meals + water", steps: [
+        { t: "4:37 PM – 5:22 PM CST (45 min)", title: "8.0 km (5.0 mi) Easy + 4x20s Strides", body: "Ends at 5:22 PM CST sunset." }
+      ]},
+      { d: "Mon", date: "Dec 7", tag: "8.0 km (5 mi)", title: "Rhythm Tune-Up", dist: "8.0 km (5.0 mi)", dur: "42 min", start: "4:41 PM CST", end: "5:23 PM CST", pace: "3x1 km @ 4:28–4:32/km (7:11–7:18/mi)", fuel: "Normal meals + water", steps: [
+        { t: "4:41 PM – 5:23 PM CST (42 min)", title: "8.0 km (5.0 mi) Rhythm Tune-Up", body: "Ends at 5:23 PM CST sunset." }
+      ]}
     ]
   },
   {
-    id: 2,
-    label: "Days 8–14: Race Week & Dec 13 Marathon",
-    dates: "Mon, Dec 7 – Sun, Dec 13, 2026",
-    theme: "Sharp low-volume tune-ups, 3-day carb load (Dec 10–12), Corral B check, and BMW Dallas Marathon on Dec 13.",
+    name: "Race Week (Dec 8–13)",
+    range: "Tue, Dec 8 – Sun, Dec 13",
     days: [
-      {
-        shortDay: "Mon", date: "Dec 7", shortMeta: "8.0 km (5 mi) Tune",
-        title: "Race-Week Rhythm Tune-Up (Finishes Before 5:23 PM Sunset)",
-        workout: "8.0 km (5.0 mi): 2.4 km (1.5 mi) Easy → 3 x 1.0 km (0.62 mi) @ 4:28–4:32/km (7:11–7:18/mi) w/ 90s jog → 2.6 km (1.64 mi) Easy",
-        pace: "Reps: 4:28–4:32/km (7:11–7:18/mi) · Easy: 5:35–5:55/km (8:59–9:31/mi)",
-        focus: "Brief sub-3:15 rhythm reminder 6 days out; stop well short of fatigue.",
-        nutrition: "140g protein + steady carbs",
-        timeline: [
-          { time: "07:15 AM – 04:00 PM", type: "work", tag: "WORK", title: "Remote Work Block", body: "Hydrate steadily; afternoon carb snack around 3:15 PM." },
-          { time: "04:15 PM – 05:00 PM", type: "run", tag: "KEY WORKOUT", title: "8.0 km (5.0 mi) Rhythm Tune-Up", body: "Finish by 5:00 PM CST (23 min before Fort Worth's 5:23 PM CST sunset)." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Aim for 8+ hours of sleep." }
-        ]
-      },
-      {
-        shortDay: "Tue", date: "Dec 8", shortMeta: "4.8 km (3 mi) Easy",
-        title: "Short Easy Flush (Finishes Before 5:23 PM Sunset)",
-        workout: "4.8 km (3.0 mi) Easy",
-        pace: "5:40–6:00/km (9:07–9:39/mi)",
-        focus: "Keep legs loose with minimal volume.",
-        nutrition: "Balanced carbs + protein + fluids",
-        timeline: [
-          { time: "04:20 PM – 04:50 PM", type: "run", tag: "RUN", title: "4.8 km (3.0 mi) Easy Flush", body: "Finishes ~33 min before Fort Worth's 5:23 PM CST sunset." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "Dinner & Sleep", body: "Relaxed evening and 8+ hours sleep." }
-        ]
-      },
-      {
-        shortDay: "Wed", date: "Dec 9", shortMeta: "4.8 km (3 mi) Easy",
-        title: "Easy Shakeout & Sodium/Carb Prep (Sunset 5:23 PM CST)",
-        workout: "4.8 km (3.0 mi) Easy",
-        pace: "5:40–6:00/km (9:07–9:39/mi)",
-        focus: "Prep low-fiber carbohydrate foods and sodium electrolytes ahead of tomorrow's carb load.",
-        nutrition: "Increase fluids/sodium; prep low-fiber carbs",
-        timeline: [
-          { time: "04:20 PM – 04:50 PM", type: "run", tag: "RUN", title: "4.8 km (3.0 mi) Easy Shakeout", body: "Finishes ~33 min before Fort Worth's 5:23 PM CST sunset." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "PREP", title: "Dinner & Carb-Load Prep", body: "Stage bagels, honey, white rice, bananas, pretzels, and electrolyte packets." }
-        ]
-      },
-      {
-        shortDay: "Thu", date: "Dec 10", shortMeta: "6.4 km (4 mi) + Carb 1",
-        title: "Dress Rehearsal & Carb Load Day 1 (Sunset 5:23 PM CST)",
-        workout: "6.4 km (4.0 mi): 3.2 km (2.0 mi) Easy → 1.6 km (1.0 mi) @ 4:34/km (7:21/mi) → 1.6 km (1.0 mi) Easy",
-        pace: "Cruise Touch: 4:34/km (7:21/mi) · Easy: 5:40–6:00/km (9:07–9:39/mi)",
-        focus: "Test race kit/shoes briefly and begin 3-day glycogen loading (~580–725 g carbs/day, low fiber).",
-        nutrition: "CARB LOAD DAY 1: ~580–725 g carbs (8–10 g/kg for 160 lb / 72.6 kg), low fiber/fat",
-        timeline: [
-          { time: "07:15 AM – 04:15 PM", type: "work", tag: "CARB LOAD DAY 1", title: "Work + High-Carb Low-Fiber Meals", body: "Distribute carbs every 2–3 hours; expect normal 2–3 lb water/glycogen weight gain." },
-          { time: "04:20 PM – 04:55 PM", type: "run", tag: "DRESS REHEARSAL", title: "6.4 km (4.0 mi) Kit & Shoe Check", body: "Finishes ~28 min before Fort Worth's 5:23 PM CST sunset." },
-          { time: "06:30 PM – 09:30 PM", type: "nutrition", tag: "SLEEP", title: "High-Carb Dinner & Sleep", body: "Low-fiber carb dinner; 8+ hours sleep." }
-        ]
-      },
-      {
-        shortDay: "Fri", date: "Dec 11", shortMeta: "Rest + Expo + Carb 2",
-        title: "Rest, Expo Bib Pickup & Carb Load Day 2 (Sunset 5:23 PM CST)",
-        workout: "Rest Day (No Running)",
-        pace: "No Running",
-        focus: "Pick up packet at Kay Bailey Hutchison Convention Center (11:00 AM–6:00 PM), stay off feet, and continue carb loading.",
-        guardrail: "Fort Worth Sunset Today: 5:23 PM CST. Keep walking minimal at the Expo so calves and quads stay fresh.",
-        nutrition: "CARB LOAD DAY 2: ~580–725 g carbs, low fiber, steady sodium",
-        isRest: true,
-        timeline: [
-          { time: "07:15 AM – 04:30 PM", type: "nutrition", tag: "CARB LOAD DAY 2", title: "Carb Load & Hydration", body: "Steady low-fiber carbs + 500–750 mg sodium with morning/evening fluids." },
-          { time: "01:00 PM – 03:30 PM", type: "recovery", tag: "EXPO", title: "Dallas Expo Bib & Corral B Check", body: "Pick up bib during Expo hours (11:00 AM–6:00 PM; no race-day pickup) and verify Corral B staging." },
-          { time: "08:30 PM – 09:30 PM", type: "recovery", tag: "KEY SLEEP", title: "Sleep Night (2 Nights Out)", body: "Prioritize deep sleep two nights before race day." }
-        ]
-      },
-      {
-        shortDay: "Sat", date: "Dec 12", shortMeta: "3.2 km (2 mi) + Carb 3",
-        title: "Pre-Race Shakeout & Carb Load Day 3 (Sunset 5:23 PM CST)",
-        workout: "3.2 km (2.0 mi) Very Easy + 3 x 15s relaxed strides",
-        pace: "5:45–6:05/km (9:15–9:47/mi)",
-        focus: "Biggest carb meal at lunch, light low-fiber dinner by ~6:00 PM, pack 6–7 Hüma gels (4 decaf + 2 caffeinated + 1 optional decaf).",
-        nutrition: "CARB LOAD DAY 3: Big lunch · Light dinner by 6:00 PM · Pack 6–7 Hüma gels",
-        timeline: [
-          { time: "08:30 AM – 08:50 AM", type: "run", tag: "SHAKEOUT", title: "3.2 km (2.0 mi) Easy Shakeout", body: "Short, easy morning jog in Fort Worth (well before 5:23 PM CST sunset)." },
-          { time: "12:00 PM – 06:00 PM", type: "nutrition", tag: "CARB LOAD DAY 3", title: "Carb Lunch, Rest & Early Light Dinner", body: "Eat main carbs at lunch; stage second-hand plated shoes, bib, phone/Runna, and 6–7 Hüma pouches; eat a simple, low-fiber dinner around 5:30–6:00 PM." },
-          { time: "08:30 PM – 09:00 PM", type: "recovery", tag: "SLEEP", title: "Pre-Race Sleep", body: "Set alarms for early race-morning fueling." }
-        ]
-      },
-      {
-        shortDay: "Sun", date: "Dec 13", shortMeta: "RACE: 3:14:00 (8:10 AM)",
-        title: "2026 BMW DALLAS MARATHON — CORRAL B (Closes 8:00 AM / Starts 8:10 AM CST)",
-        workout: "42.195 km (26.22 mi) — Target: 3:14:00 (4:35.2/km | 7:22.7/mi)",
-        pace: "Controlled early climb → steady cruise → effort-paced Mile 18–20 climb → strong close",
-        focus: "Be in Corral B before 8:00 AM close for the 8:10 AM CST start; take Hüma gels (~24–25g CHO) with water at Stations 2, 4, 6, 8, 10, 12 (and optional 15).",
-        nutrition: "Pre-race: 120–150 g carbs + 500–700 mg Na · Race: ~60 g carbs/hr with Hüma + water",
-        isRace: true,
-        timeline: [
-          { time: "04:45 AM – 05:30 AM", type: "nutrition", tag: "PRE-RACE FUEL", title: "Pre-Race Breakfast & Hydration", body: "Consume ~120–150 g easily digestible carbs (bagel, honey, banana) + ~16 oz (475 mL) fluid with 500–700 mg sodium + coffee; finish heavy drinking ~45 min before start." },
-          { time: "07:00 AM – 08:00 AM", type: "race", tag: "CORRAL B", title: "Dallas City Hall Plaza & Corral B Entry (Closes 8:00 AM)", body: "Arrive by 7:00 AM; enter Corral B before it closes at 8:00 AM CST for the 8:10 AM CST start." },
-          { time: "08:10 AM – 11:24 AM", type: "race", tag: "MARATHON EXECUTION", title: "0.5 KM Pacing & Hüma Fueling (Target 3:14:00)", body: "Start at 8:10 AM CST. Hold ~4:42/km (7:34/mi) early into the climb, settle into ~4:33.5/km (7:20/mi) toward/around White Rock Lake, ease pace to ~4:41.5/km (7:32/mi) by effort on the Mile 18–20 climb, and push ~4:30.5/km (7:17/mi) to the finish (~11:24 AM CST). Fort Worth sunset is 5:24 PM CST." },
-          { time: "11:30 AM – Evening", type: "nutrition", tag: "POST-RACE", title: "Recovery & Refuel", body: "Rehydrate with water/electrolytes, eat protein + carbs, and rest legs." }
-        ]
-      }
+      { d: "Tue", date: "Dec 8", tag: "4.8 km (3 mi)", title: "Easy Flush", dist: "4.8 km (3.0 mi)", dur: "28 min", start: "4:55 PM CST", end: "5:23 PM CST", pace: "5:40–6:00/km (9:07–9:39/mi)", fuel: "Water + steady carbs", steps: [
+        { t: "4:55 PM – 5:23 PM CST (28 min)", title: "4.8 km (3.0 mi) Easy Flush", body: "Ends at 5:23 PM CST sunset." }
+      ]},
+      { d: "Wed", date: "Dec 9", tag: "4.8 km (3 mi)", title: "Easy + Prep", dist: "4.8 km (3.0 mi)", dur: "28 min", start: "4:55 PM CST", end: "5:23 PM CST", pace: "5:40–6:00/km (9:07–9:39/mi)", fuel: "Stage low-fiber carbs + Na", steps: [
+        { t: "4:55 PM – 5:23 PM CST (28 min)", title: "4.8 km (3.0 mi) Shakeout", body: "Ends at 5:23 PM CST sunset; prep carb-load foods." }
+      ]},
+      { d: "Thu", date: "Dec 10", tag: "6.4 km (4 mi)", title: "Kit Check + Carb 1", dist: "6.4 km (4.0 mi)", dur: "34 min", start: "4:49 PM CST", end: "5:23 PM CST", pace: "1.6 km (1 mi) @ 4:34/km (7:21/mi)", fuel: "Carb Load Day 1 (~580–725g)", steps: [
+        { t: "4:49 PM – 5:23 PM CST (34 min)", title: "6.4 km (4.0 mi) Dress Rehearsal", body: "Ends at 5:23 PM CST sunset; low-fiber carb load Day 1." }
+      ]},
+      { d: "Fri", date: "Dec 11", tag: "Rest + Expo", title: "Expo + Carb 2", dist: "0 km (0 mi)", dur: "0 min", start: "—", end: "Sunset 5:23 PM CST", pace: "No run", fuel: "Carb Load Day 2 (~580–725g)", steps: [
+        { t: "11:00 AM – 6:00 PM CST", title: "Expo Bib Pickup", body: "Kay Bailey Hutchison Convention Center; stay off feet." },
+        { t: "Until 5:23 PM CST Sunset", title: "Rest & Carb Load Day 2", body: "Steady low-fiber carbs + sodium." }
+      ]},
+      { d: "Sat", date: "Dec 12", tag: "3.2 km (2 mi)", title: "Shakeout + Carb 3", dist: "3.2 km (2.0 mi)", dur: "19 min", start: "5:04 PM CST", end: "5:23 PM CST", pace: "5:45–6:05/km (9:15–9:47/mi)", fuel: "Big lunch · Light dinner by 6 PM", steps: [
+        { t: "5:04 PM – 5:23 PM CST (19 min)", title: "3.2 km (2.0 mi) Shakeout", body: "Ends at 5:23 PM CST sunset; pack 6–7 Hüma gels." }
+      ]},
+      { d: "Sun", date: "Dec 13", tag: "42.2 km RACE", title: "BMW Dallas Marathon", dist: "42.195 km (26.22 mi)", dur: "3:14:00 target", start: "8:10 AM CST", end: "11:24 AM CST (Sunset 5:24 PM)", pace: "Avg 4:35/km (7:23/mi)", fuel: "~60 g/hr Hüma + water", steps: [
+        { t: "4:45 AM – 5:30 AM CST (45 min)", title: "Pre-Race Fuel & Fluids", body: "120–150 g carbs + ~16 oz (475 mL) fluid w/ 500–700 mg Na + coffee." },
+        { t: "7:00 AM – 8:00 AM CST (60 min)", title: "Staging & Corral B Close", body: "Corral B closes at 8:00 AM CST." },
+        { t: "8:10 AM – 11:24 AM CST (~3:14:00)", title: "Race Execution (Dallas)", body: "8:10 AM CST start; ~60 g/hr Hüma + water; Fort Worth sunset is 5:24 PM CST." }
+      ]},
+      { d: "Sun", date: "Dec 13", tag: "Post-Race", title: "Recovery Window", dist: "0 km (0 mi)", dur: "—", start: "11:24 AM CST", end: "Sunset 5:24 PM CST", pace: "Rest", fuel: "Protein + carbs + fluids", steps: [
+        { t: "11:24 AM – 5:24 PM CST", title: "Post-Race Recovery", body: "Rehydrate, eat protein/carbs, rest legs through 5:24 PM CST sunset." }
+      ]}
     ]
   }
 ];
 
-let curWeek = 0;
-let curDay = 0;
+let wIdx = 0, dIdx = 0;
 
-function switchPanel(name, btn) {
+function showTab(id, btn) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById("panel-" + name).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
   if (btn) btn.classList.add("active");
 }
 
-function jumpToDay(wIdx, dIdx) {
-  curWeek = wIdx;
-  curDay = dIdx;
-  switchPanel("daily", document.querySelector(".tab-btn"));
-  renderDaily();
-}
-
-function selectWeek(idx) {
-  curWeek = idx;
-  curDay = 0;
-  renderDaily();
-}
-
-function selectDay(idx) {
-  curDay = idx;
-  renderDaily();
-}
-
-function renderWeekSelector() {
-  const el = document.getElementById("weekSelector");
-  el.innerHTML = taperWeeks.map((w, idx) => `
-    <button class="week-btn ${idx === curWeek ? "active" : ""}" onclick="selectWeek(${idx})">
-      <div class="wk-title">${w.label}</div>
-      <div class="wk-sub">${w.dates}</div>
+function renderPlan() {
+  const wb = document.getElementById("weekBar");
+  wb.innerHTML = weeks.map((w, i) => `
+    <button class="${i === wIdx ? "active" : ""}" onclick="wIdx=${i};dIdx=0;renderPlan()">
+      <strong>${w.name}</strong><span>${w.range}</span>
     </button>
   `).join("");
-}
 
-function renderDaySelector() {
-  const el = document.getElementById("daySelector");
-  const week = taperWeeks[curWeek];
-  el.innerHTML = week.days.map((d, idx) => `
-    <button class="day-btn ${idx === curDay ? "active" : ""} ${d.isRace ? "race-day" : ""}" onclick="selectDay(${idx})">
-      <div class="day-name">${d.shortDay}, ${d.date}</div>
-      <div class="day-meta">${d.shortMeta}</div>
+  const wk = weeks[wIdx];
+  const ds = document.getElementById("dayStrip");
+  ds.innerHTML = wk.days.map((day, i) => `
+    <button class="${i === dIdx ? "active" : ""} ${day.tag.includes("RACE") ? "race" : ""}" onclick="dIdx=${i};renderPlan()">
+      <div class="d-top">${day.d} ${day.date.replace("Dec ","")}</div>
+      <div class="d-sub">${day.tag}</div>
     </button>
   `).join("");
-}
 
-function renderDayDetail() {
-  const week = taperWeeks[curWeek];
-  const d = week.days[curDay];
-  const el = document.getElementById("dayDetail");
-  const sunsetNote = fwSunsets[d.date] || "5:23 PM CST";
-
-  const guardrailHtml = d.guardrail
-    ? `<div class="guardrail-box"><strong>Guardrail:</strong> ${d.guardrail}</div>`
-    : `<div class="guardrail-box emerald-box"><strong>Daylight / Sunset Guardrail:</strong> Fort Worth sunset on ${d.date}, 2026 is <strong>${sunsetNote}</strong>; all Fort Worth runs are scheduled to finish at or before sunset.</div>`;
-
-  const timelineHtml = d.timeline.map(item => `
-    <div class="timeline-item ${item.type}">
-      <div class="time-label">${item.time}</div>
-      <div class="entry-box">
-        <div class="entry-top">
-          <div class="entry-title">${item.title}</div>
-          <span class="tag ${item.type}">${item.tag}</span>
-        </div>
-        <div class="entry-body">${item.body}</div>
-      </div>
-    </div>
-  `).join("");
-
-  el.innerHTML = `
+  const day = wk.days[dIdx];
+  const sun = sunTimes[day.date] || "5:23 PM CST";
+  document.getElementById("dayView").innerHTML = `
     <div class="card">
-      <div class="day-header">
-        <div>
-          <h2>${d.shortDay}, ${d.date}, 2026 &mdash; ${d.title}</h2>
-          <p class="subtitle">${week.label} (${week.dates}) &middot; Fort Worth Sunset: ${sunsetNote}</p>
-        </div>
+      <h2>${day.d}, ${day.date}, 2026 — ${day.title}</h2>
+      <div class="sub">${wk.name} &middot; Fort Worth Sunset: ${sun}</div>
+      <div class="kv-grid">
+        <div><div class="kv-label">Distance</div><div class="kv-val c-blue">${day.dist}</div></div>
+        <div><div class="kv-label">Est. Duration</div><div class="kv-val c-green">${day.dur}</div></div>
+        <div><div class="kv-label">Start → End</div><div class="kv-val c-amber">${day.start} → ${day.end}</div></div>
+        <div><div class="kv-label">Target Pace &amp; Fuel</div><div class="kv-val">${day.pace} &middot; ${day.fuel}</div></div>
       </div>
-
-      <div class="day-summary">
-        <div>
-          <div class="metric-label">Workout</div>
-          <div class="metric-val ${d.isRace ? "rose" : "blue"}">${d.workout}</div>
+      <div class="note"><strong>Sunset Rule:</strong> Latest start is set so scheduled activity ends at sunset (${sun}) or matches race schedule.</div>
+      ${day.steps.map(s => `
+        <div class="step">
+          <div class="step-time">${s.t}</div>
+          <div class="step-title">${s.title}</div>
+          <div class="step-body">${s.body}</div>
         </div>
-        <div>
-          <div class="metric-label">Target Pace</div>
-          <div class="metric-val emerald">${d.pace}</div>
-        </div>
-        <div>
-          <div class="metric-label">Primary Focus</div>
-          <div class="metric-val">${d.focus}</div>
-        </div>
-        <div>
-          <div class="metric-label">Fuel &amp; Hydration</div>
-          <div class="metric-val amber">${d.nutrition}</div>
-        </div>
-      </div>
-
-      ${guardrailHtml}
-
-      <div class="timeline">
-        ${timelineHtml}
-      </div>
+      `).join("")}
     </div>
   `;
 }
 
-function renderOverview() {
-  const tbody = document.getElementById("overviewBody");
-  let rows = "";
-  taperWeeks.forEach((week, wIdx) => {
-    rows += `<tr class="week-divider"><td colspan="4">${week.label} (${week.dates})</td></tr>`;
-    week.days.forEach((d, dIdx) => {
-      const sunsetNote = fwSunsets[d.date] || "5:23 PM CST";
-      rows += `
-        <tr class="clickable ${d.isRace ? "race-row" : ""}" onclick="jumpToDay(${wIdx}, ${dIdx})">
-          <td><strong>${d.shortDay}, ${d.date}</strong></td>
-          <td>${d.workout}</td>
-          <td>${d.pace}</td>
-          <td>${d.focus} <em>(FW Sunset: ${sunsetNote})</em></td>
-        </tr>
-      `;
-    });
-  });
-  tbody.innerHTML = rows;
-}
-
-function getPhaseClass(phase) {
-  if (phase === "restraint") return "p-restraint";
-  if (phase === "cruise") return "p-cruise";
-  if (phase === "climb") return "p-climb";
-  return "p-kick";
-}
-
-function renderHalfKm(filter = "all") {
-  const tbody = document.getElementById("halfKmBody");
-  const list = halfKmData.filter(r => {
-    if (filter === "all") return true;
-    if (filter === "gels") return r.hasGel;
-    if (filter === "stations") return r.hasStation;
-    if (filter === "climb") return r.phase === "climb";
-    if (filter === "close") return r.phase === "kick";
+function renderSplits(mode, btn) {
+  if (btn) {
+    document.querySelectorAll("#splitFilters button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  const rows = splitsData.filter(r => {
+    if (mode === "gels") return r.hasGel;
+    if (mode === "stations") return r.hasStn;
+    if (mode === "climb") return r.ph === "climb";
     return true;
   });
 
-  tbody.innerHTML = list.map((r, i) => {
-    let rowClass = "";
-    if (i === list.length - 1 && filter === "all") rowClass = "race-row";
-    else if (r.hasGel) rowClass = "fuel-row";
-    else if (r.phase === "climb") rowClass = "climb-row";
-    else if (r.hasStation) rowClass = "station-row";
-
+  document.getElementById("splitsBody").innerHTML = rows.map((r, i) => {
+    const cls = (mode === "all" && i === rows.length - 1) ? "race-end" : (r.hasGel ? "gel-row" : (r.hasStn ? "stn-row" : ""));
     return `
-      <tr class="${rowClass}">
-        <td><strong>${r.segLabel}</strong> <span style="color:var(--text-muted);font-size:0.75rem;">(${r.segMiLabel})</span></td>
-        <td><strong>${r.cumKmLabel}</strong> <span style="color:var(--text-muted);font-size:0.75rem;">(${r.cumMiLabel})</span></td>
-        <td><span class="phase-pill ${getPhaseClass(r.phase)}">${r.phaseLabel}</span></td>
-        <td><strong style="color:var(--accent-emerald);">${r.paceKm}</strong> <span style="color:var(--text-muted);font-size:0.75rem;">(${r.paceMi})</span></td>
+      <tr class="${cls}">
+        <td><strong>${r.segKm}</strong><br><span style="color:var(--muted)">${r.segMi}</span></td>
+        <td><strong>${r.cumKm}</strong><br><span style="color:var(--muted)">${r.cumMi}</span></td>
+        <td><strong style="color:var(--green)">${r.paceKm}</strong><br><span style="color:var(--muted)">${r.paceMi}</span></td>
         <td><strong>${r.cumTime}</strong></td>
-        <td>${r.clockTime}</td>
-        <td style="font-size:0.8rem;color:var(--text-secondary);">${r.cue}</td>
+        <td>${r.action}</td>
       </tr>
     `;
   }).join("");
 }
 
-function filterHalfKm(filter, btn) {
-  document.querySelectorAll("#halfKmFilterBar .filter-btn").forEach(b => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  renderHalfKm(filter);
-}
-
-function renderDaily() {
-  renderWeekSelector();
-  renderDaySelector();
-  renderDayDetail();
-}
-
-renderDaily();
-renderOverview();
-renderHalfKm("all");
+renderPlan();
+renderSplits("all");
 </script>
-
 </body>
 </html>
