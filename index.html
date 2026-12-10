@@ -313,7 +313,7 @@
 <div class="wrap">
   <div class="top">
     <h1>BMW Dallas Marathon — Hour-by-Hour &amp; 0.5 KM Guide</h1>
-    <p>Starts Thu, Dec 10, 2026 (8:33 AM CST) → Sun, Dec 13 Post-Race Recovery &middot; 42-yr M · 5'5" (165 cm) · 160 lb (72.6 kg) &middot; Target: 3:14:00 (4:35/km | 7:23/mi)</p>
+    <p>Starts Thu, Dec 10, 2026 → Sun, Dec 13 Post-Race Recovery &middot; 42-yr M · 5'5" (165 cm) · 160 lb (72.6 kg) &middot; Target: 3:14:00 (4:35/km | 7:23/mi)</p>
   </div>
 
   <div class="nav">
@@ -322,7 +322,7 @@
     <button onclick="showTab('shopping', this)">Shopping List</button>
   </div>
 
-  <!-- TAB 1: HOUR-BY-HOUR (FROM 12/10/2026 8:33 AM CST TO POST-RACE) -->
+  <!-- TAB 1: HOUR-BY-HOUR (FROM 12/10/2026 TO POST-RACE) -->
   <div id="tab-hourly" class="panel active">
     <div class="day-strip" id="dayStrip"></div>
     <div id="dayHourlyView"></div>
@@ -570,14 +570,14 @@ const splitsData = buildSplits();
 const daysHourly = [
   {
     key: "Thu Dec 10",
-    sub: "From 8:33 AM CST",
+    sub: "Carb Ramp & Run",
     isRace: false,
-    title: "Thursday, Dec 10, 2026 (From 8:33 AM CST) — Sunset 5:23 PM CST",
+    title: "Thursday, Dec 10, 2026 — Hour-by-Hour (Sunset 5:23 PM CST)",
     sunset: "5:23 PM CST",
     summaryRun: "6.4 km (4.0 mi) · 34 min · Latest start 4:49 PM CST → ends 5:23 PM CST",
     summaryFuel: "~365–510 g CHO (5–7 g/kg for 72.6 kg) · ~100–130 g protein",
     hours: [
-      { t: "08:33 AM – 09:00 AM (27 min)", title: "Morning Start & Hydration", meta: "Nutrition & Supps", bullets: [
+      { t: "08:00 AM – 09:00 AM (60 min)", title: "Morning Start & Hydration", meta: "Nutrition & Supps", bullets: [
         "<strong>Nutrition:</strong> Breakfast with ~60–80 g carbs + ~25–30 g protein; drink ~400–500 mL (13.5–17 oz) water.",
         "<strong>Supplements:</strong> 5 g micronized creatine monohydrate."
       ]},
@@ -658,4 +658,191 @@ const daysHourly = [
         "<strong>Race Prep:</strong> Lay out second-hand plated shoes, bib, Runna/phone, and 6–7 Hüma pouches."
       ]},
       { t: "12:00 PM – 02:00 PM (2 hrs)", title: "Largest Carb Meal of the Day", meta: "Nutrition", bullets: [
-        "<strong>Nutrition:</strong> ~150–170 g low-
+        "<strong>Nutrition:</strong> ~150–170 g low-fiber carbs + ~30 g lean protein."
+      ]},
+      { t: "02:00 PM – 05:04 PM (3h 04m)", title: "Rest, Hydration & Pre-Run Window", meta: "Recovery · Hydration", bullets: [
+        "<strong>Exercise/Mobility:</strong> Stay off feet; light ankle/hip swings only.",
+        "<strong>Nutrition/Fluids:</strong> ~100–120 g carbs + ~500–750 mL (17–25 oz) fluid with ~500 mg sodium."
+      ]},
+      { t: "05:04 PM – 05:23 PM (19 min)", title: "Latest-Start Shakeout (Ends Exactly at 5:23 PM CST Sunset)", meta: "3.2 km (2.0 mi) · 19 min", bullets: [
+        "<strong>Running/Exercise:</strong> 3.2 km (2.0 mi) very easy @ 5:45–6:05/km (9:15–9:47/mi) + 3 × 15s relaxed strides; ends right at 5:23 PM CST sunset.",
+        "<strong>Stretching/Mobility:</strong> Brief 3 min easy walk & calf/hip looseners."
+      ]},
+      { t: "05:30 PM – 06:30 PM (60 min)", title: "Modest Low-Fiber Dinner (By ~6:00 PM)", meta: "Nutrition", bullets: [
+        "<strong>Nutrition:</strong> ~80–110 g low-fiber carbs + ~25–30 g lean protein."
+      ]},
+      { t: "08:00 PM – 10:00 PM (2 hrs)", title: "Evening Wind-Down & Sleep", meta: "Supplements · Sleep", bullets: [
+        "<strong>Supplements:</strong> 355 mL (12 oz) tart cherry + ~200 mg magnesium glycinate/bisglycinate.",
+        "<strong>Sleep:</strong> In bed early."
+      ]}
+    ]
+  },
+  {
+    key: "Sun Dec 13 (RACE)",
+    sub: "8:10 AM CST Start & Recovery",
+    isRace: true,
+    title: "Sunday, Dec 13, 2026 — Race Day & Post-Race Recovery (FW Sunset 5:24 PM CST)",
+    sunset: "5:24 PM CST",
+    summaryRun: "42.195 km (26.22 mi) · Target 3:14:00 (4:35/km | 7:23/mi) · 8:10 AM CST start",
+    summaryFuel: "Pre-race 120–150 g CHO · In-race ~60 g CHO/hr (Hüma + water) · Post-race refuel",
+    hours: [
+      { t: "04:30 AM – 05:30 AM (60 min)", title: "Wake, Breakfast & Sodium/Fluids", meta: "Pre-Race Fuel", bullets: [
+        "<strong>Nutrition:</strong> ~120–150 g familiar low-fiber carbs (bagel + honey/jam, banana, toast/juice) + ~400–600 mL (13.5–20 oz) fluid with 500–700 mg sodium; finish heavy drinking by ~7:25 AM.",
+        "<strong>Exercise/Mobility:</strong> Wake, bathroom, light walk."
+      ]},
+      { t: "06:40 AM – 08:00 AM (80 min)", title: "Arrival, Gear Check & Corral B Staging (Closes 8:00 AM)", meta: "Staging · Caffeine", bullets: [
+        "<strong>Schedule:</strong> Arrive downtown Dallas, gear check, bathroom queue, enter Corral B before 8:00 AM CST close.",
+        "<strong>Exercise/Mobility:</strong> Easy 5–8 min jog + 2–3 relaxed strides + light dynamic mobility before staging.",
+        "<strong>Caffeine:</strong> Optional 3–6 mg/kg total across morning coffee/pre-race caffeine."
+      ]},
+      { t: "08:10 AM – 11:24 AM (~3h 14m)", title: "BMW Dallas Marathon Execution (Corral B Gun 8:10 AM CST)", meta: "42.195 km (26.22 mi) · Target 3:14:00", bullets: [
+        "<strong>Pre-Gun Fuel (7:55–8:05 AM):</strong> ~15–30 g fast carbs + small water sip.",
+        "<strong>Pacing & Hills:</strong> ~4:42/km (7:34/mi) early climb restraint → ~4:33.5/km (7:20/mi) toward/around White Rock Lake → ~4:41.5/km (7:32/mi) by effort on Mile 18–20 (~29.0–32.2 km) exit climb → ~4:30.5/km (7:17/mi) return/kick.",
+        "<strong>In-Race Hüma + Water (~60 g CHO/hr):</strong> Decaf Hüma @ Stns 2, 4, 6, 8; Raspberries (25 mg caf) @ Stn 10; Chocolate (25 mg caf) @ Stn 12; optional Decaf Hüma @ Stn 15; plain water at gel stations + light water/Gatorade sips at other stations."
+      ]},
+      { t: "11:25 AM – 02:00 PM (2h 35m)", title: "Immediate Post-Race Rehydration & Carbs", meta: "Post-Race Recovery", bullets: [
+        "<strong>Nutrition:</strong> Fluid + sodium/electrolytes + ~60–90 g carbs + ~25–35 g protein within 60–90 min of finishing.",
+        "<strong>Mobility:</strong> Easy 5–10 min walk to cool down; keep stretching gentle."
+      ]},
+      { t: "02:00 PM – 05:24 PM (3h 24m)", title: "Afternoon Recovery (Through 5:24 PM CST Sunset)", meta: "Rest · Nutrition", bullets: [
+        "<strong>Exercise/Mobility:</strong> Rest feet; light walking only.",
+        "<strong>Nutrition:</strong> Continue fluids, carbs, and ~25–40 g leucine-rich protein meals."
+      ]},
+      { t: "05:24 PM – 10:00 PM (4h 36m)", title: "Evening Recovery & Sleep (Sunset 5:24 PM CST)", meta: "Supplements · Sleep", bullets: [
+        "<strong>Supplements:</strong> Resume normal post-race recovery routine (protein, electrolytes, tart cherry, magnesium at night; plan an easy recovery week next week)."
+      ]}
+    ]
+  }
+];
+
+let curDay = 0;
+const STORAGE_KEY = "dallas_marathon_2026_shop_checks_v6";
+
+function loadChecked() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveChecked(obj) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+  } catch {}
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  if (btn) btn.classList.add("active");
+}
+
+function renderHourly() {
+  const strip = document.getElementById("dayStrip");
+  strip.innerHTML = daysHourly.map((d, idx) => `
+    <button class="${idx === curDay ? "active" : ""} ${d.isRace ? "race" : ""}" onclick="curDay=${idx};renderHourly()">
+      <div class="d-top">${d.key}</div>
+      <div class="d-sub">${d.sub}</div>
+    </button>
+  `).join("");
+
+  const d = daysHourly[curDay];
+  document.getElementById("dayHourlyView").innerHTML = `
+    <div class="card">
+      <h2>${d.title}</h2>
+      <div class="sub">Fort Worth Sunset: ${d.sunset}</div>
+      <div class="kv-grid">
+        <div><div class="kv-label">Activity / Pacing</div><div class="kv-val ${d.isRace ? "c-rose" : "c-blue"}">${d.summaryRun}</div></div>
+        <div><div class="kv-label">Carb &amp; Fuel Target</div><div class="kv-val c-green">${d.summaryFuel}</div></div>
+      </div>
+      <div class="note"><strong>Rule:</strong> Starts from Thu, Dec 10, 2026; Fort Worth runs end at local sunset (${d.sunset}) or match race day (8:10 AM CST start).</div>
+      ${d.hours.map(h => `
+        <div class="hr-block">
+          <div class="hr-time">${h.t}</div>
+          <div class="hr-title">${h.title}</div>
+          <div class="hr-meta">${h.meta}</div>
+          <ul class="hr-list">${h.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderSplits(mode, btn) {
+  if (btn) {
+    document.querySelectorAll("#splitFilters button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  const rows = splitsData.filter(r => {
+    if (mode === "gels") return r.hasGel;
+    if (mode === "stations") return r.hasStn;
+    if (mode === "climb") return r.ph === "climb";
+    return true;
+  });
+
+  document.getElementById("splitsBody").innerHTML = rows.map((r, i) => {
+    const cls = (mode === "all" && i === rows.length - 1) ? "race-end" : (r.hasGel ? "gel-row" : (r.hasStn ? "stn-row" : ""));
+    return `
+      <tr class="${cls}">
+        <td><strong>${r.segKm}</strong><br><span style="color:var(--muted)">${r.segMi}</span></td>
+        <td><strong>${r.cumKm}</strong><br><span style="color:var(--muted)">${r.cumMi}</span></td>
+        <td><strong style="color:var(--green)">${r.paceKm}</strong><br><span style="color:var(--muted)">${r.paceMi}</span></td>
+        <td><strong>${r.cumTime}</strong></td>
+        <td>${r.action}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderShopping() {
+  const checked = loadChecked();
+  let total = 0, doneCount = 0;
+
+  const html = shoppingCategories.map(cat => {
+    const rows = cat.items.map(it => {
+      total++;
+      const isDone = !!checked[it.id];
+      if (isDone) doneCount++;
+      return `
+        <label class="chk-row" for="${it.id}">
+          <input type="checkbox" id="${it.id}" ${isDone ? "checked" : ""} onchange="toggleItem('${it.id}')">
+          <span class="chk-text ${isDone ? "done" : ""}">
+            <strong>${it.name}</strong> — Qty: <strong>${it.qty}</strong> · Brand/Size: <strong>${it.brand}</strong>
+            <span class="chk-sub">${it.note}</span>
+          </span>
+        </label>
+      `;
+    }).join("");
+
+    return `
+      <div class="cat-block">
+        <div class="cat-title"><span>${cat.category}</span></div>
+        ${rows}
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("shoppingContainer").innerHTML = html;
+  document.getElementById("shopProgress").textContent = `${doneCount} / ${total} items checked`;
+}
+
+function toggleItem(id) {
+  const checked = loadChecked();
+  checked[id] = !checked[id];
+  saveChecked(checked);
+  renderShopping();
+}
+
+function resetShopping() {
+  saveChecked({});
+  renderShopping();
+}
+
+renderHourly();
+renderSplits("all");
+renderShopping();
+</script>
+</body>
+</html>
