@@ -330,7 +330,7 @@
   <div id="tab-splits" class="panel">
     <div class="card">
       <h2>0.5 KM (0.31 MI) Pacing, 16 Aid Stations &amp; Hüma Fueling</h2>
-      <p class="sub">Corral B: Closes 8:00 AM CST, Starts 8:10 AM CST &middot; Target: 3:14:00 &middot; ~60 g CHO/hr (~24–25 g Hüma gels + water)</p>
+      <p class="sub">Corral B: Closes 8:00 AM CST, Starts 8:10 AM CST &middot; Target: 3:14:00 &middot; ~50–60 g CHO/hr (~24–25 g Hüma gels + water &amp; Gatorade sips)</p>
 
       <div class="kv-grid">
         <div>
@@ -342,12 +342,12 @@
           <div class="kv-val c-purple">In by 8:00 AM CST · Gun 8:10 AM CST</div>
         </div>
         <div>
-          <div class="kv-label">Hüma Gel Schedule (~60 g/hr)</div>
-          <div class="kv-val c-blue">Stns 2, 4, 6, 8 (Decaf) · Stns 10, 12 (25 mg Caf) · Opt Stn 15</div>
+          <div class="kv-label">Hüma Gel &amp; Caffeine Plan</div>
+          <div class="kv-val c-blue">Stns 2, 4, 6, 8 (Decaf) · Stn 10 (Rasp 25mg) · Stn 12 (Choc 25mg) · Opt Stn 15</div>
         </div>
         <div>
-          <div class="kv-label">Course Profile</div>
-          <div class="kv-val c-rose">~843 ft (257 m) gain · ~47–49°F (8–9°C) start</div>
+          <div class="kv-label">2026 Course Windows</div>
+          <div class="kv-val c-rose">0–11.5 km Restraint · 11.5–29.5 km Cruise · 29.5–32.5 km Climb · 32.5+ Kick</div>
         </div>
       </div>
 
@@ -355,7 +355,7 @@
         <button class="active" onclick="renderSplits('all', this)">All 85 Splits</button>
         <button onclick="renderSplits('gels', this)">Gel Stations</button>
         <button onclick="renderSplits('stations', this)">16 Aid Stations</button>
-        <button onclick="renderSplits('climb', this)">Mi 18–20 Climb</button>
+        <button onclick="renderSplits('climb', this)">29.5–32.5 KM Climb</button>
       </div>
 
       <div class="table-box">
@@ -397,7 +397,7 @@
       </div>
 
       <div class="note">
-        <strong>Buy Today for Dec 11–13:</strong> Pick up low-fiber carb staples, fluids/electrolytes, and recovery items today so your kitchen is stocked before Friday's full carb load. Confirm exact shelf/bulk package sizes at <strong>2501 W 7th St #115, Fort Worth, TX 76107</strong>.
+        <strong>Buy Today for Dec 11–13:</strong> Pick up low-fiber carb staples, fluids/electrolytes, and recovery items today so your kitchen is stocked before Friday's full carb load. Peel potatoes, choose riper bananas on Dec 11–12, keep Skyr/Greek yogurt &amp; eggs modest (~15–20 g protein/meal), and hold caffeine until Stns 10 &amp; 12 (50 mg total). Confirm exact shelf/bulk package sizes at <strong>2501 W 7th St #115, Fort Worth, TX 76107</strong>.
       </div>
 
       <div id="shoppingContainer"></div>
@@ -439,8 +439,8 @@ const shoppingCategories = [
   {
     category: "Produce (Buy Today)",
     items: [
-      { id: "prod-bananas", name: "Organic Bananas", qty: "1 bunch (~4–6 bananas / ~1.5–2.3 lb)", brand: "Natural Grocers / Organic Produce", note: "Easy carbs for Dec 10–13 snacks and race-morning breakfast." },
-      { id: "prod-potatoes", name: "Organic Yukon Gold or Russet Potatoes", qty: "2–3 lb (~0.9–1.4 kg)", brand: "Natural Grocers / Organic Produce", note: "Peeled carb source for today and post-race recovery." }
+      { id: "prod-bananas", name: "Organic Bananas", qty: "1 bunch (~4–6 bananas / ~1.5–2.3 lb)", brand: "Natural Grocers / Organic Produce", note: "Easy carbs for Dec 10–13 snacks and race-morning breakfast; choose riper bananas on Dec 11–12." },
+      { id: "prod-potatoes", name: "Organic Yukon Gold or Russet Potatoes", qty: "2–3 lb (~0.9–1.4 kg)", brand: "Natural Grocers / Organic Produce", note: "Peel potatoes for low-fiber carbs today and post-race recovery." }
     ]
   },
   {
@@ -463,14 +463,14 @@ const shoppingCategories = [
   {
     category: "Refrigerated & Dairy (Buy Today)",
     items: [
-      { id: "ref-eggs", name: "Organic Large Brown Eggs or Liquid Egg Whites", qty: "1 carton (12 ct or ~16–32 oz / 454–907 g)", brand: "Contented Hen / Natural Grocers Pasture-Raised", note: "Lean protein for today and post-race recovery without excess fat." },
-      { id: "ref-skyr", name: "Plain Icelandic Skyr or Low-Fat Greek Yogurt", qty: "1–2 tubs (~16–32 oz / 454–907 g each)", brand: "Siggi's / Natural Grocers Dairy", note: "Protein support; keep portions moderate on Dec 11–12 so carbs stay priority." }
+      { id: "ref-eggs", name: "Organic Large Brown Eggs or Liquid Egg Whites", qty: "1 carton (12 ct or ~16–32 oz / 454–907 g)", brand: "Contented Hen / Natural Grocers Pasture-Raised", note: "Keep as a modest side anchor (~15–20 g protein/meal) on Dec 11–12; full recovery after." },
+      { id: "ref-skyr", name: "Plain Icelandic Skyr or Low-Fat Greek Yogurt", qty: "1–2 tubs (~16–32 oz / 454–907 g each)", brand: "Siggi's / Natural Grocers Dairy", note: "Keep portions moderate on Dec 11–12 (~15–20 g protein/meal) so carbs stay priority." }
     ]
   },
   {
     category: "Sports Nutrition & Supplements (Verify / Stock Today)",
     items: [
-      { id: "sup-huma", name: "Hüma Chia Energy Gels (~24–25g CHO)", qty: "6–7 pouches reserved for Dec 13 (of ~20 total)", brand: "Hüma (Mangoes, Blueberries, Apples & Cinnamon, Raspberries, Chocolate)", note: "4 caffeine-free for Stns 2,4,6,8 + Raspberries (25mg caf) @ Stn 10 + Chocolate (25mg caf) @ Stn 12 + opt Decaf @ Stn 15." },
+      { id: "sup-huma", name: "Hüma Chia Energy Gels (~24–25g CHO)", qty: "6–7 pouches reserved for Dec 13 (of ~20 total)", brand: "Hüma (Mangoes, Blueberries, Apples & Cinnamon, Raspberries, Chocolate)", note: "4 Decaf @ Stns 2,4,6,8 + Raspberries (25mg caf) @ Stn 10 + Chocolate (25mg caf) @ Stn 12 + opt Decaf @ Stn 15; pair with water & Gatorade sips." },
       { id: "sup-creatine", name: "Micronized Creatine Monohydrate", qty: "5 g/day through Dec 12", brand: "Supplement Stash / Natural Grocers", note: "Maintain daily dose through Saturday, Dec 12." },
       { id: "sup-cherry", name: "Tart Cherry Juice / Concentrate", qty: "355 mL (12 oz) evening serving", brand: "Supplement Stash / Natural Grocers", note: "Keep spaced from iron-rich foods." },
       { id: "sup-mag", name: "Magnesium Glycinate / Bisglycinate", qty: "~200 mg evening dose", brand: "Supplement Stash / Natural Grocers", note: "Evening wind-down support through Dec 13." }
@@ -500,7 +500,7 @@ function fmtPaces(secKm) {
 
 function buildSplits() {
   const out = [];
-  const target = 3 * 3600 + 14 * 60;
+  const target = 3 * 3600 + 14 * 60; // 11,640 sec (3:14:00)
   const raw = [];
 
   for (let i = 0; i < 84; i++) {
@@ -508,8 +508,8 @@ function buildSplits() {
     const b = +((i + 1) * 0.5).toFixed(1);
     const mid = a + 0.25;
     let p = 273.5, ph = "cruise";
-    if (mid <= 11.0) { p = 282.0; ph = "restraint"; }
-    else if (mid > 28.5 && mid <= 32.5) { p = 281.5; ph = "climb"; }
+    if (mid <= 11.5) { p = 282.0; ph = "restraint"; }
+    else if (mid > 29.5 && mid <= 32.5) { p = 281.5; ph = "climb"; }
     else if (mid > 32.5) { p = 270.5; ph = "kick"; }
     raw.push({ a, b, len: 0.5, p, ph });
   }
@@ -533,11 +533,11 @@ function buildSplits() {
         return `Water/Gatorade sips @ Stn ${st.n} (${st.mi} mi / ${st.km} km)`;
       }).join(" · ");
     } else if (x.ph === "restraint") {
-      action = "Restrained early pace";
+      action = "Restrained pace through Highland Park peak (11.4 km)";
     } else if (x.ph === "climb") {
-      action = "Effort over pace on climb";
+      action = "Effort over pace on Winsted / WRL exit climb";
     } else if (x.ph === "kick") {
-      action = idx === raw.length - 1 ? "Finish (3:14:00 target)" : "Steady push to finish";
+      action = idx === raw.length - 1 ? "Finish (3:14:00 target)" : "Steady push / kick to finish";
     } else {
       action = "Even aerobic cruise";
     }
@@ -613,7 +613,7 @@ const daysHourly = [
     summaryFuel: "~580–725 g CHO (8–10 g/kg for 72.6 kg) · Low fiber & low fat",
     hours: [
       { t: "07:00 AM – 09:00 AM (2 hrs)", title: "Wake, Breakfast & Carb Load Start", meta: "Nutrition · Supps", bullets: [
-        "<strong>Nutrition:</strong> ~110–130 g low-fiber carbs (bagel + honey/jam, white toast, juice) + ~25 g protein + ~400–500 mL (13.5–17 oz) fluid.",
+        "<strong>Nutrition:</strong> ~110–130 g low-fiber carbs (bagel + honey/jam, white toast, juice) + ~15–20 g protein + ~400–500 mL (13.5–17 oz) fluid.",
         "<strong>Supplements:</strong> 5 g creatine monohydrate."
       ]},
       { t: "09:00 AM – 12:00 PM (3 hrs)", title: "Work & Mid-Morning Carb Top-Up", meta: "Work · Carb Load", bullets: [
@@ -621,14 +621,14 @@ const daysHourly = [
         "<strong>Nutrition:</strong> ~100–120 g carbs (pretzels, white rice/crackers, juice) + ~500 mL (17 oz) water."
       ]},
       { t: "12:00 PM – 02:00 PM (2 hrs)", title: "High-Carb Low-Fiber Lunch", meta: "Nutrition", bullets: [
-        "<strong>Nutrition:</strong> ~130–150 g carbs (white rice/pasta/sourdough) + ~30 g lean protein; keep fat and insoluble fiber low."
+        "<strong>Nutrition:</strong> ~130–150 g carbs (white rice/pasta/sourdough) + ~15–20 g lean protein; keep fat and fiber low."
       ]},
       { t: "02:00 PM – 05:23 PM (3h 23m)", title: "Afternoon Work & Expo Check (Sunset 5:23 PM CST)", meta: "Logistics · Carb Load", bullets: [
         "<strong>Exercise/Mobility:</strong> Keep feet light; stay off feet as much as possible before 5:23 PM CST sunset.",
         "<strong>Nutrition:</strong> ~120–140 g carbs across afternoon + ~500–750 mL (17–25 oz) fluid."
       ]},
       { t: "05:30 PM – 08:30 PM (3 hrs)", title: "Low-Residue Dinner & Evening Carbs", meta: "Nutrition · Recovery", bullets: [
-        "<strong>Nutrition:</strong> ~120–145 g carbs + ~30–35 g lean protein; expect +1.5–3 lb scale weight from glycogen + water binding.",
+        "<strong>Nutrition:</strong> ~120–145 g carbs + ~15–20 g lean protein; expect +1.5–3 lb scale weight from glycogen + water binding.",
         "<strong>Massage/Recovery:</strong> Very light 5 min leg elevation/gentle massage only."
       ]},
       { t: "08:30 PM – 10:00 PM (1.5 hrs)", title: "Evening Supplements & Sleep", meta: "Supplements · Sleep", bullets: [
@@ -647,7 +647,7 @@ const daysHourly = [
     summaryFuel: "~580–725 g CHO (8–10 g/kg) · Big lunch · Light dinner by ~6:00 PM",
     hours: [
       { t: "07:30 AM – 09:30 AM (2 hrs)", title: "Breakfast & Carb Load", meta: "Nutrition · Supps", bullets: [
-        "<strong>Nutrition:</strong> ~120–140 g low-fiber carbs + ~25 g protein + ~500 mL (17 oz) fluid with ~500 mg sodium.",
+        "<strong>Nutrition:</strong> ~120–140 g low-fiber carbs + ~15–20 g protein + ~500 mL (17 oz) fluid with ~500 mg sodium.",
         "<strong>Supplements:</strong> 5 g creatine monohydrate."
       ]},
       { t: "09:30 AM – 12:00 PM (2.5 hrs)", title: "Morning Carb Top-Up & Gear Staging", meta: "Nutrition · Prep", bullets: [
@@ -655,7 +655,7 @@ const daysHourly = [
         "<strong>Race Prep:</strong> Lay out second-hand plated shoes, bib, Runna/phone, and 6–7 Hüma pouches."
       ]},
       { t: "12:00 PM – 02:00 PM (2 hrs)", title: "Largest Carb Meal of the Day", meta: "Nutrition", bullets: [
-        "<strong>Nutrition:</strong> ~150–170 g low-fiber carbs + ~30 g lean protein."
+        "<strong>Nutrition:</strong> ~150–170 g low-fiber carbs + ~15–20 g lean protein."
       ]},
       { t: "02:00 PM – 05:04 PM (3h 04m)", title: "Rest, Hydration & Pre-Run Window", meta: "Recovery · Hydration", bullets: [
         "<strong>Exercise/Mobility:</strong> Stay off feet; light ankle/hip swings only.",
@@ -666,7 +666,7 @@ const daysHourly = [
         "<strong>Stretching/Mobility:</strong> Brief 3 min easy walk & calf/hip looseners."
       ]},
       { t: "05:30 PM – 06:30 PM (60 min)", title: "Modest Low-Fiber Dinner (By ~6:00 PM)", meta: "Nutrition", bullets: [
-        "<strong>Nutrition:</strong> ~80–110 g low-fiber carbs + ~25–30 g lean protein."
+        "<strong>Nutrition:</strong> ~80–110 g low-fiber carbs + ~15–20 g lean protein."
       ]},
       { t: "08:00 PM – 10:00 PM (2 hrs)", title: "Evening Wind-Down & Sleep", meta: "Supplements · Sleep", bullets: [
         "<strong>Supplements:</strong> 355 mL (12 oz) tart cherry + ~200 mg magnesium glycinate/bisglycinate.",
@@ -681,21 +681,21 @@ const daysHourly = [
     title: "Sunday, Dec 13, 2026 — Race Day & Post-Race Recovery (FW Sunset 5:24 PM CST)",
     sunset: "5:24 PM CST",
     summaryRun: "42.195 km (26.22 mi) · Target 3:14:00 (4:35/km | 7:23/mi) · 8:10 AM CST start",
-    summaryFuel: "Pre-race 120–150 g CHO · In-race ~60 g CHO/hr (Hüma + water) · Post-race refuel",
+    summaryFuel: "Pre-race 120–150 g CHO · In-race Hüma + water/Gatorade sips · Post-race refuel",
     hours: [
       { t: "04:30 AM – 05:30 AM (60 min)", title: "Wake, Breakfast & Sodium/Fluids", meta: "Pre-Race Fuel", bullets: [
-        "<strong>Nutrition:</strong> ~120–150 g familiar low-fiber carbs (bagel + honey/jam, banana, toast/juice) + ~400–600 mL (13.5–20 oz) fluid with 500–700 mg sodium; finish heavy drinking by ~7:25 AM.",
+        "<strong>Nutrition:</strong> ~120–150 g familiar low-fiber carbs (bagel + honey/jam, ripe banana, toast/juice) + ~400–600 mL (13.5–20 oz) fluid with 500–700 mg sodium; finish heavy drinking by ~7:25 AM.",
         "<strong>Exercise/Mobility:</strong> Wake, bathroom, light walk."
       ]},
       { t: "06:40 AM – 08:00 AM (80 min)", title: "Arrival, Gear Check & Corral B Staging (Closes 8:00 AM)", meta: "Staging · Caffeine", bullets: [
         "<strong>Schedule:</strong> Arrive downtown Dallas, gear check, bathroom queue, enter Corral B before 8:00 AM CST close.",
         "<strong>Exercise/Mobility:</strong> Easy 5–8 min jog + 2–3 relaxed strides + light dynamic mobility before staging.",
-        "<strong>Caffeine:</strong> Optional 3–6 mg/kg total across morning coffee/pre-race caffeine."
+        "<strong>Caffeine:</strong> Hold in-race caffeine until Stns 10 & 12 (25 mg each = 50 mg total) to avoid early GI stimulation."
       ]},
       { t: "08:10 AM – 11:24 AM (~3h 14m)", title: "BMW Dallas Marathon Execution (Corral B Gun 8:10 AM CST)", meta: "42.195 km (26.22 mi) · Target 3:14:00", bullets: [
         "<strong>Pre-Gun Fuel (7:55–8:05 AM):</strong> ~15–30 g fast carbs + small water sip.",
-        "<strong>Pacing & Hills:</strong> ~4:42/km (7:34/mi) early climb restraint → ~4:33.5/km (7:20/mi) toward/around White Rock Lake → ~4:41.5/km (7:32/mi) by effort on Mile 18–20 (~29.0–32.2 km) exit climb → ~4:30.5/km (7:17/mi) return/kick.",
-        "<strong>In-Race Hüma + Water (~60 g CHO/hr):</strong> Decaf Hüma @ Stns 2, 4, 6, 8; Raspberries (25 mg caf) @ Stn 10; Chocolate (25 mg caf) @ Stn 12; optional Decaf Hüma @ Stn 15; plain water at gel stations + light water/Gatorade sips at other stations."
+        "<strong>Pacing & Windows:</strong> 0.0–11.5 km restraint through Highland Park peak (11.4 km) → 11.5–29.5 km cruise → 29.5–32.5 km effort climb on Winsted / WRL exit → 32.5–42.195 km kick/finish.",
+        "<strong>In-Race Hüma + Water/Gatorade:</strong> Decaf Hüma @ Stns 2, 4, 6, 8; Raspberries (25 mg caf) @ Stn 10; Chocolate (25 mg caf) @ Stn 12; optional Decaf Hüma @ Stn 15; plain water at gel stations + Gatorade Endurance sips at intermediate stations."
       ]},
       { t: "11:25 AM – 02:00 PM (2h 35m)", title: "Immediate Post-Race Rehydration & Carbs", meta: "Post-Race Recovery", bullets: [
         "<strong>Nutrition:</strong> Fluid + sodium/electrolytes + ~60–90 g carbs + ~25–35 g protein within 60–90 min of finishing.",
@@ -713,7 +713,7 @@ const daysHourly = [
 ];
 
 let curDay = 0;
-const STORAGE_KEY = "dallas_marathon_2026_shop_checks_v6";
+const STORAGE_KEY = "dallas_marathon_2026_shop_checks_v7";
 
 function loadChecked() {
   try {
