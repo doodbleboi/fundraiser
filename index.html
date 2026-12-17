@@ -28,6 +28,7 @@
     --green: #34d399;
     --amber: #fbbf24;
     --rose: #f43f5e;
+    --purple: #7c3aed;
     --slate: #64748b;
     --line: #273754;
   }
@@ -92,11 +93,33 @@
     border-color: var(--blue);
   }
 
+  .mini-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-right: 4px;
+  }
+
   .mini-clock {
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--green);
-    padding: 0 6px;
+  }
+
+  .reset-btn {
+    background: rgba(100, 116, 139, 0.18);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--amber);
+    color: var(--amber);
   }
 
   .panel { display: none; }
@@ -142,6 +165,32 @@
     font-size: 0.82rem;
     font-weight: 800;
     color: var(--blue);
+  }
+
+  .summary-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .kpi-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6px 8px;
+  }
+
+  .kpi-lbl {
+    font-size: 0.63rem;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .kpi-val {
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-top: 1px;
   }
 
   .readiness-pill {
@@ -198,9 +247,16 @@
   }
 
   .imp-unskippable {
-    background: rgba(244, 63, 94, 0.22);
-    color: #fda4af;
-    border: 1px solid rgba(244, 63, 94, 0.45);
+    background: rgba(124, 58, 237, 0.28);
+    color: #ddd6fe;
+    border: 1px solid #7c3aed;
+  }
+
+  .imp-skipped-badge {
+    background: rgba(100, 116, 139, 0.34);
+    color: #e2e8f0;
+    border: 1px solid #64748b;
+    text-decoration: line-through;
   }
 
   .imp-medium {
@@ -216,9 +272,9 @@
   }
 
   .imp-zero {
-    background: rgba(100, 116, 139, 0.22);
-    color: #cbd5e1;
-    border: 1px solid rgba(100, 116, 139, 0.4);
+    background: rgba(52, 211, 153, 0.14);
+    color: #a7f3d0;
+    border: 1px solid rgba(52, 211, 153, 0.35);
   }
 
   .today-hero {
@@ -310,7 +366,7 @@
     color: var(--muted);
   }
 
-  .detail-list li { margin-bottom: 3px; }
+  .detail-list li { margin-bottom: 4px; }
   .detail-list strong { color: var(--text); }
 
   .action-bar {
@@ -349,19 +405,19 @@
   }
 
   .skip-btn.skipped {
-    background: rgba(244, 63, 94, 0.22);
-    color: #fda4af;
-    border-color: var(--rose);
+    background: rgba(100, 116, 139, 0.28);
+    color: #e2e8f0;
+    border-color: #64748b;
   }
 
   .repercussion-box {
-    background: rgba(244, 63, 94, 0.1);
-    border-left: 3px solid var(--rose);
+    background: rgba(100, 116, 139, 0.16);
+    border-left: 3px solid #64748b;
     border-radius: 6px;
     padding: 8px 10px;
     margin-bottom: 8px;
     font-size: 0.79rem;
-    color: var(--text);
+    color: #e2e8f0;
   }
 
   .fold-item {
@@ -373,8 +429,14 @@
   }
 
   .fold-item.is-skipped {
-    border-color: var(--rose);
-    background: rgba(244, 63, 94, 0.06);
+    border-color: #64748b;
+    background: rgba(100, 116, 139, 0.12);
+    opacity: 0.85;
+  }
+
+  .fold-item.is-skipped .fold-main {
+    text-decoration: line-through;
+    color: #cbd5e1;
   }
 
   .fold-trigger {
@@ -471,7 +533,7 @@
   }
 
   tr.gel-row { background: rgba(52, 211, 153, 0.1); }
-  tr.race-end { background: rgba(244, 63, 94, 0.14); }
+  tr.race-end { background: rgba(124, 58, 237, 0.16); }
 
   .filters {
     display: flex;
@@ -498,7 +560,7 @@
   }
 
   @media (max-width: 640px) {
-    .metrics-2 { grid-template-columns: 1fr; }
+    .metrics-2, .summary-kpis { grid-template-columns: 1fr; }
     .mini-bar { border-radius: 14px; }
   }
 </style>
@@ -512,7 +574,10 @@
       <button onclick="showTab('race', this)">50K Splits</button>
       <button onclick="showTab('notes', this)">Priority Key</button>
     </div>
-    <div class="mini-clock" id="liveClock">Syncing...</div>
+    <div class="mini-right">
+      <div class="mini-clock" id="liveClock">Syncing...</div>
+      <button class="reset-btn" type="button" onclick="resetSavedProgress()">Reset Progress</button>
+    </div>
   </div>
 
   <div id="tab-today" class="panel active">
@@ -521,6 +586,7 @@
       <p class="sub" id="todayMeta">Rolls at midnight · Today open, next 7 collapsed</p>
       <div class="legend-row">
         <span class="imp-code imp-unskippable">UNSKIPPABLE</span>
+        <span class="imp-code imp-skipped-badge">SKIPPED</span>
         <span class="imp-code imp-medium">MEDIUM</span>
         <span class="imp-code imp-low">LOW</span>
         <span class="imp-code imp-zero">ZERO</span>
@@ -547,7 +613,7 @@
   <div id="tab-race" class="panel">
     <div class="card">
       <h2>Cowtown 50K Splits</h2>
-      <p class="sub">Sun, Feb 28, 2027 · 31.1 mi · Target 4:21:30 (8:24/mi | 5:13/km)</p>
+      <p class="sub" id="raceHeaderSub">Sun, Feb 28, 2027 · 31.1 mi · Target 4:21:30 (8:24/mi | 5:13/km)</p>
       <div class="filters" id="raceFilters">
         <button class="active" onclick="renderRaceSplits('all', this)">All 32 Splits</button>
         <button onclick="renderRaceSplits('fuel', this)">Fueling Stops</button>
@@ -574,10 +640,11 @@
       <h2>Workout Importance Rubric</h2>
       <p class="sub">Marathon / Ultra Coaching Classification for 15.5-Mi Durability</p>
       <ul class="detail-list">
-        <li><span class="imp-code imp-unskippable">UNSKIPPABLE</span> <strong>High Impact:</strong> Peak long runs (16-18 mi), 50K steady-state/threshold/hill sessions, 50K dress rehearsal, and race days. Skipping reduces time-on-feet glycogen adaptation, lactate clearance, or race-pace economy; reschedule rather than drop.</li>
-        <li><span class="imp-code imp-medium">MEDIUM</span> <strong>Medium Importance:</strong> Medium-long midweek runs (7-10 mi), moderate long runs, and sharpening strides. Skipping lowers weekly aerobic volume or running economy; keep if possible, shorten slightly if fatigued.</li>
-        <li><span class="imp-code imp-low">LOW</span> <strong>Low Importance:</strong> Short easy recovery runs (1.5-5 mi) and shakeouts. Skipping causes minimal fitness loss and can protect against soreness or schedule crunch.</li>
-        <li><span class="imp-code imp-zero">ZERO</span> <strong>Zero Importance If Skipped:</strong> Scheduled rest and post-race recovery days. Skipping the run or lifting session has zero negative adaptation cost and preserves recovery.</li>
+        <li><span class="imp-code imp-unskippable">UNSKIPPABLE</span> <strong>High Impact (Royal Purple):</strong> Peak long runs (16-20 mi), 50K steady-state/threshold/hill sessions, 50K dress rehearsal, and race days. Reschedule rather than drop.</li>
+        <li><span class="imp-code imp-skipped-badge">SKIPPED</span> <strong>Skipped State (Muted Slate + Strikethrough):</strong> Visually distinct from UNSKIPPABLE so skipped workouts are never confused with high-priority sessions; updates readiness, weekly miles, and 50K projection dynamically.</li>
+        <li><span class="imp-code imp-medium">MEDIUM</span> <strong>Medium Importance:</strong> Medium-long midweek runs (7-10 mi), moderate long runs, and sharpening strides.</li>
+        <li><span class="imp-code imp-low">LOW</span> <strong>Low Importance:</strong> Short easy recovery runs (1.5-5 mi) and shakeouts.</li>
+        <li><span class="imp-code imp-zero">ZERO</span> <strong>Zero Importance If Skipped:</strong> Scheduled rest and post-race recovery days.</li>
       </ul>
     </div>
   </div>
@@ -588,20 +655,27 @@ function getFWSunsetMinutes(dateStr) {
   const anchors = [
     ["2026-12-15", 17 * 60 + 24],
     ["2026-12-16", 17 * 60 + 25],
+    ["2026-12-17", 17 * 60 + 25],
+    ["2026-12-19", 17 * 60 + 26],
     ["2026-12-20", 17 * 60 + 26],
     ["2026-12-25", 17 * 60 + 29],
+    ["2026-12-27", 17 * 60 + 31],
     ["2026-12-31", 17 * 60 + 33],
     ["2027-01-05", 17 * 60 + 37],
     ["2027-01-10", 17 * 60 + 41],
     ["2027-01-15", 17 * 60 + 46],
     ["2027-01-20", 17 * 60 + 51],
+    ["2027-01-24", 17 * 60 + 55],
     ["2027-01-25", 17 * 60 + 56],
     ["2027-01-31", 18 * 60 + 2],
     ["2027-02-05", 18 * 60 + 6],
+    ["2027-02-06", 18 * 60 + 7],
+    ["2027-02-07", 18 * 60 + 8],
     ["2027-02-10", 18 * 60 + 11],
     ["2027-02-15", 18 * 60 + 16],
     ["2027-02-20", 18 * 60 + 20],
     ["2027-02-25", 18 * 60 + 24],
+    ["2027-02-28", 18 * 60 + 27],
     ["2027-03-01", 18 * 60 + 28]
   ];
   const t = new Date(dateStr + "T12:00:00").getTime();
@@ -625,6 +699,11 @@ function fmtClock(totalMin) {
   return `${h12}:${String(min).padStart(2, "0")} ${ampm}`;
 }
 
+function isWeekday(dateStr) {
+  const day = new Date(dateStr + "T12:00:00").getDay();
+  return day >= 1 && day <= 5;
+}
+
 const IMP_META = {
   UNSKIPPABLE: { code: "UNSKIPPABLE", cls: "imp-unskippable", penalty: 14 },
   MEDIUM:      { code: "MEDIUM",      cls: "imp-medium",      penalty: 6 },
@@ -633,75 +712,75 @@ const IMP_META = {
 };
 
 const scheduleDays = [
-  { date: "2026-12-15", imp: "LOW", label: "Day 1 · Tue, Dec 15", brief: "2.0 mi Easy Recovery (19m, Z1-Z2) · Sunset", phase: "10K Bridge", type: "Easy Recovery", mi: 2.0, durMin: 19, pace: "9:20-9:50 /mi (5:48-6:07 /km)", hr: "Z1-Z2 (<140 bpm)", fuel: "Water pre/post", str: "15 min gentle hip / thoracic mobility (no lifting)", nut: "130g protein · 230g carbs", skipImpact: "Minimal loss 2 days post-marathon; keeps blood flow moving without adding soreness." },
-  { date: "2026-12-16", imp: "LOW", label: "Day 2 · Wed, Dec 16", brief: "2.5 mi Easy Recovery (23m, Z1-Z2) · Sunset", phase: "10K Bridge", type: "Easy Recovery", mi: 2.5, durMin: 23, pace: "9:10-9:40 /mi (5:42-6:00 /km)", hr: "Z1-Z2 (<142 bpm)", fuel: "Water pre/post", str: "10 min ankle dorsiflexion / light foam rolling", nut: "130g protein · 240g carbs", skipImpact: "Low impact; extra recovery can help if legs still feel heavy from marathon." },
-  { date: "2026-12-17", imp: "MEDIUM", label: "Day 3 · Thu, Dec 17", brief: "3.0 mi Easy + 3x20s strides (27m) · Sunset", phase: "10K Bridge", type: "Easy + Strides", mi: 3.0, durMin: 27, pace: "9:00-9:30 /mi + 3x20s strides @ ~6:35 /mi", hr: "Z2 / short stride bursts", fuel: "Water pre/post", str: "15 min core (dead bugs, bird-dogs, side planks; no lunges or calf raises)", nut: "135g protein · 260g carbs", skipImpact: "Misses pre-10K neuromuscular turnover; strides wake up leg speed before Saturday." },
-  { date: "2026-12-18", imp: "ZERO", label: "Day 4 · Fri, Dec 18", brief: "Complete Rest · Pack 10K gear / ticket", phase: "10K Bridge", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5-3.0 L water + electrolytes", str: "Lay out packet ticket, bib pins, phone / race shoes", nut: "130g protein · 280g carbs", skipImpact: "Zero negative impact; rest before race morning is already built in." },
-  { date: "2026-12-19", imp: "UNSKIPPABLE", label: "Day 5 · Sat, Dec 19 - 10K RACE", brief: "Charlie Brown 10K (6.21 mi) · 8:15 AM start", phase: "10K Race Day", type: "Charlie Brown 10K", mi: 6.21, durMin: 43, customTiming: "DEPART 2806 Sarah Dr, Pantego ~6:20 AM · PICKUP ~7:15 AM (3030 Gulden Ln, Dallas) · 10K START 8:15 AM CST", pace: "Controlled ~6:40-7:05 /mi (~41-44 min)", hr: "Z3-Z4 (controlled post-marathon)", fuel: "80-100g carbs pre-race; water/sips on course; 35g protein + 80g carbs post", str: "Gentle walk / post-race stretch; no heavy lifting", nut: "140g protein · 340g carbs", skipImpact: "Forfeits scheduled controlled 10K pacing check; replace with 4-5 mi steady aerobic run if missed." },
+  { date: "2026-12-15", imp: "LOW", label: "Day 1 · Tue, Dec 15", brief: "2.0 mi Easy Recovery (19m, Z1-Z2) · 5:15 PM CST", phase: "10K Bridge", type: "Easy Recovery", mi: 2.0, durMin: 19, pace: "9:20-9:50 /mi (5:48-6:07 /km)", hr: "Z1-Z2 (<140 bpm)", fuel: "Water pre/post", str: "15 min gentle hip / thoracic mobility (no lifting)", nut: "130g protein · 230g carbs", skipImpact: "Minimal loss 2 days post-marathon; keeps blood flow moving without adding soreness." },
+  { date: "2026-12-16", imp: "LOW", label: "Day 2 · Wed, Dec 16", brief: "2.5 mi Easy Recovery (23m, Z1-Z2) · 5:15 PM CST", phase: "10K Bridge", type: "Easy Recovery", mi: 2.5, durMin: 23, pace: "9:10-9:40 /mi (5:42-6:00 /km)", hr: "Z1-Z2 (<142 bpm)", fuel: "Water pre/post", str: "10 min ankle dorsiflexion / light foam rolling", nut: "130g protein · 240g carbs", skipImpact: "Low impact; extra recovery can help if legs still feel heavy from marathon." },
+  { date: "2026-12-17", imp: "MEDIUM", label: "Day 3 · Thu, Dec 17", brief: "3.0 mi Easy + 3x20s strides (27m) · 5:15 PM CST", phase: "10K Bridge", type: "Easy + Strides", mi: 3.0, durMin: 27, pace: "9:00-9:30 /mi + 3x20s strides @ ~6:35 /mi", hr: "Z2 / short stride bursts", fuel: "Water pre/post", str: "15 min core (dead bugs, bird-dogs, side planks; no lunges or calf raises)", nut: "135g protein · 260g carbs", skipImpact: "Misses pre-10K neuromuscular turnover; strides wake up leg speed before Saturday." },
+  { date: "2026-12-18", imp: "ZERO", label: "Day 4 · Fri, Dec 18", brief: "Complete Rest · Pack 10K gear / ticket (Blocked 10 AM–7 PM)", phase: "10K Bridge", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5-3.0 L water + electrolytes", str: "Lay out packet ticket, bib pins, phone / race shoes", nut: "130g protein · 280g carbs", skipImpact: "Zero negative impact; rest before race morning is already built in." },
+  { date: "2026-12-19", imp: "UNSKIPPABLE", label: "Day 5 · Sat, Dec 19 - 10K RACE", brief: "Charlie Brown 10K (6.21 mi) · 8:15 AM start (85-90% effort)", phase: "10K Race Day", type: "Charlie Brown 10K", mi: 6.21, durMin: 43, customTiming: "BLOCKED 6:00-11:00 AM · DEPART Pantego ~6:20 AM · PICKUP ~7:15 AM (3030 Gulden Ln, Dallas) · 10K START 8:15 AM CST", pace: "Controlled 85-90% threshold effort (~6:45-7:10 /mi, 6 days post-marathon)", hr: "Controlled Z3-high Z4 (no all-out redline)", fuel: "80-100g carbs pre-race; water/sips on course; 35g protein + 80g carbs post", str: "Gentle walk / post-race stretch; no heavy lifting", nut: "140g protein · 340g carbs", skipImpact: "Forfeits controlled 85-90% post-marathon 10K check; replace with 4-5 mi steady aerobic run if missed." },
 
   { date: "2026-12-20", imp: "ZERO", label: "Day 6 · Sun, Dec 20", brief: "Complete Rest · Post-10K recovery", phase: "50K Wk 1", type: "Complete Rest", mi: 0, durMin: 0, pace: "Post-10K Rest Day", hr: "Rest", fuel: "2.5 L water", str: "20 min foam rolling / hip mobility", nut: "130g protein · 220g carbs", skipImpact: "Zero negative impact; post-race rest protects tendon recovery." },
-  { date: "2026-12-21", imp: "ZERO", label: "Day 7 · Mon, Dec 21", brief: "Complete Rest · Mobility / foam roll", phase: "50K Wk 2", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "20 min foam rolling / hip/ankle mobility", nut: "130g protein · 220g carbs", skipImpact: "Zero negative impact; Monday is a scheduled non-running recovery day." },
-  { date: "2026-12-22", imp: "LOW", label: "Day 8 · Tue, Dec 22", brief: "4.0 mi Easy Aerobic (36m, Z2) · Sunset", phase: "50K Wk 2", type: "Easy Aerobic", mi: 4.0, durMin: 36, pace: "8:45-9:15 /mi (5:26-5:45 /km)", hr: "Z2 (126-150 bpm)", fuel: "Water pre/post", str: "15 min dynamic hip/ankle routine (no heavy lifting yet)", nut: "135g protein · 250g carbs", skipImpact: "Minor 4-mile aerobic reduction during post-marathon re-entry." },
-  { date: "2026-12-23", imp: "LOW", label: "Day 9 · Wed, Dec 23", brief: "4.0 mi Easy Recovery (36m, Z1-Z2) · Sunset", phase: "50K Wk 2", type: "Easy Recovery", mi: 4.0, durMin: 36, pace: "8:55-9:25 /mi (5:32-5:51 /km)", hr: "Z1-Z2 (126-146 bpm)", fuel: "Water pre/post", str: "10 min ankle / thoracic mobility", nut: "130g protein · 245g carbs", skipImpact: "Low impact; preserves recovery if midweek fatigue is elevated." },
-  { date: "2026-12-24", imp: "MEDIUM", label: "Day 10 · Thu, Dec 24", brief: "5.0 mi Easy Aerobic (44m, Z2) + core · Sunset", phase: "50K Wk 2", type: "Easy Aerobic", mi: 5.0, durMin: 44, pace: "8:40-9:10 /mi (5:23-5:42 /km)", hr: "Z2 (130-152 bpm)", fuel: "Water pre/post", str: "20 min Pallof press, glute bridges (3x12), hollow holds (3x30s)", nut: "135g protein · 260g carbs", skipImpact: "Trims early aerobic base and trunk stability work." },
+  { date: "2026-12-21", imp: "ZERO", label: "Day 7 · Mon, Dec 21", brief: "Complete Rest · Mobility / foam roll (Blocked 7:15-10 AM & 3-5:50 PM)", phase: "50K Wk 2", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "20 min foam rolling / hip/ankle mobility", nut: "130g protein · 220g carbs", skipImpact: "Zero negative impact; Monday is a scheduled non-running recovery day." },
+  { date: "2026-12-22", imp: "LOW", label: "Day 8 · Tue, Dec 22", brief: "4.0 mi Easy Aerobic (36m, Z2) · 5:15 PM CST", phase: "50K Wk 2", type: "Easy Aerobic", mi: 4.0, durMin: 36, pace: "8:45-9:15 /mi (5:26-5:45 /km)", hr: "Z2 (126-150 bpm)", fuel: "Water pre/post", str: "15 min dynamic hip/ankle routine (no heavy lifting yet)", nut: "135g protein · 250g carbs", skipImpact: "Minor 4-mile aerobic reduction during post-marathon re-entry." },
+  { date: "2026-12-23", imp: "LOW", label: "Day 9 · Wed, Dec 23", brief: "4.0 mi Easy Recovery (36m, Z1-Z2) · 5:15 PM CST", phase: "50K Wk 2", type: "Easy Recovery", mi: 4.0, durMin: 36, pace: "8:55-9:25 /mi (5:32-5:51 /km)", hr: "Z1-Z2 (126-146 bpm)", fuel: "Water pre/post", str: "10 min ankle / thoracic mobility", nut: "130g protein · 245g carbs", skipImpact: "Low impact; preserves recovery if midweek fatigue is elevated." },
+  { date: "2026-12-24", imp: "MEDIUM", label: "Day 10 · Thu, Dec 24", brief: "5.0 mi Easy Aerobic (44m, Z2) · 5:15 PM CST", phase: "50K Wk 2", type: "Easy Aerobic", mi: 5.0, durMin: 44, pace: "8:40-9:10 /mi (5:23-5:42 /km)", hr: "Z2 (130-152 bpm)", fuel: "Water pre/post", str: "20 min Pallof press, glute bridges (3x12), hollow holds (3x30s)", nut: "135g protein · 260g carbs", skipImpact: "Trims early aerobic base and trunk stability work." },
   { date: "2026-12-25", imp: "ZERO", label: "Day 11 · Fri, Dec 25", brief: "Complete Rest · Light pre-hab", phase: "50K Wk 2", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min light pre-hab", nut: "130g protein · 225g carbs", skipImpact: "Zero negative impact; scheduled rest ahead of Saturday long run." },
   { date: "2026-12-26", imp: "UNSKIPPABLE", label: "Day 12 · Sat, Dec 26", brief: "6.0 mi Easy Long Run (53m, Z2) · Sunset", phase: "50K Wk 2", type: "Easy Long Run", mi: 6.0, durMin: 53, pace: "8:35-9:05 /mi (5:20-5:39 /km)", hr: "Z2 (130-152 bpm)", fuel: "500 mL water + electrolytes", str: "15 min gentle stretching", nut: "135g protein · 310g carbs", skipImpact: "Delays post-marathon long-run re-entry; move to Sunday if missed." },
-  { date: "2026-12-27", imp: "LOW", label: "Day 13 · Sun, Dec 27", brief: "3.0 mi Easy Shakeout (27m, Z1-Z2) · Sunset", phase: "50K Wk 2", type: "Easy Shakeout", mi: 3.0, durMin: 27, pace: "9:00-9:30 /mi (5:36-5:54 /km)", hr: "Z1-Z2 (<142 bpm)", fuel: "Water", str: "15 min gentle yoga", nut: "130g protein · 240g carbs", skipImpact: "Low impact; light shakeout only." },
+  { date: "2026-12-27", imp: "LOW", label: "Day 13 · Sun, Dec 27", brief: "3.0 mi Easy Shakeout (27m) · Shifted to 9:30 AM CST", phase: "50K Wk 2", type: "Easy Shakeout", mi: 3.0, durMin: 27, fixedStartMin: 9 * 60 + 30, timingNote: "SHIFTED TO MORNING (9:30–9:57 AM CST): 12–4 PM Liberty Lowdown & 5–8 PM Jeckyls Book Club block afternoon/sunset", pace: "9:00-9:30 /mi (5:36-5:54 /km)", hr: "Z1-Z2 (<142 bpm)", fuel: "Water", str: "15 min gentle yoga", nut: "130g protein · 240g carbs", skipImpact: "Low impact; light shakeout only." },
 
-  { date: "2026-12-28", imp: "ZERO", label: "Day 14 · Mon, Dec 28", brief: "Complete Rest · Mobility / foam roll", phase: "50K Wk 3", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling, hip flexor / ankle dorsiflexion", nut: "130g protein · 225g carbs", skipImpact: "Zero negative impact; scheduled weekly rest day." },
-  { date: "2026-12-29", imp: "UNSKIPPABLE", label: "Day 15 · Tue, Dec 29", brief: "5.0 mi w/ 6x30s strides (43m) + PM lift · Sunset", phase: "50K Wk 3", type: "Quality: Strides", mi: 5.0, durMin: 43, pace: "2 mi Z2 + 6x30s @ 6:25-6:45/mi + 2 mi Z2", hr: "Z2 / Z5 bursts", fuel: "Water", str: "PM Strength (35m): Deadlifts 3x5 @ 80%, 3s eccentric step-downs 3x6/leg, Zercher wall-sits 3x40s", nut: "140g protein · 285g carbs", skipImpact: "Loses first heavy strength & fast-stride stimulus returning from marathon recovery." },
-  { date: "2026-12-30", imp: "LOW", label: "Day 16 · Wed, Dec 30", brief: "4.0 mi Easy Recovery (36m, Z2) · Sunset", phase: "50K Wk 3", type: "Easy Recovery", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 245g carbs", skipImpact: "Low impact; keep easy so Tuesday lifting soreness clears." },
-  { date: "2026-12-31", imp: "MEDIUM", label: "Day 17 · Thu, Dec 31", brief: "7.0 mi Medium-Long (61m, Z2) + core · Sunset", phase: "50K Wk 3", type: "Medium-Long Run", mi: 7.0, durMin: 61, pace: "8:30-9:00 /mi", hr: "Z2 (132-154 bpm)", fuel: "500 mL water + electrolytes", str: "20 min single-leg RDL 3x8/leg, side planks 3x35s, dead bugs 3x10", nut: "135g protein · 285g carbs", skipImpact: "Reduces midweek aerobic endurance volume needed for late-race durability." },
+  { date: "2026-12-28", imp: "ZERO", label: "Day 14 · Mon, Dec 28", brief: "Complete Rest · Mobility / foam roll (Blocked 7:15-10 AM)", phase: "50K Wk 3", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling, hip flexor / ankle dorsiflexion", nut: "130g protein · 225g carbs", skipImpact: "Zero negative impact; scheduled weekly rest day." },
+  { date: "2026-12-29", imp: "UNSKIPPABLE", label: "Day 15 · Tue, Dec 29", brief: "5.0 mi w/ 6x30s strides (43m) · 5:15 PM CST", phase: "50K Wk 3", type: "Quality: Strides", mi: 5.0, durMin: 43, pace: "2 mi Z2 + 6x30s @ 6:25-6:45/mi + 2 mi Z2", hr: "Z2 / Z5 bursts", fuel: "Water", str: "Strength (35m): Deadlifts 3x5 @ 80%, 3s eccentric step-downs 3x6/leg, Zercher wall-sits 3x40s", nut: "140g protein · 285g carbs", skipImpact: "Loses first heavy strength & fast-stride stimulus returning from marathon recovery." },
+  { date: "2026-12-30", imp: "LOW", label: "Day 16 · Wed, Dec 30", brief: "4.0 mi Easy Recovery (36m, Z2) · 5:15 PM CST", phase: "50K Wk 3", type: "Easy Recovery", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 245g carbs", skipImpact: "Low impact; keep easy so Tuesday lifting soreness clears." },
+  { date: "2026-12-31", imp: "MEDIUM", label: "Day 17 · Thu, Dec 31", brief: "7.0 mi Medium-Long (61m, Z2) · 5:15 PM CST", phase: "50K Wk 3", type: "Medium-Long Run", mi: 7.0, durMin: 61, pace: "8:30-9:00 /mi", hr: "Z2 (132-154 bpm)", fuel: "500 mL water + electrolytes", str: "20 min single-leg RDL 3x8/leg, side planks 3x40s, dead bugs 3x10", nut: "135g protein · 285g carbs", skipImpact: "Reduces midweek aerobic endurance volume needed for late-race durability." },
   { date: "2027-01-01", imp: "ZERO", label: "Day 18 · Fri, Jan 1", brief: "Complete Rest · Light mobility", phase: "50K Wk 3", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min light mobility", nut: "130g protein · 230g carbs", skipImpact: "Zero negative impact; rest day before Saturday hill long run." },
   { date: "2027-01-02", imp: "UNSKIPPABLE", label: "Day 19 · Sat, Jan 2", brief: "8.0 mi Rolling Hills Long Run (70m, Z2) · Sunset", phase: "50K Wk 3", type: "Long Run (Hills)", mi: 8.0, durMin: 70, pace: "8:30-9:00 /mi on rolling hills", hr: "Z2 (132-155 bpm)", fuel: "500 mL water + 30g carbs", str: "15 min gentle stretching", nut: "140g protein · 365g carbs", skipImpact: "Misses rolling-hill quad & aerobic conditioning; reschedule to Sunday." },
   { date: "2027-01-03", imp: "LOW", label: "Day 20 · Sun, Jan 3", brief: "4.0 mi Easy Shakeout (36m, Z2) · Sunset", phase: "50K Wk 3", type: "Easy Shakeout", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "15 min gentle stretching", nut: "130g protein · 250g carbs", skipImpact: "Low impact; short recovery miles only." },
 
   { date: "2027-01-04", imp: "ZERO", label: "Day 21 · Mon, Jan 4", brief: "Complete Rest · Mobility / foam roll", phase: "50K Wk 4", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling / hip/thoracic mobility", nut: "130g protein · 230g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
-  { date: "2027-01-05", imp: "UNSKIPPABLE", label: "Day 22 · Tue, Jan 5", brief: "5.5 mi w/ 6x60s hill repeats (47m) + lift · Sunset", phase: "50K Wk 4", type: "Quality: Hill Repeats", mi: 5.5, durMin: 47, pace: "1.5 mi WU + 6x60s uphill @ 6:40-7:00/mi effort + 1.5 mi CD", hr: "Z4-Z5 on hills", fuel: "Water", str: "PM Strength (35m): Deadlifts 4x5 @ 82%, weighted step-ups 3x5/leg, 3s eccentric step-downs 3x6/leg", nut: "140g protein · 295g carbs", skipImpact: "Drops key uphill strength & eccentric quad durability work for Cowtown rollers." },
-  { date: "2027-01-06", imp: "LOW", label: "Day 23 · Wed, Jan 6", brief: "4.5 mi Easy Recovery (41m, Z2) · Sunset", phase: "50K Wk 4", type: "Easy Recovery", mi: 4.5, durMin: 41, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 250g carbs", skipImpact: "Low impact; easy recovery run." },
-  { date: "2027-01-07", imp: "MEDIUM", label: "Day 24 · Thu, Jan 7", brief: "8.0 mi Medium-Long (69m, Z2) + core · Sunset", phase: "50K Wk 4", type: "Medium-Long Run", mi: 8.0, durMin: 69, pace: "8:25-8:55 /mi", hr: "Z2 (134-155 bpm)", fuel: "500 mL water + 25g carbs", str: "20 min single-leg balance reaches, Pallof press 3x10/side, hollow holds 3x35s", nut: "135g protein · 300g carbs", skipImpact: "Cuts weekly medium-long time on feet." },
+  { date: "2027-01-05", imp: "UNSKIPPABLE", label: "Day 22 · Tue, Jan 5", brief: "5.5 mi w/ 6x60s hill repeats (47m) · 5:15 PM CST", phase: "50K Wk 4", type: "Quality: Hill Repeats", mi: 5.5, durMin: 47, pace: "1.5 mi WU + 6x60s uphill @ 6:40-7:00/mi effort + 1.5 mi CD", hr: "Z4-Z5 on hills", fuel: "Water", str: "Strength (35m): Deadlifts 4x5 @ 82%, weighted step-ups 3x5/leg, 3s eccentric step-downs 3x6/leg", nut: "140g protein · 295g carbs", skipImpact: "Drops key uphill strength & eccentric quad durability work for Cowtown rollers." },
+  { date: "2027-01-06", imp: "LOW", label: "Day 23 · Wed, Jan 6", brief: "4.5 mi Easy Recovery (41m, Z2) · 5:15 PM CST", phase: "50K Wk 4", type: "Easy Recovery", mi: 4.5, durMin: 41, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 250g carbs", skipImpact: "Low impact; easy recovery run." },
+  { date: "2027-01-07", imp: "MEDIUM", label: "Day 24 · Thu, Jan 7", brief: "8.0 mi Medium-Long (69m, Z2) · 5:15 PM CST", phase: "50K Wk 4", type: "Medium-Long Run", mi: 8.0, durMin: 69, pace: "8:25-8:55 /mi", hr: "Z2 (134-155 bpm)", fuel: "500 mL water + 25g carbs", str: "20 min single-leg balance reaches, Pallof press 3x10/side, hollow holds 3x35s", nut: "135g protein · 300g carbs", skipImpact: "Cuts weekly medium-long time on feet." },
   { date: "2027-01-08", imp: "ZERO", label: "Day 25 · Fri, Jan 8", brief: "Complete Rest · Pre-hab", phase: "50K Wk 4", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min pre-hab", nut: "130g protein · 235g carbs", skipImpact: "Zero negative impact; scheduled rest before gut-training long run." },
   { date: "2027-01-09", imp: "UNSKIPPABLE", label: "Day 26 · Sat, Jan 9", brief: "9.0 mi Long Run + 45g carb gut test (78m) · Sunset", phase: "50K Wk 4", type: "Long Run (Gut Start)", mi: 9.0, durMin: 78, pace: "8:25-8:55 /mi", hr: "Z2 (134-155 bpm)", fuel: "45g carbs + 500mg Na (1 gel @ 35m, 1 @ 60m)", str: "15 min gentle stretching", nut: "140g protein · 385g carbs", skipImpact: "Misses foundational 45g/hr gut tolerance test & Saturday endurance stimulus." },
   { date: "2027-01-10", imp: "LOW", label: "Day 27 · Sun, Jan 10", brief: "4.0 mi Easy Shakeout (36m, Z2) · Sunset", phase: "50K Wk 4", type: "Easy Shakeout", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "15 min gentle stretching", nut: "130g protein · 250g carbs", skipImpact: "Low impact; easy shakeout only." },
 
-  { date: "2027-01-11", imp: "ZERO", label: "Day 28 · Mon, Jan 11", brief: "Complete Rest · Mobility / foam roll", phase: "50K Wk 5", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling / ankle/hip mobility", nut: "130g protein · 235g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
-  { date: "2027-01-12", imp: "UNSKIPPABLE", label: "Day 29 · Tue, Jan 12", brief: "6.0 mi w/ 3x8m Threshold (49m) + lift · Sunset", phase: "50K Wk 5", type: "Quality: Threshold", mi: 6.0, durMin: 49, pace: "1.5 mi WU + 3x8 min @ 6:55-7:10/mi (2m jog) + 1.5 mi CD", hr: "Z4 (172-184 bpm)", fuel: "Water", str: "PM Strength (40m): Deadlifts 4x5 @ 82-85%, weighted step-ups 3x5/leg, Zercher wall-sits 3x45s", nut: "140g protein · 310g carbs", skipImpact: "Drops lactate threshold work that supports strong sub-marathon aerobic ceiling." },
-  { date: "2027-01-13", imp: "LOW", label: "Day 30 · Wed, Jan 13", brief: "4.5 mi Easy Recovery (41m, Z2) · Sunset", phase: "50K Wk 5", type: "Easy Recovery", mi: 4.5, durMin: 41, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 255g carbs", skipImpact: "Low impact; keep easy." },
-  { date: "2027-01-14", imp: "MEDIUM", label: "Day 31 · Thu, Jan 14", brief: "9.0 mi Medium-Long (77m, Z2) + 45g fuel · Sunset", phase: "50K Wk 5", type: "Medium-Long Run", mi: 9.0, durMin: 77, pace: "8:20-8:50 /mi", hr: "Z2 (135-156 bpm)", fuel: "45g carbs + 500mg Na", str: "20 min single-leg RDL 3x8/leg, side planks 3x40s, dead bugs 3x12", nut: "135g protein · 325g carbs", skipImpact: "Reduces midweek 77-minute glycogen depletion & durability stimulus." },
-  { date: "2027-01-15", imp: "ZERO", label: "Day 32 · Fri, Jan 15", brief: "Complete Rest · Light mobility", phase: "50K Wk 5", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min light mobility", nut: "130g protein · 240g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
-  { date: "2027-01-16", imp: "UNSKIPPABLE", label: "Day 33 · Sat, Jan 16", brief: "10.5 mi Long Run + 60g/hr fuel (90m) · Sunset", phase: "50K Wk 5", type: "Long Run (Hills)", mi: 10.5, durMin: 90, pace: "8:20-8:50 /mi", hr: "Z2 (135-156 bpm)", fuel: "60g carbs/hr + 550mg Na/hr (3 gels total)", str: "15 min gentle stretching", nut: "145g protein · 410g carbs", skipImpact: "High impact: skips 90-min duration & 60g/hr carb absorption progression." },
+  { date: "2027-01-11", imp: "ZERO", label: "Day 28 · Mon, Jan 11", brief: "Complete Rest · Mobility / foam roll (Blocked 7:15-10 AM)", phase: "50K Wk 5", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling / ankle/hip mobility", nut: "130g protein · 235g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
+  { date: "2027-01-12", imp: "UNSKIPPABLE", label: "Day 29 · Tue, Jan 12", brief: "6.0 mi w/ 3x8m Threshold (49m) · 5:15 PM CST", phase: "50K Wk 5", type: "Quality: Threshold", mi: 6.0, durMin: 49, pace: "1.5 mi WU + 3x8 min @ 6:55-7:10/mi (2m jog) + 1.5 mi CD", hr: "Z4 (172-184 bpm)", fuel: "Water", str: "Strength (40m): Deadlifts 4x5 @ 82-85%, weighted step-ups 3x5/leg, Zercher wall-sits 3x45s", nut: "140g protein · 310g carbs", skipImpact: "Drops lactate threshold work that supports strong sub-marathon aerobic ceiling." },
+  { date: "2027-01-13", imp: "LOW", label: "Day 30 · Wed, Jan 13", brief: "4.5 mi Easy Recovery (41m, Z2) · 5:15 PM CST", phase: "50K Wk 5", type: "Easy Recovery", mi: 4.5, durMin: 41, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 255g carbs", skipImpact: "Low impact; keep easy." },
+  { date: "2027-01-14", imp: "MEDIUM", label: "Day 31 · Thu, Jan 14", brief: "9.0 mi Medium-Long (77m, Z2) · 5:15 PM CST", phase: "50K Wk 5", type: "Medium-Long Run", mi: 9.0, durMin: 77, pace: "8:20-8:50 /mi", hr: "Z2 (135-156 bpm)", fuel: "45g carbs + 500mg Na", str: "20 min single-leg RDL 3x8/leg, side planks 3x40s, dead bugs 3x12", nut: "135g protein · 325g carbs", skipImpact: "Reduces midweek 77-minute glycogen depletion & durability stimulus." },
+  { date: "2027-01-15", imp: "ZERO", label: "Day 32 · Fri, Jan 15", brief: "Complete Rest · Light mobility (Blocked 3-8:30 PM Stock Show)", phase: "50K Wk 5", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min light mobility", nut: "130g protein · 240g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
+  { date: "2027-01-16", imp: "UNSKIPPABLE", label: "Day 33 · Sat, Jan 16", brief: "12.5 mi Long Run + 60g/hr fuel (107m) · Sunset", phase: "50K Wk 5", type: "Long Run (Hills)", mi: 12.5, durMin: 107, pace: "8:20-8:50 /mi", hr: "Z2 (135-156 bpm)", fuel: "60g carbs/hr + 550mg Na/hr (3-4 gels total)", str: "15 min gentle stretching", nut: "145g protein · 420g carbs", skipImpact: "High impact: skips 107-min smooth progression bridge & 60g/hr carb absorption practice ahead of 16.0 mi." },
   { date: "2027-01-17", imp: "LOW", label: "Day 34 · Sun, Jan 17", brief: "4.0 mi Easy Shakeout (36m, Z2) · Sunset", phase: "50K Wk 5", type: "Easy Shakeout", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "15 min gentle stretching", nut: "130g protein · 255g carbs", skipImpact: "Low impact; easy shakeout." },
 
   { date: "2027-01-18", imp: "ZERO", label: "Day 35 · Mon, Jan 18", brief: "Cutback Rest · Mobility / foam roll", phase: "50K Wk 6 Cutback", type: "Complete Rest", mi: 0, durMin: 0, pace: "Cutback Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling / hip/thoracic mobility", nut: "130g protein · 230g carbs", skipImpact: "Zero negative impact; scheduled cutback rest day." },
-  { date: "2027-01-19", imp: "MEDIUM", label: "Day 36 · Tue, Jan 19", brief: "5.0 mi w/ 20m Tempo (41m) + deload lift · Sunset", phase: "50K Wk 6 Cutback", type: "Quality: Short Tempo", mi: 5.0, durMin: 41, pace: "1.5 mi WU + 20 min @ 7:10-7:25/mi + 1.0 mi CD", hr: "Z3-Z4 (165-176 bpm)", fuel: "Water", str: "PM Strength Deload (30m): Deadlifts 3x4 @ 80%, 3s eccentric step-downs 2x6/leg", nut: "135g protein · 275g carbs", skipImpact: "Moderate impact during cutback week; keeps aerobic tempo touch." },
-  { date: "2027-01-20", imp: "LOW", label: "Day 37 · Wed, Jan 20", brief: "4.0 mi Easy Recovery (36m, Z2) · Sunset", phase: "50K Wk 6 Cutback", type: "Easy Recovery", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 245g carbs", skipImpact: "Low impact; cutback recovery run." },
-  { date: "2027-01-21", imp: "MEDIUM", label: "Day 38 · Thu, Jan 21", brief: "7.0 mi Medium-Long (60m, Z2) + core · Sunset", phase: "50K Wk 6 Cutback", type: "Medium-Long Run", mi: 7.0, durMin: 60, pace: "8:25-8:55 /mi", hr: "Z2 (132-154 bpm)", fuel: "Water", str: "20 min Pallof press, glute bridges, hollow holds", nut: "135g protein · 285g carbs", skipImpact: "Moderate impact; trims cutback midweek aerobic volume." },
+  { date: "2027-01-19", imp: "MEDIUM", label: "Day 36 · Tue, Jan 19", brief: "5.0 mi w/ 20m Tempo (41m) · 5:15 PM CST", phase: "50K Wk 6 Cutback", type: "Quality: Short Tempo", mi: 5.0, durMin: 41, pace: "1.5 mi WU + 20 min @ 7:10-7:25/mi + 1.0 mi CD", hr: "Z3-Z4 (165-176 bpm)", fuel: "Water", str: "Strength Deload (30m): Deadlifts 3x4 @ 80%, 3s eccentric step-downs 2x6/leg", nut: "135g protein · 275g carbs", skipImpact: "Moderate impact during cutback week; keeps aerobic tempo touch." },
+  { date: "2027-01-20", imp: "LOW", label: "Day 37 · Wed, Jan 20", brief: "4.0 mi Easy Recovery (36m, Z2) · 5:15 PM CST", phase: "50K Wk 6 Cutback", type: "Easy Recovery", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 245g carbs", skipImpact: "Low impact; cutback recovery run." },
+  { date: "2027-01-21", imp: "MEDIUM", label: "Day 38 · Thu, Jan 21", brief: "7.0 mi Medium-Long (60m, Z2) · 5:15 PM CST", phase: "50K Wk 6 Cutback", type: "Medium-Long Run", mi: 7.0, durMin: 60, pace: "8:25-8:55 /mi", hr: "Z2 (132-154 bpm)", fuel: "Water", str: "20 min Pallof press, glute bridges, hollow holds", nut: "135g protein · 285g carbs", skipImpact: "Moderate impact; trims cutback midweek aerobic volume." },
   { date: "2027-01-22", imp: "ZERO", label: "Day 39 · Fri, Jan 22", brief: "Cutback Rest · Light mobility", phase: "50K Wk 6 Cutback", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min light mobility", nut: "130g protein · 230g carbs", skipImpact: "Zero negative impact; scheduled cutback rest day." },
   { date: "2027-01-23", imp: "MEDIUM", label: "Day 40 · Sat, Jan 23", brief: "7.5 mi Moderate Long Run (64m, Z2) · Sunset", phase: "50K Wk 6 Cutback", type: "Moderate Long Run", mi: 7.5, durMin: 64, pace: "8:20-8:50 /mi", hr: "Z2 (132-154 bpm)", fuel: "500 mL water + electrolytes", str: "15 min stretching", nut: "135g protein · 330g carbs", skipImpact: "Moderate cutback long run; skipping reduces weekly aerobic base before peak block." },
   { date: "2027-01-24", imp: "LOW", label: "Day 41 · Sun, Jan 24", brief: "3.0 mi Easy Shakeout (27m, Z1-Z2) · Sunset", phase: "50K Wk 6 Cutback", type: "Easy Shakeout", mi: 3.0, durMin: 27, pace: "9:00-9:30 /mi", hr: "Z1-Z2 (<142 bpm)", fuel: "Water", str: "15 min gentle yoga", nut: "130g protein · 245g carbs", skipImpact: "Low impact; short shakeout." },
 
-  { date: "2027-01-25", imp: "ZERO", label: "Day 42 · Mon, Jan 25", brief: "Complete Rest · Mobility / foam roll", phase: "50K Wk 7", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling / hip/ankle mobility", nut: "130g protein · 240g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
-  { date: "2027-01-26", imp: "UNSKIPPABLE", label: "Day 43 · Tue, Jan 26", brief: "5.5 mi Threshold + hill surges (45m) + lift · Sunset", phase: "50K Wk 7", type: "Quality: Threshold+Hills", mi: 5.5, durMin: 45, pace: "1.25 mi WU + 2x10m @ 7:00-7:15/mi + 4x45s hill surges + 1 mi CD", hr: "Z4 (172-184 bpm)", fuel: "Water", str: "PM Strength (40m): Deadlifts 4x4 @ 83-85%, weighted step-ups 3x5/leg, 3s eccentric step-downs 3x6/leg", nut: "140g protein · 325g carbs", skipImpact: "High impact: loses threshold + hill-surge power & heavy lower-body strength." },
+  { date: "2027-01-25", imp: "ZERO", label: "Day 42 · Mon, Jan 25", brief: "Complete Rest · Mobility / foam roll (Blocked 7:15-10 AM)", phase: "50K Wk 7", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling / hip/ankle mobility", nut: "130g protein · 240g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
+  { date: "2027-01-26", imp: "UNSKIPPABLE", label: "Day 43 · Tue, Jan 26", brief: "5.5 mi Threshold + hill surges (45m) · 5:15 PM CST", phase: "50K Wk 7", type: "Quality: Threshold+Hills", mi: 5.5, durMin: 45, pace: "1.25 mi WU + 2x10m @ 7:00-7:15/mi + 4x45s hill surges + 1 mi CD", hr: "Z4 (172-184 bpm)", fuel: "Water", str: "Strength (40m): Deadlifts 4x4 @ 83-85%, weighted step-ups 3x5/leg, 3s eccentric step-downs 3x6/leg", nut: "140g protein · 325g carbs", skipImpact: "High impact: loses threshold + hill-surge power & heavy lower-body strength." },
   { date: "2027-01-27", imp: "LOW", label: "Day 44 · Wed, Jan 27", brief: "4.5 mi Easy Recovery (41m, Z2) · Sunset", phase: "50K Wk 7", type: "Easy Recovery", mi: 4.5, durMin: 41, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 260g carbs", skipImpact: "Low impact; easy recovery run." },
-  { date: "2027-01-28", imp: "MEDIUM", label: "Day 45 · Thu, Jan 28", brief: "7.5 mi Medium-Long (64m, Z2) + 50g fuel · Sunset", phase: "50K Wk 7", type: "Medium-Long Run", mi: 7.5, durMin: 64, pace: "8:15-8:45 /mi", hr: "Z2 (136-156 bpm)", fuel: "50g carbs + 500mg Na", str: "20 min single-leg RDL 3x8/leg, side planks 3x45s, dead bugs 3x12", nut: "140g protein · 350g carbs", skipImpact: "Moderate impact; trims pre-long-run aerobic & fueling prep." },
+  { date: "2027-01-28", imp: "MEDIUM", label: "Day 45 · Thu, Jan 28", brief: "7.5 mi Medium-Long (64m, Z2) · 5:15 PM CST", phase: "50K Wk 7", type: "Medium-Long Run", mi: 7.5, durMin: 64, pace: "8:15-8:45 /mi", hr: "Z2 (136-156 bpm)", fuel: "50g carbs + 500mg Na", str: "20 min single-leg RDL 3x8/leg, side planks 3x45s, dead bugs 3x12", nut: "140g protein · 350g carbs", skipImpact: "Moderate impact; trims pre-long-run aerobic & fueling prep." },
   { date: "2027-01-29", imp: "ZERO", label: "Day 46 · Fri, Jan 29", brief: "Complete Rest · Pre-long carb top-off", phase: "50K Wk 7", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water + electrolytes", str: "15 min light mobility", nut: "130g protein · 270g carbs", skipImpact: "Zero negative impact; rest before 16-mile key run." },
   { date: "2027-01-30", imp: "UNSKIPPABLE", label: "Day 47 · Sat, Jan 30", brief: "16.0 mi Fast-Finish Long Run (135m) · Sunset", phase: "50K Wk 7", type: "Key Long Run (Fast Finish)", mi: 16.0, durMin: 135, pace: "Mi 1-11 @ 8:30-8:55/mi · Mi 12-16 @ 8:10-8:25/mi", hr: "Z2 to low Z3", fuel: "65-75g carbs/hr + 600mg Na/hr", str: "15 min gentle stretching", nut: "145g protein · 460g carbs", skipImpact: "Major durability cost past 15.5 mi: loses 135-min time on feet, fast-finish pacing & 65-75g/hr gut practice." },
   { date: "2027-01-31", imp: "MEDIUM", label: "Day 48 · Sun, Jan 31", brief: "4.0 mi Pre-Fatigued Shakeout (36m, Z2) · Sunset", phase: "50K Wk 7", type: "Pre-Fatigued Shakeout", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "15 min gentle yoga", nut: "135g protein · 280g carbs", skipImpact: "Moderate impact; practices running on pre-fatigued legs after a 16-miler." },
 
   { date: "2027-02-01", imp: "ZERO", label: "Day 49 · Mon, Feb 1", brief: "Complete Rest · Mobility / foam roll", phase: "50K Wk 8 Peak", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "30 min foam rolling, thoracic / hip-flexor mobility", nut: "130g protein · 245g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
-  { date: "2027-02-02", imp: "UNSKIPPABLE", label: "Day 50 · Tue, Feb 2", brief: "6.0 mi w/ 3.5m @ 50K pace (50m) + final heavy lift · Sunset", phase: "50K Wk 8 Peak", type: "Quality: 50K Steady-State", mi: 6.0, durMin: 50, pace: "1.25 mi WU + 3.5 mi @ 7:45-8:05/mi + 1.25 mi CD", hr: "Z3 (157-168 bpm)", fuel: "Water", str: "PM Final Heavy Strength (35m): Deadlifts 3x4 @ 82%, 3s eccentric step-downs 3x6/leg, Zercher wall-sits 3x45s", nut: "140g protein · 335g carbs", skipImpact: "High impact: loses sustained 50K steady-state rhythm & final heavy strength block before taper." },
+  { date: "2027-02-02", imp: "UNSKIPPABLE", label: "Day 50 · Tue, Feb 2", brief: "6.0 mi w/ 3.5m @ 50K pace (50m) · Sunset", phase: "50K Wk 8 Peak", type: "Quality: 50K Steady-State", mi: 6.0, durMin: 50, pace: "1.25 mi WU + 3.5 mi @ 7:45-8:05/mi + 1.25 mi CD", hr: "Z3 (157-168 bpm)", fuel: "Water", str: "Final Heavy Strength (35m): Deadlifts 3x4 @ 82%, 3s eccentric step-downs 3x6/leg, Zercher wall-sits 3x45s", nut: "140g protein · 335g carbs", skipImpact: "High impact: loses sustained 50K steady-state rhythm & final heavy strength block before taper." },
   { date: "2027-02-03", imp: "LOW", label: "Day 51 · Wed, Feb 3", brief: "4.0 mi Easy Recovery (36m, Z2) · Sunset", phase: "50K Wk 8 Peak", type: "Easy Recovery", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 260g carbs", skipImpact: "Low impact; easy recovery." },
-  { date: "2027-02-04", imp: "MEDIUM", label: "Day 52 · Thu, Feb 4", brief: "8.0 mi Medium-Long (68m, Z2) + 60g fuel · Sunset", phase: "50K Wk 8 Peak", type: "Medium-Long Run", mi: 8.0, durMin: 68, pace: "8:15-8:45 /mi", hr: "Z2 (136-156 bpm)", fuel: "60g carbs + 550mg Na", str: "20 min Pallof press, glute bridges, hollow holds", nut: "140g protein · 365g carbs", skipImpact: "Moderate impact; trims peak-week midweek endurance volume." },
-  { date: "2027-02-05", imp: "ZERO", label: "Day 53 · Fri, Feb 5", brief: "Complete Rest · Pre-peak carb load", phase: "50K Wk 8 Peak", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water + electrolytes", str: "15 min light mobility", nut: "135g protein · 310g carbs", skipImpact: "Zero negative impact; rest & carb top-off before peak 18-miler." },
-  { date: "2027-02-06", imp: "UNSKIPPABLE", label: "Day 54 · Sat, Feb 6", brief: "18.0 mi Peak 50K Sim + 75-85g/hr fuel (152m) · Sunset", phase: "50K Wk 8 Peak", type: "Peak Long Run (50K Sim)", mi: 18.0, durMin: 152, pace: "Mi 1-7 @ 8:35-8:50 · Mi 8-15 @ 8:15-8:30 · Mi 16-18 @ 8:10-8:20", hr: "Z2 to Z3", fuel: "75-85g carbs/hr + 650mg Na/hr", str: "15 min gentle stretching", nut: "145g protein · 500g carbs", skipImpact: "Major durability impact: loses peak 152-min endurance simulation & 75-85g/hr race fueling rehearsal." },
-  { date: "2027-02-07", imp: "MEDIUM", label: "Day 55 · Sun, Feb 7", brief: "5.0 mi Back-to-Back Fatigue Run (44m, Z2) · Sunset", phase: "50K Wk 8 Peak", type: "Back-to-Back Fatigue Run", mi: 5.0, durMin: 44, pace: "8:45-9:15 /mi (controlled)", hr: "Z2 (128-150 bpm)", fuel: "Water", str: "20 min gentle stretching", nut: "140g protein · 320g carbs", skipImpact: "Moderate impact; drops back-to-back fatigue adaptation after 18-miler." },
+  { date: "2027-02-04", imp: "MEDIUM", label: "Day 52 · Thu, Feb 4", brief: "8.0 mi Medium-Long (68m, Z2) · Sunset", phase: "50K Wk 8 Peak", type: "Medium-Long Run", mi: 8.0, durMin: 68, pace: "8:15-8:45 /mi", hr: "Z2 (136-156 bpm)", fuel: "60g carbs + 550mg Na", str: "20 min Pallof press, glute bridges, hollow holds", nut: "140g protein · 365g carbs", skipImpact: "Moderate impact; trims peak-week midweek endurance volume." },
+  { date: "2027-02-05", imp: "ZERO", label: "Day 53 · Fri, Feb 5", brief: "Complete Rest · Pre-peak carb load", phase: "50K Wk 8 Peak", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water + electrolytes", str: "15 min light mobility", nut: "135g protein · 310g carbs", skipImpact: "Zero negative impact; rest & carb top-off before weekend race + 20-miler." },
+  { date: "2027-02-06", imp: "UNSKIPPABLE", label: "Day 54 · Sat, Feb 6 - 5K RACE", brief: "Hot Chocolate 5K (3.11 mi) · 8:00 AM South Dallas (Primary)", phase: "50K Wk 8 Peak", type: "Hot Chocolate 5K", mi: 3.11, durMin: 24, customTiming: "BLOCKED 7:00 AM–12:00 PM · HOT CHOCOLATE 5K (3.11 MI) · 8:00 AM CST SOUTH DALLAS (Primary workout; 20-miler moved to Sun, Feb 7)", pace: "Controlled opener / steady-to-brisk 5K (~7:15-7:45 /mi)", hr: "Z3-Z4 (controlled; preserves Sunday 20-miler)", fuel: "60-80g carbs pre-race; fluids + 30g carbs post-race", str: "Light post-race walk & mobility; prep legs for Sunday 20-miler", nut: "140g protein · 380g carbs", skipImpact: "High impact: forfeits scheduled South Dallas 5K opener ahead of Sunday's 20.0 mi Peak 50K Sim." },
+  { date: "2027-02-07", imp: "UNSKIPPABLE", label: "Day 55 · Sun, Feb 7", brief: "20.0 mi Peak 50K Sim + 75-85g/hr fuel (168m) · Sunset", phase: "50K Wk 8 Peak", type: "Peak Long Run (20M 50K Sim)", mi: 20.0, durMin: 168, timingNote: "MOVED TO SUN, FEB 7: Gives full 20.0 mi peak 50K time-on-feet & 75-85g/hr fueling after Sat Feb 6 Hot Chocolate 5K", pace: "Mi 1-8 @ 8:35-8:50 · Mi 9-16 @ 8:15-8:30 · Mi 17-20 @ 8:10-8:20", hr: "Z2 to Z3", fuel: "75-85g carbs/hr + 650mg Na/hr", str: "20 min gentle stretching + leg elevation", nut: "150g protein · 530g carbs", skipImpact: "Major durability impact: loses peak 20.0 mi (168m) 50K simulation & 75-85g/hr race fueling rehearsal." },
 
   { date: "2027-02-08", imp: "ZERO", label: "Day 56 · Mon, Feb 8", brief: "Taper 1 Rest · Mobility / foam roll", phase: "Taper 1", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "25 min foam rolling / gentle mobility", nut: "130g protein · 235g carbs", skipImpact: "Zero negative impact; scheduled taper rest day." },
-  { date: "2027-02-09", imp: "MEDIUM", label: "Day 57 · Tue, Feb 9", brief: "6.0 mi w/ 3x6m Threshold (49m) + bodyweight only · Sunset", phase: "Taper 1", type: "Quality: Threshold Maint.", mi: 6.0, durMin: 49, pace: "1.5 mi WU + 3x6 min @ 7:00-7:15/mi (2m jog) + 1.5 mi CD", hr: "Z4 (172-182 bpm)", fuel: "Water", str: "PM Bodyweight Maint (20m, no heavy weights): Step-downs 2x6/leg, glute bridges 2x10, hollow holds 2x30s", nut: "135g protein · 290g carbs", skipImpact: "Moderate impact; misses taper threshold maintenance sharpness." },
+  { date: "2027-02-09", imp: "MEDIUM", label: "Day 57 · Tue, Feb 9", brief: "6.0 mi w/ 3x6m Threshold (49m) · Sunset", phase: "Taper 1", type: "Quality: Threshold Maint.", mi: 6.0, durMin: 49, pace: "1.5 mi WU + 3x6 min @ 7:00-7:15/mi (2m jog) + 1.5 mi CD", hr: "Z4 (172-182 bpm)", fuel: "Water", str: "Bodyweight Maint (20m, no heavy weights): Step-downs 2x6/leg, glute bridges 2x10, hollow holds 2x30s", nut: "135g protein · 290g carbs", skipImpact: "Moderate impact; misses taper threshold maintenance sharpness." },
   { date: "2027-02-10", imp: "LOW", label: "Day 58 · Wed, Feb 10", brief: "4.0 mi Easy Recovery (36m, Z2) · Sunset", phase: "Taper 1", type: "Easy Recovery", mi: 4.0, durMin: 36, pace: "8:50-9:20 /mi", hr: "Z2 (126-148 bpm)", fuel: "Water", str: "10 min dynamic hip/ankle mobility", nut: "130g protein · 250g carbs", skipImpact: "Low impact; easy taper miles." },
   { date: "2027-02-11", imp: "MEDIUM", label: "Day 59 · Thu, Feb 11", brief: "8.0 mi Medium-Long Taper (67m, Z2) · Sunset", phase: "Taper 1", type: "Medium-Long Taper", mi: 8.0, durMin: 67, pace: "8:15-8:45 /mi", hr: "Z2 (134-154 bpm)", fuel: "Water", str: "15 min light core / hip stability", nut: "135g protein · 305g carbs", skipImpact: "Moderate impact; trims taper aerobic volume." },
-  { date: "2027-02-12", imp: "ZERO", label: "Day 60 · Fri, Feb 12", brief: "Taper 1 Rest · Light mobility", phase: "Taper 1", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min light mobility", nut: "130g protein · 235g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
-  { date: "2027-02-13", imp: "UNSKIPPABLE", label: "Day 61 · Sat, Feb 13", brief: "10.0 mi Taper Long Run (83m, 4m @ 50K pace) · Sunset", phase: "Taper 1", type: "Taper Long Run", mi: 10.0, durMin: 83, pace: "6 mi @ 8:35/mi + 4 mi @ 8:15-8:25/mi", hr: "Z2 to low Z3", fuel: "70g carbs/hr + 600mg Na/hr", str: "15 min gentle stretching", nut: "140g protein · 370g carbs", skipImpact: "High impact: loses goal 50K pace practice & 70g/hr fueling check in taper." },
+  { date: "2027-02-12", imp: "ZERO", label: "Day 60 · Fri, Feb 12", brief: "Taper 1 Rest · Light mobility (Blocked 8-11 AM & 12-4:30 PM)", phase: "Taper 1", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min light mobility", nut: "130g protein · 235g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
+  { date: "2027-02-13", imp: "UNSKIPPABLE", label: "Day 61 · Sat, Feb 13", brief: "12.0 mi Taper Long Run (4m @ 50K pace, 99m) · Sunset", phase: "Taper 1", type: "Taper Long Run", mi: 12.0, durMin: 99, timingNote: "BUMPED TO 12.0 MI: Bridges Feb 7 20.0-mile peak down smoothly while keeping 4m @ 50K pace", pace: "8 mi @ 8:35/mi + 4 mi @ 8:15-8:25/mi", hr: "Z2 to low Z3", fuel: "70g carbs/hr + 600mg Na/hr", str: "15 min gentle stretching", nut: "140g protein · 390g carbs", skipImpact: "High impact: loses smooth bridge from 20-miler, 50K pace practice & 70g/hr fueling check in taper." },
   { date: "2027-02-14", imp: "LOW", label: "Day 62 · Sun, Feb 14", brief: "3.0 mi Easy Shakeout (27m, Z1-Z2) · Sunset", phase: "Taper 1", type: "Easy Shakeout", mi: 3.0, durMin: 27, pace: "9:00-9:30 /mi", hr: "Z1-Z2 (<142 bpm)", fuel: "Water", str: "15 min gentle stretching", nut: "130g protein · 245g carbs", skipImpact: "Low impact; easy shakeout." },
 
   { date: "2027-02-15", imp: "ZERO", label: "Day 63 · Mon, Feb 15", brief: "Taper 2 Rest · Mobility / foam roll", phase: "Taper 2", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "20 min foam rolling / hip/ankle mobility", nut: "130g protein · 230g carbs", skipImpact: "Zero negative impact; scheduled rest day." },
@@ -715,41 +794,123 @@ const scheduleDays = [
   { date: "2027-02-22", imp: "ZERO", label: "Day 70 · Mon, Feb 22", brief: "Race Week Rest · Gentle mobility", phase: "Race Week", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5 L water", str: "15 min gentle mobility", nut: "130g protein · 235g carbs", skipImpact: "Zero negative impact; scheduled race-week rest." },
   { date: "2027-02-23", imp: "MEDIUM", label: "Day 71 · Tue, Feb 23", brief: "4.0 mi w/ 5x30s sharpening strides (35m) · Sunset", phase: "Race Week", type: "Sharpening Strides", mi: 4.0, durMin: 35, pace: "2.0 mi Z2 + 5x30s @ 7:30-7:50/mi (90s jog) + 1.0 mi Z2", hr: "Z2 / Z3 bursts", fuel: "Water", str: "10 min light hip/ankle mobility", nut: "130g protein · 265g carbs", skipImpact: "Moderate impact; strides sharpen race-week rhythm without fatiguing legs." },
   { date: "2027-02-24", imp: "LOW", label: "Day 72 · Wed, Feb 24", brief: "3.0 mi Easy Recovery (27m, Z1-Z2) · Sunset", phase: "Race Week", type: "Easy Recovery", mi: 3.0, durMin: 27, pace: "9:00-9:30 /mi", hr: "Z1-Z2 (<140 bpm)", fuel: "Water", str: "Rest feet", nut: "130g protein · 250g carbs", skipImpact: "Low impact; short mid-taper run." },
-  { date: "2027-02-25", imp: "LOW", label: "Day 73 · Thu, Feb 25", brief: "2.0 mi Shakeout (18m) + start low-fiber carb load · Sunset", phase: "Race Week", type: "Easy Shakeout", mi: 2.0, durMin: 18, pace: "9:00-9:30 /mi", hr: "Z1-Z2 (<140 bpm)", fuel: "Water + electrolytes", str: "Begin low-residue carb load", nut: "130g protein · 360g low-fiber carbs", skipImpact: "Low impact; run is optional if legs feel stale, but keep the 360g carb load." },
+  { date: "2027-02-25", imp: "LOW", label: "Day 73 · Thu, Feb 25", brief: "2.0 mi Shakeout (18m) · Sunset", phase: "Race Week", type: "Easy Shakeout", mi: 2.0, durMin: 18, pace: "9:00-9:30 /mi", hr: "Z1-Z2 (<140 bpm)", fuel: "Water + electrolytes", str: "Begin low-residue carb load", nut: "130g protein · 360g low-fiber carbs", skipImpact: "Low impact; run is optional if legs feel stale, but keep the 360g carb load." },
   { date: "2027-02-26", imp: "ZERO", label: "Day 74 · Fri, Feb 26", brief: "Complete Rest · Low-fiber carb load (460g)", phase: "Race Week", type: "Complete Rest", mi: 0, durMin: 0, pace: "Rest Day", hr: "Rest", fuel: "2.5-3.0 L water + 500-700mg Na", str: "10 min light walking; stage race kit", nut: "125g protein · 460g low-fiber carbs", skipImpact: "Zero negative impact; rest & carb loading day." },
   { date: "2027-02-27", imp: "LOW", label: "Day 75 · Sat, Feb 27", brief: "1.5 mi Pre-Race Shakeout (13m) · Sunset", phase: "Race Week", type: "Pre-Race Shakeout", mi: 1.5, durMin: 13, pace: "8:45-9:15 /mi + 2x15s strides", hr: "Z1-Z2 (<142 bpm)", fuel: "Steady fluids + electrolytes", str: "Light low-fiber dinner by 6:00 PM", nut: "120g protein · 480g low-fiber carbs", skipImpact: "Low impact; brief shakeout only." },
   { date: "2027-02-28", imp: "UNSKIPPABLE", label: "Day 76 · Sun, Feb 28 - 50K RACE", brief: "Cowtown 50K Ultra (31.1 mi) · Target ~4:21:30", phase: "Cowtown 50K", type: "Cowtown 50K Ultra", mi: 31.1, durMin: 262, customTiming: "COWTOWN 50K RACE DAY (31.1 MI) · Target 4:16:30-4:27:00", pace: "Mi 1-10: 8:35-8:50 · Mi 11-22: 8:15-8:30 · Mi 23-31.1: 8:15-8:35 /mi", hr: "Z2-Z3", fuel: "100-120g carbs pre-race; 70-85g carbs/hr + 600-700mg Na/hr starting Mi 3 every 25-30 min", str: "Post-race: 5-10 min walk + fluids + 35g protein + 80g carbs", nut: "Race execution + refuel", skipImpact: "Goal race event." },
   { date: "2027-03-01", imp: "ZERO", label: "Day 77 · Mon, Mar 1 - POST-RACE", brief: "Post-Race Recovery · Easy walk, rehydrate / refuel", phase: "Post-Race", type: "Post-Race Recovery", mi: 0, durMin: 0, pace: "Recovery Only (Zero Running)", hr: "Rest", fuel: "3.0 L water + electrolytes + carbs/protein", str: "Gentle 10-15 min walk, light hip/calf mobility, elevate legs", nut: "145g protein · 320g recovery carbs", skipImpact: "Zero negative impact; post-race rest protects muscle repair." }
 ];
 
-function buildRaceSplits() {
+function computeTimingInfo(d) {
+  const sunsetMin = getFWSunsetMinutes(d.date);
+  const sunsetClock = fmtClock(sunsetMin);
+
+  if (d.customTiming) {
+    return {
+      sunsetMin,
+      sunsetClock,
+      windowText: d.customTiming,
+      bannerText: `${d.customTiming} · FW Sunset: ${sunsetClock} CST`
+    };
+  }
+
+  if (d.mi <= 0 || d.durMin <= 0) {
+    return {
+      sunsetMin,
+      sunsetClock,
+      windowText: `No Run · Sunset ${sunsetClock} CST`,
+      bannerText: `NO RUN TODAY · Fort Worth Sunset: ${sunsetClock} CST`
+    };
+  }
+
+  let startMin;
+  let modeLabel;
+
+  if (typeof d.fixedStartMin === "number") {
+    startMin = d.fixedStartMin;
+    modeLabel = "SHIFTED WINDOW";
+  } else if (isWeekday(d.date)) {
+    const earliestAllowed = 17 * 60 + 15; // 5:15 PM (15m after 5:00 PM clock-out)
+    const sunsetAlignedStart = sunsetMin - d.durMin;
+    if (sunsetAlignedStart >= earliestAllowed) {
+      startMin = sunsetAlignedStart;
+      modeLabel = "SUNSET FINISH";
+    } else {
+      startMin = earliestAllowed;
+      modeLabel = "5:15 PM POST-WORK";
+    }
+  } else {
+    startMin = sunsetMin - d.durMin;
+    modeLabel = "SUNSET FINISH";
+  }
+
+  const endMin = startMin + d.durMin;
+  const startClock = fmtClock(startMin);
+  const endClock = fmtClock(endMin);
+  const noteSuffix = d.timingNote ? ` · ${d.timingNote}` : "";
+
+  return {
+    sunsetMin,
+    sunsetClock,
+    windowText: `${startClock} – ${endClock} CST (Sunset ${sunsetClock})`,
+    bannerText: `${startClock} – ${endClock} CST (${d.durMin}m · ${modeLabel}) · FW Sunset: ${sunsetClock} CST${noteSuffix}`
+  };
+}
+
+function getProjected50KTime(skipMap) {
+  let addedSec = 0;
+  scheduleDays.forEach(d => {
+    if (!skipMap[d.date] || d.date === "2027-02-28") return;
+    if (d.mi >= 16) addedSec += 150;
+    else if (d.imp === "UNSKIPPABLE") addedSec += 65;
+    else if (d.imp === "MEDIUM") addedSec += 25;
+    else if (d.imp === "LOW") addedSec += 8;
+  });
+  const baseSec = 4 * 3600 + 21 * 60 + 30;
+  const totalSec = baseSec + addedSec;
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  const paceSec = Math.round(totalSec / 31.1);
+  const pMin = Math.floor(paceSec / 60);
+  const pSec = paceSec % 60;
+  return {
+    totalSec,
+    timeStr: `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`,
+    paceStr: `${pMin}:${String(pSec).padStart(2, "0")}/mi`,
+    deltaSec: addedSec
+  };
+}
+
+function buildRaceSplits(paceMultiplier = 1) {
   const rows = [];
   let cumSec = 0;
   for (let m = 1; m <= 32; m++) {
     const dist = m === 32 ? 0.1 : 1.0;
     const endMi = m === 32 ? 31.1 : m;
     const endKm = +(endMi * 1.609344).toFixed(1);
-    let paceSec = 502;
+    let basePaceSec = 502;
     let action = "Steady aerobic rhythm on rollers";
     let isFuel = false;
 
     if (m <= 10) {
-      paceSec = 520;
+      basePaceSec = 520;
       if (m === 1) action = "Restrained start - hold back early";
       else if (m === 3 || m === 6 || m === 9) { isFuel = true; action = `FUEL: ~25g CHO gel + water/Na @ Mi ${m}`; }
       else action = "Controlled opening restraint (Mi 1-10)";
     } else if (m <= 22) {
-      paceSec = 500;
+      basePaceSec = 500;
       if (m % 3 === 0) { isFuel = true; action = `FUEL: ~25g CHO gel + 600mg/hr Na @ Mi ${m}`; }
-      else if (m === 16) action = "Checkpoint: Pass 15.5-mi Dallas fade zone with steady form";
+      else if (m === 16) action = "Checkpoint: Pass 15.5-mi fade zone with steady form";
       else action = "50K cruise pace - quick cadence up hills";
     } else {
-      paceSec = 503;
+      basePaceSec = 503;
       if (m === 24 || m === 27 || m === 29) { isFuel = true; action = `FUEL: Gel + water @ Mi ${m} (25mg caf @ Mi 24 and 27)`; }
-      else if (m >= 30) action = m === 32 ? "Finish at Will Rogers (~4:21:30 target)" : "Final climb - shorten stride, drive arms";
+      else if (m >= 30) action = m === 32 ? "Finish at Will Rogers" : "Final climb - shorten stride, drive arms";
       else action = "Late-race durability hold";
     }
 
+    const paceSec = Math.round(basePaceSec * paceMultiplier);
     cumSec += dist * paceSec;
     const pMin = Math.floor(paceSec / 60);
     const pSec = Math.round(paceSec % 60);
@@ -774,10 +935,10 @@ function buildRaceSplits() {
   return rows;
 }
 
-const raceSplits = buildRaceSplits();
-const DONE_KEY = "cowtown_v4_done";
-const SKIP_KEY = "cowtown_v4_skip";
-const OPEN_KEY = "cowtown_v4_open";
+let currentRaceFilter = "all";
+const DONE_KEY = "cowtown_v5_done";
+const SKIP_KEY = "cowtown_v5_skip";
+const OPEN_KEY = "cowtown_v5_open";
 
 function readMap(key) {
   try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch { return {}; }
@@ -813,6 +974,16 @@ function collapseAllFolds() {
   renderAll();
 }
 
+function resetSavedProgress() {
+  if (!confirm("Reset all saved Completed, Skipped, and Expanded card states in localStorage?")) return;
+  try {
+    localStorage.removeItem(DONE_KEY);
+    localStorage.removeItem(SKIP_KEY);
+    localStorage.removeItem(OPEN_KEY);
+  } catch {}
+  renderAll();
+}
+
 function showTab(id, btn) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
   document.querySelectorAll("#topNav button").forEach(b => b.classList.remove("active"));
@@ -827,18 +998,32 @@ function getRealDateStr(now = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
-function formatTimingBanner(d) {
-  const sunsetMin = getFWSunsetMinutes(d.date);
-  const sunsetClock = fmtClock(sunsetMin);
-  if (d.customTiming) return `${d.customTiming} · FW Sunset: ${sunsetClock} CST`;
-  if (d.mi > 0) {
-    const startClock = fmtClock(sunsetMin - d.durMin);
-    return `START AT ${startClock} CST -> FINISH AT SUNSET ${sunsetClock} CST (${d.durMin} min)`;
-  }
-  return `NO RUN TODAY · Fort Worth Sunset: ${sunsetClock} CST`;
+function getActiveWeekMiles(refDateStr, skipMap) {
+  const ref = new Date(refDateStr + "T12:00:00");
+  const dow = ref.getDay(); // 0=Sun..6=Sat
+  const diffToMon = dow === 0 ? -6 : 1 - dow;
+  const mon = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() + diffToMon);
+  const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+  const monStr = getRealDateStr(mon);
+  const sunStr = getRealDateStr(sun);
+
+  let planned = 0;
+  let active = 0;
+  let completed = 0;
+  const doneMap = readMap(DONE_KEY);
+
+  scheduleDays.forEach(d => {
+    if (d.date >= monStr && d.date <= sunStr) {
+      planned += d.mi;
+      if (!skipMap[d.date]) active += d.mi;
+      if (doneMap[d.date] && !skipMap[d.date]) completed += d.mi;
+    }
+  });
+
+  return { monStr, sunStr, planned, active, completed };
 }
 
-function renderImpactSummary(skipMap) {
+function renderImpactSummary(skipMap, refDateStr) {
   const skippedDays = scheduleDays.filter(d => !!skipMap[d.date]);
   let penaltyTotal = 0;
   let lostMiles = 0;
@@ -859,28 +1044,52 @@ function renderImpactSummary(skipMap) {
     statusLabel = `Durability Readiness: ${score}/100 (Minor Adjustment)`;
   }
 
+  const wk = getActiveWeekMiles(refDateStr, skipMap);
+  const proj = getProjected50KTime(skipMap);
+  const deltaText = proj.deltaSec > 0 ? ` (+${Math.round(proj.deltaSec / 60)}m)` : "";
+
+  const kpiHtml = `
+    <div class="summary-kpis">
+      <div class="kpi-box">
+        <div class="kpi-lbl">Wk Miles (${wk.monStr.slice(5)}–${wk.sunStr.slice(5)})</div>
+        <div class="kpi-val c-blue">${wk.active.toFixed(1)} / ${wk.planned.toFixed(1)} mi (${wk.completed.toFixed(1)} done)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-lbl">Skipped Impact</div>
+        <div class="kpi-val ${skippedDays.length ? "c-rose" : "c-green"}">${skippedDays.length} skipped · -${lostMiles.toFixed(1)} mi</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-lbl">50K Split Projection</div>
+        <div class="kpi-val c-green">${proj.timeStr}${deltaText} (${proj.paceStr})</div>
+      </div>
+    </div>
+  `;
+
   if (!skippedDays.length) {
     return `
       <div class="impact-top">
-        <div class="impact-title">Skipped Workout Impact Simulator</div>
+        <div class="impact-title">Dynamic Readiness & Plan Simulator</div>
         <span class="readiness-pill">${statusLabel}</span>
       </div>
-      <div style="font-size:0.78rem;color:var(--muted);">No workouts marked Skipped. Tap <strong>Mark Skipped</strong> on any day to inspect physiological repercussions.</div>
+      ${kpiHtml}
+      <div style="font-size:0.78rem;color:var(--muted);">No workouts marked Skipped. Tap <strong>Mark Skipped</strong> or <strong>Done</strong> on any day to recalculate readiness, weekly mileage, and 50K splits.</div>
     `;
   }
 
   const itemsHtml = skippedDays.map(d => `
     <li>
+      <span class="imp-code imp-skipped-badge">SKIPPED</span>
       <span class="imp-code ${IMP_META[d.imp].cls}">${IMP_META[d.imp].code}</span>
-      <strong>${d.label}</strong> (${d.mi > 0 ? `${d.mi.toFixed(1)} mi` : "0 mi"}): ${d.skipImpact}
+      <strong>${d.label}</strong> (${d.mi > 0 ? `${d.mi.toFixed(2)} mi` : "0 mi"}): ${d.skipImpact}
     </li>
   `).join("");
 
   return `
     <div class="impact-top">
-      <div class="impact-title">Skipped Impact (${skippedDays.length} skipped · ${lostMiles.toFixed(1)} mi dropped)</div>
+      <div class="impact-title">Dynamic Readiness & Skipped Impact</div>
       <span class="readiness-pill ${pillCls}">${statusLabel}</span>
     </div>
+    ${kpiHtml}
     <ul class="impact-log">${itemsHtml}</ul>
   `;
 }
@@ -888,18 +1097,19 @@ function renderImpactSummary(skipMap) {
 function renderExpandedBody(d, doneMap, skipMap) {
   const isDone = !!doneMap[d.date];
   const isSkipped = !!skipMap[d.date];
+  const timing = computeTimingInfo(d);
   return `
     <div class="action-bar">
       <label class="chk-inline">
         <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleDone('${d.date}')">
-        <span style="${isDone ? "text-decoration:line-through;color:var(--muted);" : ""}">Done</span>
+        <span style="${isDone ? "text-decoration:line-through;color:var(--muted);" : ""}">Completed</span>
       </label>
       <button type="button" class="skip-btn ${isSkipped ? "skipped" : ""}" onclick="toggleSkipped('${d.date}')">
         ${isSkipped ? "Skipped (Undo)" : "Mark Skipped"}
       </button>
     </div>
-    ${isSkipped ? `<div class="repercussion-box"><strong>Skipped Repercussion:</strong> ${d.skipImpact}</div>` : ""}
-    <div class="sunset-line">${formatTimingBanner(d)}</div>
+    ${isSkipped ? `<div class="repercussion-box"><strong>Skipped Impact:</strong> ${d.skipImpact}</div>` : ""}
+    <div class="sunset-line">${timing.bannerText}</div>
     <div class="metrics-2">
       <div class="m-box">
         <div class="m-lbl">Distance / Duration</div>
@@ -922,7 +1132,10 @@ function renderFoldRow(d, realTodayStr, doneMap, skipMap, openMap) {
   const isOpen = !!openMap[d.date];
   const isToday = d.date === realTodayStr;
   const isSkipped = !!skipMap[d.date];
+  const isDone = !!doneMap[d.date];
   const meta = IMP_META[d.imp];
+  const timing = computeTimingInfo(d);
+
   return `
     <div class="fold-item ${isOpen ? "open" : ""} ${isSkipped ? "is-skipped" : ""}">
       <button class="fold-trigger" type="button" onclick="toggleFold('${d.date}')">
@@ -931,9 +1144,10 @@ function renderFoldRow(d, realTodayStr, doneMap, skipMap, openMap) {
             <span class="imp-code ${meta.cls}">${meta.code}</span>
             <span>${d.label}</span>
             ${isToday ? '<span class="pill-today">Today</span>' : ""}
-            ${isSkipped ? '<span class="imp-code imp-unskippable">SKIPPED</span>' : ""}
+            ${isDone ? '<span class="imp-code imp-zero">DONE</span>' : ""}
+            ${isSkipped ? '<span class="imp-code imp-skipped-badge">SKIPPED</span>' : ""}
           </span>
-          <span class="fold-brief">${d.brief}</span>
+          <span class="fold-brief">${d.brief} · <strong>${timing.windowText}</strong></span>
         </span>
         <span class="fold-sign">${isOpen ? "-" : "+"}</span>
       </button>
@@ -955,7 +1169,7 @@ function renderTodayAndNext7(realTodayStr, doneMap, skipMap, openMap) {
     const isSkipped = !!skipMap[todayItem.date];
     html += `
       <div class="section-lbl">Today</div>
-      <div class="today-hero">
+      <div class="today-hero ${isSkipped ? "is-skipped" : ""}">
         <div class="day-head">
           <div class="day-date">${todayItem.label}<span class="pill-today">Today</span></div>
           <span class="imp-code ${meta.cls}">${meta.code} · ${todayItem.phase}</span>
@@ -969,7 +1183,7 @@ function renderTodayAndNext7(realTodayStr, doneMap, skipMap, openMap) {
   if (next7Items.length) {
     html += next7Items.map(d => renderFoldRow(d, realTodayStr, doneMap, skipMap, openMap)).join("");
   } else {
-    html += `<div class="note">No upcoming days past ${realTodayStr}.</div>`;
+    html += `<div class="sub">No upcoming days past ${realTodayStr}.</div>`;
   }
 
   document.getElementById("todayAndNext7View").innerHTML = html;
@@ -980,14 +1194,24 @@ function renderFullList(realTodayStr, doneMap, skipMap, openMap) {
     scheduleDays.map(d => renderFoldRow(d, realTodayStr, doneMap, skipMap, openMap)).join("");
 }
 
-function renderRaceSplits(mode, btn) {
+function renderRaceSplits(mode, btn, skipMap = readMap(SKIP_KEY)) {
+  currentRaceFilter = mode || currentRaceFilter;
   if (btn) {
     document.querySelectorAll("#raceFilters button").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   }
-  const filtered = raceSplits.filter(r => {
-    if (mode === "fuel") return r.isFuel;
-    if (mode === "late") return r.isLate;
+
+  const proj = getProjected50KTime(skipMap);
+  const baseSec = 4 * 3600 + 21 * 60 + 30;
+  const mult = proj.totalSec / baseSec;
+  const rows = buildRaceSplits(mult);
+
+  document.getElementById("raceHeaderSub").textContent =
+    `Sun, Feb 28, 2027 · 31.1 mi · Projected ${proj.timeStr} (${proj.paceStr})`;
+
+  const filtered = rows.filter(r => {
+    if (currentRaceFilter === "fuel") return r.isFuel;
+    if (currentRaceFilter === "late") return r.isLate;
     return true;
   });
 
@@ -1015,14 +1239,15 @@ function renderAll() {
     `${realTodayStr} · ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
 
   document.getElementById("todayMeta").textContent =
-    `Date: ${realTodayStr} · Past dates hidden at midnight · Today open, next 7 collapsed`;
+    `Date: ${realTodayStr} · Fort Worth CST · Today open, next 7 collapsed`;
 
-  const summaryHtml = renderImpactSummary(skipMap);
+  const summaryHtml = renderImpactSummary(skipMap, realTodayStr);
   document.getElementById("impactSummaryToday").innerHTML = summaryHtml;
   document.getElementById("impactSummaryFull").innerHTML = summaryHtml;
 
   renderTodayAndNext7(realTodayStr, doneMap, skipMap, openMap);
   renderFullList(realTodayStr, doneMap, skipMap, openMap);
+  renderRaceSplits(currentRaceFilter, null, skipMap);
 }
 
 function scheduleMidnightRollover() {
