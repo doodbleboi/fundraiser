@@ -41,15 +41,12 @@
   body {
     background: var(--bg);
     color: var(--text);
-    line-height: 1.42;
+    line-height: 1.4;
     padding: 10px 12px 32px;
     font-size: 14px;
   }
 
-  .wrap {
-    max-width: 980px;
-    margin: 0 auto;
-  }
+  .wrap { max-width: 980px; margin: 0 auto; }
 
   .mini-bar {
     position: sticky;
@@ -68,12 +65,7 @@
     margin-bottom: 10px;
   }
 
-  .mini-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-
+  .mini-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
   .mini-tabs button {
     background: transparent;
     color: var(--muted);
@@ -84,19 +76,8 @@
     font-weight: 700;
     cursor: pointer;
   }
-
-  .mini-tabs button.active {
-    background: var(--blue);
-    color: var(--bg);
-    border-color: var(--blue);
-  }
-
-  .mini-clock {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--green);
-    padding: 0 6px;
-  }
+  .mini-tabs button.active { background: var(--blue); color: var(--bg); border-color: var(--blue); }
+  .mini-clock { font-size: 0.72rem; font-weight: 700; color: var(--green); padding: 0 6px; }
 
   .panel { display: none; }
   .panel.active { display: block; }
@@ -108,29 +89,18 @@
     padding: 14px;
     margin-bottom: 12px;
   }
-
-  .card h2 {
-    font-size: 1.04rem;
-    margin-bottom: 3px;
-  }
-
-  .sub {
-    font-size: 0.76rem;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
+  .card h2 { font-size: 1.02rem; margin-bottom: 3px; }
+  .sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
 
   .imp-code {
     display: inline-flex;
     align-items: center;
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 800;
     text-transform: uppercase;
     padding: 2px 7px;
     border-radius: 999px;
-    letter-spacing: 0.3px;
   }
-
   .imp-unskippable { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
   .imp-medium { background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
   .imp-low { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
@@ -139,328 +109,104 @@
   .st-pill {
     display: inline-flex;
     align-items: center;
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 800;
     text-transform: uppercase;
     padding: 2px 7px;
     border-radius: 999px;
   }
-
   .st-succeeded { background: rgba(52, 211, 153, 0.2); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.45); }
   .st-failed { background: rgba(251, 191, 36, 0.22); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.5); }
   .st-skipped { background: rgba(244, 63, 94, 0.24); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.55); }
 
-  .legend-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 
   .engine-box {
     background: var(--card-2);
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 11px 12px;
+    padding: 10px 12px;
     margin-bottom: 12px;
   }
-
-  .engine-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-
-  .engine-title {
-    font-size: 0.84rem;
-    font-weight: 800;
-    color: var(--blue);
-  }
-
-  .score-pill {
-    font-size: 0.74rem;
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(52, 211, 153, 0.16);
-    color: var(--green);
-  }
-
+  .engine-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .engine-title { font-size: 0.82rem; font-weight: 800; color: var(--blue); }
+  .score-pill { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(52, 211, 153, 0.16); color: var(--green); }
   .score-pill.warn { background: rgba(251, 191, 36, 0.18); color: var(--amber); }
   .score-pill.alert { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
 
-  .adj-list {
-    list-style: none;
-    font-size: 0.79rem;
-    color: var(--muted);
-  }
-
-  .adj-list li {
-    padding: 5px 0;
-    border-top: 1px solid var(--line);
-  }
-
+  .adj-list { list-style: none; font-size: 0.77rem; color: var(--muted); }
+  .adj-list li { padding: 4px 0; border-top: 1px solid var(--line); }
   .adj-list strong { color: var(--text); }
 
   .today-hero {
     background: linear-gradient(180deg, rgba(251, 191, 36, 0.12), rgba(25, 37, 64, 0.96));
     border: 2px solid var(--amber);
     border-radius: 12px;
-    padding: 13px;
-    margin-bottom: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
   }
-
-  .section-lbl {
-    font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--blue);
-    margin-bottom: 8px;
-  }
-
-  .day-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-    flex-wrap: wrap;
-  }
-
+  .section-lbl { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue); margin-bottom: 7px; }
+  .day-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
   .day-date { font-size: 0.92rem; font-weight: 800; }
+  .pill-today { background: var(--amber); color: var(--bg); font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-left: 6px; text-transform: uppercase; }
 
-  .pill-today {
-    background: var(--amber);
-    color: var(--bg);
-    font-size: 0.65rem;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    margin-left: 6px;
-    text-transform: uppercase;
-  }
-
-  .status-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .st-btn {
-    background: var(--card);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
+  .status-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .st-btn { background: var(--card); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
   .st-btn.active-succeeded { background: rgba(52, 211, 153, 0.22); color: var(--green); border-color: var(--green); }
   .st-btn.active-failed { background: rgba(251, 191, 36, 0.22); color: var(--amber); border-color: var(--amber); }
   .st-btn.active-skipped { background: rgba(244, 63, 94, 0.24); color: #fda4af; border-color: var(--rose); }
 
-  .adj-banner {
-    background: rgba(56, 189, 248, 0.1);
-    border-left: 3px solid var(--blue);
-    border-radius: 6px;
-    padding: 8px 10px;
-    margin-bottom: 8px;
-    font-size: 0.79rem;
-  }
-
+  .adj-banner { background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--blue); border-radius: 6px; padding: 7px 10px; margin-bottom: 8px; font-size: 0.78rem; }
   .adj-banner.warn { background: rgba(251, 191, 36, 0.12); border-left-color: var(--amber); }
   .adj-banner.alert { background: rgba(244, 63, 94, 0.12); border-left-color: var(--rose); }
 
-  .sunset-line {
-    background: rgba(251, 191, 36, 0.12);
-    border: 1px solid rgba(251, 191, 36, 0.32);
-    border-radius: 7px;
-    padding: 7px 9px;
-    margin-bottom: 8px;
-    font-size: 0.79rem;
-    font-weight: 700;
-    color: var(--amber);
-  }
+  .sunset-line { background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.32); border-radius: 7px; padding: 7px 9px; margin-bottom: 8px; font-size: 0.78rem; font-weight: 700; color: var(--amber); }
 
-  .metrics-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-    margin-bottom: 8px;
-    font-size: 0.8rem;
-  }
-
-  .m-box {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 6px 8px;
-  }
-
-  .m-lbl { font-size: 0.64rem; text-transform: uppercase; color: var(--muted); }
+  .metrics-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; font-size: 0.79rem; }
+  .m-box { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  .m-lbl { font-size: 0.63rem; text-transform: uppercase; color: var(--muted); }
   .m-val { font-weight: 700; margin-top: 1px; }
   .c-blue { color: var(--blue); }
   .c-green { color: var(--green); }
 
-  .detail-list {
-    padding-left: 16px;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
-  .detail-list li { margin-bottom: 4px; }
+  .detail-list { padding-left: 16px; font-size: 0.79rem; color: var(--muted); }
+  .detail-list li { margin-bottom: 3px; }
   .detail-list strong { color: var(--text); }
 
-  .fold-item {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    margin-bottom: 7px;
-    overflow: hidden;
-  }
-
+  .fold-item { background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; margin-bottom: 7px; overflow: hidden; }
   .fold-item.st-skipped { border-color: var(--rose); }
   .fold-item.st-failed { border-color: var(--amber); }
   .fold-item.st-succeeded { border-color: rgba(52, 211, 153, 0.55); }
-
-  .fold-trigger {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: var(--text);
-    padding: 10px 12px;
-    text-align: left;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
+  .fold-trigger { width: 100%; background: transparent; border: none; color: var(--text); padding: 10px 12px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .fold-main { display: flex; flex-direction: column; gap: 3px; }
-  .fold-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; font-weight: 800; }
-  .fold-brief { font-size: 0.75rem; color: var(--muted); }
+  .fold-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.84rem; font-weight: 800; }
+  .fold-brief { font-size: 0.74rem; color: var(--muted); }
   .fold-sign { font-size: 0.88rem; font-weight: 800; color: var(--blue); flex-shrink: 0; }
-
-  .fold-body {
-    display: none;
-    padding: 10px 12px 12px;
-    border-top: 1px solid var(--line);
-  }
-
+  .fold-body { display: none; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
   .fold-item.open .fold-body { display: block; }
 
-  .mini-action {
-    background: var(--card-2);
-    color: var(--amber);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
+  .mini-action { background: var(--card-2); color: var(--amber); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
 
-  /* Monthly Calendar */
-  .cal-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-
-  .cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-  }
-
-  .cal-dow {
-    text-align: center;
-    font-size: 0.68rem;
-    font-weight: 800;
-    color: var(--muted);
-    padding: 4px 0;
-    text-transform: uppercase;
-  }
-
-  .cal-cell {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    min-height: 76px;
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
-  }
-
-  .cal-cell.empty {
-    background: transparent;
-    border-color: transparent;
-    cursor: default;
-  }
-
+  .cal-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal-dow { text-align: center; font-size: 0.67rem; font-weight: 800; color: var(--muted); padding: 4px 0; text-transform: uppercase; }
+  .cal-cell { background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; min-height: 74px; padding: 6px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+  .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
   .cal-cell.today-cell { border: 2px solid var(--amber); }
   .cal-cell.race-cell { border-color: var(--rose); }
   .cal-cell.st-skipped { background: rgba(244, 63, 94, 0.14); }
   .cal-cell.st-failed { background: rgba(251, 191, 36, 0.14); }
   .cal-cell.st-succeeded { background: rgba(52, 211, 153, 0.12); }
-
-  .cal-num {
-    font-size: 0.74rem;
-    font-weight: 800;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .cal-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    display: inline-block;
-  }
-
+  .cal-num { font-size: 0.73rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .cal-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
   .dot-UNSKIPPABLE { background: var(--rose); }
   .dot-MEDIUM { background: var(--amber); }
   .dot-LOW { background: var(--blue); }
   .dot-ZERO { background: #64748b; }
+  .cal-desc { font-size: 0.67rem; color: var(--text); line-height: 1.22; word-break: break-word; }
+  .cal-detail { margin-top: 10px; background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 
-  .cal-desc {
-    font-size: 0.68rem;
-    color: var(--text);
-    line-height: 1.25;
-    word-break: break-word;
-  }
-
-  .cal-detail {
-    margin-top: 10px;
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px;
-  }
-
-  /* Splits Table */
-  .table-box {
-    overflow-x: auto;
-    max-height: 520px;
-    overflow-y: auto;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-  }
-
+  .table-box { overflow-x: auto; max-height: 520px; overflow-y: auto; border: 1px solid var(--line); border-radius: 9px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
   th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   th { background: var(--card-2); color: var(--muted); font-size: 0.66rem; text-transform: uppercase; position: sticky; top: 0; z-index: 1; }
@@ -468,31 +214,16 @@
   tr.race-end { background: rgba(244, 63, 94, 0.14); }
 
   .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .filters button {
-    background: var(--card-2);
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 0.74rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
+  .filters button { background: var(--card-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
   .filters button.active { background: var(--green); color: var(--bg); border-color: var(--green); }
 
-  .method-block {
-    background: var(--card-2);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .method-block h3 { font-size: 0.9rem; color: var(--blue); margin-bottom: 6px; }
+  .method-block { background: var(--card-2); border: 1px solid var(--line); border-radius: 9px; padding: 12px; margin-bottom: 10px; }
+  .method-block h3 { font-size: 0.88rem; color: var(--blue); margin-bottom: 6px; }
 
   @media (max-width: 640px) {
     .metrics-2 { grid-template-columns: 1fr; }
     .mini-bar { border-radius: 14px; }
-    .cal-cell { min-height: 62px; padding: 4px; }
+    .cal-cell { min-height: 60px; padding: 4px; }
     .cal-desc { font-size: 0.62rem; }
   }
 </style>
@@ -513,7 +244,7 @@
   <div id="tab-today" class="panel active">
     <div class="card">
       <h2>Today + Next 7 Days</h2>
-      <p class="sub" id="todayMeta">Rolls at midnight · Today open, next 7 collapsed · Dynamic next-week adjustments active</p>
+      <p class="sub" id="todayMeta">Midnight rollover · Today open · Next 7 collapsed</p>
       <div class="legend-row">
         <span class="imp-code imp-unskippable">UNSKIPPABLE</span>
         <span class="imp-code imp-medium">MEDIUM</span>
@@ -529,8 +260,8 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
         <div>
-          <h2>Full Plan: Dec 21, 2026 to Mar 1, 2027</h2>
-          <p class="sub" style="margin-bottom:0;">Rewritten 10-week Cowtown 50K build + post-race · Mark Succeeded, Failed, or Skipped</p>
+          <h2>Dec 21, 2026 to Mar 1, 2027</h2>
+          <p class="sub" style="margin-bottom:0;">10-week Cowtown 50K build + post-race · Log status to adjust next week</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="mini-action" type="button" onclick="collapseAllFolds()">Collapse All</button>
@@ -544,8 +275,8 @@
 
   <div id="tab-calendar" class="panel">
     <div class="card">
-      <h2>Monthly Training Calendar</h2>
-      <p class="sub">Tap any day to inspect workout details and log Succeeded, Failed, or Skipped</p>
+      <h2>Monthly Calendar</h2>
+      <p class="sub">Tap any day for details and status controls</p>
       <div class="legend-row">
         <span class="imp-code imp-unskippable">Unskippable</span>
         <span class="imp-code imp-medium">Medium</span>
@@ -553,9 +284,9 @@
         <span class="imp-code imp-zero">Zero</span>
       </div>
       <div class="cal-nav">
-        <button class="mini-action" type="button" onclick="changeMonth(-1)">Prev Month</button>
+        <button class="mini-action" type="button" onclick="changeMonth(-1)">Prev</button>
         <div id="calMonthTitle" style="font-weight:800;font-size:0.95rem;"></div>
-        <button class="mini-action" type="button" onclick="changeMonth(1)">Next Month</button>
+        <button class="mini-action" type="button" onclick="changeMonth(1)">Next</button>
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-detail" id="calDetail"></div>
@@ -565,7 +296,7 @@
   <div id="tab-race" class="panel">
     <div class="card">
       <h2>Cowtown 50K Splits</h2>
-      <p class="sub">Sun, Feb 28, 2027 · 31.1 mi (50.0 km) · Target 4:21:30 (8:24/mi | 5:13/km)</p>
+      <p class="sub">Sun, Feb 28, 2027 · 31.1 mi (50.0 km) · Realistic target 4:38:00-4:55:00 (4:42:40 mid, ~8:56-9:29/mi)</p>
       <div class="filters" id="raceFilters">
         <button class="active" onclick="renderRaceSplits('all', this)">All 32 Splits</button>
         <button onclick="renderRaceSplits('fuel', this)">Fueling Stops</button>
@@ -576,9 +307,9 @@
           <thead>
             <tr>
               <th>Mile (KM)</th>
-              <th>Target Pace</th>
+              <th>Pace</th>
               <th>Cum Time</th>
-              <th>Course / Fueling</th>
+              <th>Plan</th>
             </tr>
           </thead>
           <tbody id="raceBody"></tbody>
@@ -589,39 +320,38 @@
 
   <div id="tab-methods" class="panel">
     <div class="card">
-      <h2>Methods, Citations and Detailed Assumptions</h2>
-      <p class="sub">HR-free and power-free autoregulation for 2027 Cowtown 50K Ultra</p>
+      <h2>Methods and Assumptions</h2>
+      <p class="sub">HR-free and power-free Cowtown 50K autoregulation</p>
 
       <div class="method-block">
-        <h3>1. Cited Methods and Frameworks</h3>
+        <h3>Methods</h3>
         <ul class="detail-list">
-          <li><strong>Session-RPE, Monotony and Strain:</strong> Foster et al. (1998, 2001); Mann et al. (2019). Daily load = CR-10 sRPE x elapsed minutes (logged 15-30 min post-run). Monotony = mean / SD; Strain = weekly load x monotony.</li>
-          <li><strong>Differential RPE (RPE-L vs. RPE-B):</strong> McLaren et al. (2017); Lennon (2020). Separates muscular leg strain (RPE-L) from breathing effort (RPE-B) to flag ITBS, quad, or tendon fatigue early.</li>
-          <li><strong>Talk Test Intensity Clamp:</strong> Woltmann et al. (2015); Sorensen et al. (2020); Maffulli et al. (2026). Last Positive (comfortable full sentences) anchors Zone 1-2; Equivocal anchors threshold/tempo ceiling.</li>
-          <li><strong>ACWR and Post-Trough Guardrails:</strong> Gabbett et al. (2019); Williams et al. (2017); Mujika. Avoids false-positive ACWR spikes after marathon/10K troughs by using pre-race baseline context and 8-12% build caps.</li>
-          <li><strong>Durability and Masters Recovery:</strong> Muniz-Pumares et al. (2022) on late-race decoupling; Fell and Williams on masters (40+) neuromuscular repair; Koop and Pfitzinger on 50K durability and back-to-back weekends.</li>
-          <li><strong>Sports Nutrition and Gut Training:</strong> Jeukendrup; Burke; Phillips (ISSN). 1.6-2.0 g/kg protein (116-145 g/day), 5-10 g/kg carbs by phase, 60-85 g/hr intra-run CHO on runs over 90 min (1:0.8 or 2:1 glucose:fructose).</li>
-          <li><strong>GPS and Elevation Hygiene:</strong> Strava Help Center (2026). Phone GPS without barometric altimeter uses basemap smoothing (~10 m threshold); elapsed_time is preferred for sRPE load.</li>
+          <li><strong>sRPE Load:</strong> Foster (1998, 2001); Mann (2019). CR-10 x elapsed minutes, logged 15-30 min post-run.</li>
+          <li><strong>Differential RPE:</strong> McLaren (2017); Lennon (2020). RPE-L (legs) vs RPE-B (breathing).</li>
+          <li><strong>Talk Test:</strong> Woltmann (2015); Sorensen (2020). Last Positive = Z1-Z2 ceiling.</li>
+          <li><strong>ACWR / Trough Rule:</strong> Gabbett (2019); Mujika. Suspend strict ACWR caps after Dec marathon/10K trough; cap builds at 8-12%.</li>
+          <li><strong>Durability / Masters:</strong> Muniz-Pumares (2022); Fell / Williams; Koop; Pfitzinger.</li>
+          <li><strong>Nutrition:</strong> Jeukendrup; Burke; Phillips. 1.6-2.0 g/kg protein (116-145 g/day); 5-10 g/kg carbs by phase; 60-85 g/hr CHO over 90 min.</li>
+          <li><strong>GPS / Elevation:</strong> Strava Help Center (2026). Basemap smoothing (~10 m); use elapsed_time for sRPE.</li>
         </ul>
       </div>
 
       <div class="method-block">
-        <h3>2. Athlete Baseline and Data Assumptions</h3>
+        <h3>Assumptions</h3>
         <ul class="detail-list">
-          <li><strong>Profile:</strong> 42-year-old male, 5 ft 5 in (165 cm), 160 lb (72.6 kg), Fort Worth, TX.</li>
-          <li><strong>Missing Telemetry:</strong> Strava activities audited through Dec 20, 2026 have no heart rate stream and no power/watts stream. TSB, CTL, ATL, and HR decoupling are N/A; pace, elapsed_time, sRPE, RPE-L, and GAP drift are used instead.</li>
-          <li><strong>Race Stack Reset:</strong> Accounts for Dec 13 BMW Dallas Marathon (26.51 mi, 3:28:55) and Dec 19 Charlie Brown 10K (6.31 mi, 42:33). Week 1 (Dec 21-27) is a recovery re-entry before resuming quality work.</li>
-          <li><strong>Schedule and Equipment Constraints:</strong> 5 run days/week (Mon and Fri rest), weekday evening runs timed to finish at Fort Worth sunset, no lunges or calf raises, home strength (deadlifts, 3s eccentric step-downs, weighted step-ups, Zercher wall-sits).</li>
+          <li><strong>Athlete:</strong> 42yo male, 5 ft 5 in, 160 lb (72.6 kg), Fort Worth, TX. No HR or power streams; TSB/CTL/ATL N/A.</li>
+          <li><strong>Schedule:</strong> 5 run days/week (Mon/Fri rest), evening runs ending at Fort Worth sunset, no lunges or calf raises.</li>
+          <li><strong>Pacing Basis:</strong> Splits reflect ~20-30 mi/wk baseline, ~15.5-mi Dallas fade, and 70-85% adherence.</li>
         </ul>
       </div>
 
       <div class="method-block">
-        <h3>3. Dynamic Adjustment Engine Rules</h3>
+        <h3>Dynamic Rules</h3>
         <ul class="detail-list">
-          <li><strong>Skipped UNSKIPPABLE:</strong> Flags durability deficit (-14 readiness), preserves long-run stimulus next weekend, and caps midweek progression.</li>
-          <li><strong>Skipped MEDIUM:</strong> Flags moderate volume loss (-6 readiness) and nudges +5-10% easy/midweek top-up if next week is not a deload.</li>
-          <li><strong>Failed Session (any tier):</strong> Flags fatigue/fueling miss (-9 readiness), cuts next week quality volume by ~15%, and recommends +10-15 g/hr carbs on long runs.</li>
-          <li><strong>Succeeded Session:</strong> Adds positive execution credit (+2 readiness up to 100) and supports planned progression.</li>
+          <li><strong>Skipped UNSKIPPABLE:</strong> -14 readiness; keeps long-run stimulus next week; trims midweek 10%.</li>
+          <li><strong>Skipped MEDIUM:</strong> -6 readiness; +8% easy top-up next week if not deload.</li>
+          <li><strong>Failed:</strong> -9 readiness; -15% quality next week; +10-15 g/hr CHO.</li>
+          <li><strong>Succeeded:</strong> +1 to +2 readiness (max 100).</li>
         </ul>
       </div>
     </div>
@@ -631,29 +361,18 @@
 <script>
 function getFWSunsetMinutes(dateStr) {
   const anchors = [
-    ["2026-12-20", 17 * 60 + 26],
-    ["2026-12-25", 17 * 60 + 29],
-    ["2026-12-31", 17 * 60 + 33],
-    ["2027-01-05", 17 * 60 + 37],
-    ["2027-01-10", 17 * 60 + 41],
-    ["2027-01-15", 17 * 60 + 46],
-    ["2027-01-20", 17 * 60 + 51],
-    ["2027-01-25", 17 * 60 + 56],
-    ["2027-01-31", 18 * 60 + 2],
-    ["2027-02-05", 18 * 60 + 6],
-    ["2027-02-10", 18 * 60 + 11],
-    ["2027-02-15", 18 * 60 + 16],
-    ["2027-02-20", 18 * 60 + 20],
-    ["2027-02-25", 18 * 60 + 24],
-    ["2027-03-01", 18 * 60 + 28]
+    ["2026-12-20", 17 * 60 + 26], ["2026-12-25", 17 * 60 + 29], ["2026-12-31", 17 * 60 + 33],
+    ["2027-01-05", 17 * 60 + 37], ["2027-01-10", 17 * 60 + 41], ["2027-01-15", 17 * 60 + 46],
+    ["2027-01-20", 17 * 60 + 51], ["2027-01-25", 17 * 60 + 56], ["2027-01-31", 18 * 60 + 2],
+    ["2027-02-05", 18 * 60 + 6],  ["2027-02-10", 18 * 60 + 11], ["2027-02-15", 18 * 60 + 16],
+    ["2027-02-20", 18 * 60 + 20], ["2027-02-25", 18 * 60 + 24], ["2027-03-01", 18 * 60 + 28]
   ];
   const t = new Date(dateStr + "T12:00:00").getTime();
   for (let i = 0; i < anchors.length - 1; i++) {
     const t0 = new Date(anchors[i][0] + "T12:00:00").getTime();
     const t1 = new Date(anchors[i + 1][0] + "T12:00:00").getTime();
     if (t >= t0 && t <= t1) {
-      const ratio = (t - t0) / (t1 - t0);
-      return Math.round(anchors[i][1] + ratio * (anchors[i + 1][1] - anchors[i][1]));
+      return Math.round(anchors[i][1] + ((t - t0) / (t1 - t0)) * (anchors[i + 1][1] - anchors[i][1]));
     }
   }
   return 17 * 60 + 40;
@@ -663,9 +382,7 @@ function fmtClock(totalMin) {
   const m = ((totalMin % 1440) + 1440) % 1440;
   const h24 = Math.floor(m / 60);
   const min = m % 60;
-  const ampm = h24 >= 12 ? "PM" : "AM";
-  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-  return `${h12}:${String(min).padStart(2, "0")} ${ampm}`;
+  return `${h24 % 12 === 0 ? 12 : h24 % 12}:${String(min).padStart(2, "0")} ${h24 >= 12 ? "PM" : "AM"}`;
 }
 
 const IMP_META = {
@@ -680,142 +397,104 @@ function makeWeek(wk, phase, startDate, specs) {
   const dows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   return specs.map((s, idx) => {
     const dt = new Date(base.getTime() + idx * 86400000);
-    const y = dt.getFullYear();
-    const m = String(dt.getMonth() + 1).padStart(2, "0");
-    const d = String(dt.getDate()).padStart(2, "0");
-    const date = `${y}-${m}-${d}`;
+    const date = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
     const monShort = dt.toLocaleString("en-US", { month: "short" });
-    return {
-      wk,
-      phase,
-      date,
-      label: `Wk ${wk} · ${dows[idx]}, ${monShort} ${dt.getDate()}`,
-      shortCal: s.shortCal,
-      brief: s.brief,
-      imp: s.imp,
-      type: s.type,
-      mi: s.mi,
-      durMin: s.durMin,
-      rpe: s.rpe,
-      pace: s.pace,
-      vert: s.vert,
-      fuel: s.fuel,
-      str: s.str,
-      nut: s.nut,
-      isRace: !!s.isRace
-    };
+    return { wk, phase, date, label: `Wk ${wk} · ${dows[idx]}, ${monShort} ${dt.getDate()}`, ...s, isRace: !!s.isRace };
   });
 }
 
 const baseSchedule = [
-  ...makeWeek(1, "Recovery Re-Entry", "2026-12-21", [
-    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "20m foam roll / hips", nut: "130g P / 365g C" },
-    { shortCal: "3.7m Easy", brief: "6.0 km Easy Z1-Z2 (35m)", imp: "LOW", type: "Easy Aerobic", mi: 3.73, durMin: 35, rpe: "3", pace: "5:40-6:00/km", vert: "60 m", fuel: "Water", str: "15m mobility (no lift)", nut: "135g P / 375g C" },
-    { shortCal: "3.1m Rec", brief: "5.0 km Recovery (30m)", imp: "LOW", type: "Recovery", mi: 3.11, durMin: 30, rpe: "2-3", pace: "5:50-6:10/km", vert: "50 m", fuel: "Water", str: "10m ankles", nut: "130g P / 365g C" },
-    { shortCal: "5.0m Easy+", brief: "8.0 km Medium-Easy (45m)", imp: "MEDIUM", type: "Medium-Easy", mi: 4.97, durMin: 45, rpe: "4", pace: "5:30-5:50/km", vert: "80 m", fuel: "Water + Na", str: "15m core", nut: "135g P / 390g C" },
-    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m light stretch", nut: "130g P / 365g C" },
-    { shortCal: "8.1m Long", brief: "13.0 km Re-Entry Long (73m)", imp: "UNSKIPPABLE", type: "Long Run", mi: 8.08, durMin: 73, rpe: "4-5", pace: "5:25-5:45/km", vert: "140 m", fuel: "500-700 mL/hr + Na", str: "15m stretch", nut: "140g P / 435g C" },
-    { shortCal: "3.1m Shake", brief: "5.0 km Shakeout (30m)", imp: "LOW", type: "Shakeout", mi: 3.11, durMin: 30, rpe: "2", pace: "5:50-6:10/km", vert: "40 m", fuel: "Water", str: "15m yoga", nut: "130g P / 365g C" }
+  ...makeWeek(1, "Recovery", "2026-12-21", [
+    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "20m foam roll / hips", nut: "130g P / 365g C" },
+    { shortCal: "3.7m Easy", brief: "6.0 km Easy (35m)", imp: "LOW", mi: 3.73, durMin: 35, rpe: "3", pace: "5:40-6:00/km", vert: "60 m", fuel: "Water", str: "15m mobility", nut: "135g P / 375g C" },
+    { shortCal: "3.1m Rec", brief: "5.0 km Recovery (30m)", imp: "LOW", mi: 3.11, durMin: 30, rpe: "2-3", pace: "5:50-6:10/km", vert: "50 m", fuel: "Water", str: "10m ankles", nut: "130g P / 365g C" },
+    { shortCal: "5.0m Easy+", brief: "8.0 km Easy+ (45m)", imp: "MEDIUM", mi: 4.97, durMin: 45, rpe: "4", pace: "5:30-5:50/km", vert: "80 m", fuel: "Water + Na", str: "15m core", nut: "135g P / 390g C" },
+    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m stretch", nut: "130g P / 365g C" },
+    { shortCal: "8.1m Long", brief: "13.0 km Long (73m)", imp: "UNSKIPPABLE", mi: 8.08, durMin: 73, rpe: "4-5", pace: "5:25-5:45/km", vert: "140 m", fuel: "500-700 mL/hr + Na", str: "15m stretch", nut: "140g P / 435g C" },
+    { shortCal: "3.1m Shake", brief: "5.0 km Shakeout (30m)", imp: "LOW", mi: 3.11, durMin: 30, rpe: "2", pace: "5:50-6:10/km", vert: "40 m", fuel: "Water", str: "15m yoga", nut: "130g P / 365g C" }
   ]),
   ...makeWeek(2, "Build 1", "2026-12-28", [
-    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m foam roll", nut: "130g P / 365g C" },
-    { shortCal: "5.0m Strides", brief: "8.0 km + 6x20s strides + Lift", imp: "UNSKIPPABLE", type: "Strides + Lift", mi: 4.97, durMin: 44, rpe: "6", pace: "5:35/km (strides ~3:50)", vert: "90 m", fuel: "Water", str: "PM Deadlifts 3x5, step-downs, wall-sits", nut: "140g P / 420g C" },
-    { shortCal: "4.0m Easy", brief: "6.5 km Easy (38m)", imp: "LOW", type: "Easy", mi: 4.04, durMin: 38, rpe: "3", pace: "5:45-6:05/km", vert: "65 m", fuel: "Water", str: "10m mobility", nut: "130g P / 375g C" },
-    { shortCal: "6.8m Med-Lg", brief: "11.0 km Med-Long (60m)", imp: "MEDIUM", type: "Medium-Long", mi: 6.84, durMin: 60, rpe: "5", pace: "5:20-5:40/km", vert: "120 m", fuel: "500 mL/hr + Na", str: "20m single-leg RDL / core", nut: "135g P / 425g C" },
-    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 365g C" },
-    { shortCal: "9.9m Hills", brief: "16.0 km Hills Long (89m)", imp: "UNSKIPPABLE", type: "Long Hills", mi: 9.94, durMin: 89, rpe: "5-6", pace: "5:25-5:45/km", vert: "190 m", fuel: "500-750 mL/hr + Na", str: "15m stretch", nut: "145g P / 485g C" },
-    { shortCal: "3.7m Shake", brief: "6.0 km Shakeout (35m)", imp: "LOW", type: "Shakeout", mi: 3.73, durMin: 35, rpe: "3", pace: "5:45-6:05/km", vert: "50 m", fuel: "Water", str: "15m yoga", nut: "130g P / 380g C" }
+    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m foam roll", nut: "130g P / 365g C" },
+    { shortCal: "5.0m Strides", brief: "8.0 km + 6x20s strides + Lift", imp: "UNSKIPPABLE", mi: 4.97, durMin: 44, rpe: "6", pace: "5:35/km (strides ~3:50)", vert: "90 m", fuel: "Water", str: "PM Deadlifts 3x5, step-downs, wall-sits", nut: "140g P / 420g C" },
+    { shortCal: "4.0m Easy", brief: "6.5 km Easy (38m)", imp: "LOW", mi: 4.04, durMin: 38, rpe: "3", pace: "5:45-6:05/km", vert: "65 m", fuel: "Water", str: "10m mobility", nut: "130g P / 375g C" },
+    { shortCal: "6.8m Med-Lg", brief: "11.0 km Med-Long (60m)", imp: "MEDIUM", mi: 6.84, durMin: 60, rpe: "5", pace: "5:20-5:40/km", vert: "120 m", fuel: "500 mL/hr + Na", str: "20m RDL / core", nut: "135g P / 425g C" },
+    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 365g C" },
+    { shortCal: "9.9m Hills", brief: "16.0 km Hills Long (89m)", imp: "UNSKIPPABLE", mi: 9.94, durMin: 89, rpe: "5-6", pace: "5:25-5:45/km", vert: "190 m", fuel: "500-750 mL/hr + Na", str: "15m stretch", nut: "145g P / 485g C" },
+    { shortCal: "3.7m Shake", brief: "6.0 km Shakeout (35m)", imp: "LOW", mi: 3.73, durMin: 35, rpe: "3", pace: "5:45-6:05/km", vert: "50 m", fuel: "Water", str: "15m yoga", nut: "130g P / 380g C" }
   ]),
   ...makeWeek(3, "Build 2", "2027-01-04", [
-    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m foam roll", nut: "130g P / 365g C" },
-    { shortCal: "5.6m Hills", brief: "9.0 km 6x60s hills + Lift", imp: "UNSKIPPABLE", type: "Hill Repeats", mi: 5.59, durMin: 50, rpe: "7", pace: "Hills RPE 8", vert: "170 m", fuel: "Water", str: "PM Deadlifts 4x5, step-ups, step-downs", nut: "140g P / 440g C" },
-    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", type: "Easy", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "130g P / 385g C" },
-    { shortCal: "8.1m Med-Lg", brief: "13.0 km Med-Long (70m)", imp: "MEDIUM", type: "Medium-Long", mi: 8.08, durMin: 70, rpe: "5-6", pace: "5:15-5:35/km", vert: "150 m", fuel: "500 mL/hr + Na", str: "20m core / stability", nut: "140g P / 450g C" },
-    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 365g C" },
-    { shortCal: "11.8m Gut", brief: "19.0 km Long + 60g/hr CHO", imp: "UNSKIPPABLE", type: "Long + Gut", mi: 11.81, durMin: 104, rpe: "6", pace: "5:20-5:40/km", vert: "220 m", fuel: "60g/hr CHO + 500-800mg Na", str: "15m stretch", nut: "145g P / 525g C" },
-    { shortCal: "4.0m Shake", brief: "6.5 km Shakeout (38m)", imp: "LOW", type: "Shakeout", mi: 4.04, durMin: 38, rpe: "3", pace: "5:45-6:05/km", vert: "55 m", fuel: "Water", str: "15m yoga", nut: "130g P / 390g C" }
+    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m foam roll", nut: "130g P / 365g C" },
+    { shortCal: "5.6m Hills", brief: "9.0 km 6x60s hills + Lift", imp: "UNSKIPPABLE", mi: 5.59, durMin: 50, rpe: "7", pace: "Hills RPE 8", vert: "170 m", fuel: "Water", str: "PM Deadlifts 4x5, step-ups, step-downs", nut: "140g P / 440g C" },
+    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "130g P / 385g C" },
+    { shortCal: "8.1m Med-Lg", brief: "13.0 km Med-Long (70m)", imp: "MEDIUM", mi: 8.08, durMin: 70, rpe: "5-6", pace: "5:15-5:35/km", vert: "150 m", fuel: "500 mL/hr + Na", str: "20m core", nut: "140g P / 450g C" },
+    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 365g C" },
+    { shortCal: "11.8m Gut", brief: "19.0 km Long + 60g/hr CHO", imp: "UNSKIPPABLE", mi: 11.81, durMin: 104, rpe: "6", pace: "5:20-5:40/km", vert: "220 m", fuel: "60g/hr CHO + 500-800mg Na", str: "15m stretch", nut: "145g P / 525g C" },
+    { shortCal: "4.0m Shake", brief: "6.5 km Shakeout (38m)", imp: "LOW", mi: 4.04, durMin: 38, rpe: "3", pace: "5:45-6:05/km", vert: "55 m", fuel: "Water", str: "15m yoga", nut: "130g P / 390g C" }
   ]),
   ...makeWeek(4, "Build 3", "2027-01-11", [
-    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m foam roll", nut: "130g P / 365g C" },
-    { shortCal: "6.2m LT", brief: "10.0 km 3x8m LT + Lift", imp: "UNSKIPPABLE", type: "Threshold", mi: 6.21, durMin: 52, rpe: "8", pace: "4:05-4:15/km", vert: "100 m", fuel: "Water", str: "PM Deadlifts 4x5, step-ups, wall-sits", nut: "140g P / 460g C" },
-    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", type: "Easy", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "130g P / 385g C" },
-    { shortCal: "9.0m Med-Lg", brief: "14.5 km Med-Long (78m)", imp: "MEDIUM", type: "Medium-Long", mi: 9.01, durMin: 78, rpe: "6", pace: "5:15-5:35/km", vert: "160 m", fuel: "500 mL/hr + Na", str: "20m core / stability", nut: "140g P / 475g C" },
-    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 365g C" },
-    { shortCal: "13.7m Gut", brief: "22.0 km Long + 65-75g/hr CHO", imp: "UNSKIPPABLE", type: "Long + Gut", mi: 13.67, durMin: 120, rpe: "6-7", pace: "5:20-5:40/km", vert: "260 m", fuel: "65-75g/hr CHO + 600-900mg Na", str: "15m stretch", nut: "145g P / 560g C" },
-    { shortCal: "4.3m Shake", brief: "7.0 km Shakeout (41m)", imp: "LOW", type: "Shakeout", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "60 m", fuel: "Water", str: "15m yoga", nut: "130g P / 400g C" }
+    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m foam roll", nut: "130g P / 365g C" },
+    { shortCal: "6.2m LT", brief: "10.0 km 3x8m LT + Lift", imp: "UNSKIPPABLE", mi: 6.21, durMin: 52, rpe: "8", pace: "4:05-4:15/km", vert: "100 m", fuel: "Water", str: "PM Deadlifts 4x5, step-ups, wall-sits", nut: "140g P / 460g C" },
+    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "130g P / 385g C" },
+    { shortCal: "9.0m Med-Lg", brief: "14.5 km Med-Long (78m)", imp: "MEDIUM", mi: 9.01, durMin: 78, rpe: "6", pace: "5:15-5:35/km", vert: "160 m", fuel: "500 mL/hr + Na", str: "20m core", nut: "140g P / 475g C" },
+    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 365g C" },
+    { shortCal: "13.7m Gut", brief: "22.0 km Long + 65-75g/hr CHO", imp: "UNSKIPPABLE", mi: 13.67, durMin: 120, rpe: "6-7", pace: "5:20-5:40/km", vert: "260 m", fuel: "65-75g/hr CHO + 600-900mg Na", str: "15m stretch", nut: "145g P / 560g C" },
+    { shortCal: "4.3m Shake", brief: "7.0 km Shakeout (41m)", imp: "LOW", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "60 m", fuel: "Water", str: "15m yoga", nut: "130g P / 400g C" }
   ]),
   ...makeWeek(5, "Deload", "2027-01-18", [
-    { shortCal: "Rest", brief: "Deload Rest", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m mobility", nut: "130g P / 365g C" },
-    { shortCal: "4.3m Tempo", brief: "7.0 km 20m Tempo + Deload Lift", imp: "MEDIUM", type: "Short Tempo", mi: 4.35, durMin: 38, rpe: "6", pace: "4:25-4:35/km", vert: "75 m", fuel: "Water", str: "PM Deload 3x4 deadlifts", nut: "135g P / 390g C" },
-    { shortCal: "3.7m Easy", brief: "6.0 km Easy (36m)", imp: "LOW", type: "Easy", mi: 3.73, durMin: 36, rpe: "3", pace: "5:45-6:05/km", vert: "55 m", fuel: "Water", str: "10m mobility", nut: "130g P / 365g C" },
-    { shortCal: "6.2m Med-Lg", brief: "10.0 km Med-Long (56m)", imp: "MEDIUM", type: "Medium-Long", mi: 6.21, durMin: 56, rpe: "4-5", pace: "5:25-5:45/km", vert: "100 m", fuel: "Water", str: "15m core", nut: "135g P / 395g C" },
-    { shortCal: "Rest", brief: "Deload Rest", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 365g C" },
-    { shortCal: "9.3m Long", brief: "15.0 km Moderate Long (84m)", imp: "MEDIUM", type: "Long Run", mi: 9.32, durMin: 84, rpe: "5", pace: "5:25-5:45/km", vert: "160 m", fuel: "500 mL/hr + Na", str: "15m stretch", nut: "140g P / 440g C" },
-    { shortCal: "3.1m Shake", brief: "5.0 km Shakeout (30m)", imp: "LOW", type: "Shakeout", mi: 3.11, durMin: 30, rpe: "2", pace: "5:50-6:10/km", vert: "40 m", fuel: "Water", str: "15m yoga", nut: "130g P / 365g C" }
+    { shortCal: "Rest", brief: "Deload Rest", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m mobility", nut: "130g P / 365g C" },
+    { shortCal: "4.3m Tempo", brief: "7.0 km 20m Tempo + Lift", imp: "MEDIUM", mi: 4.35, durMin: 38, rpe: "6", pace: "4:25-4:35/km", vert: "75 m", fuel: "Water", str: "PM Deload 3x4 deadlifts", nut: "135g P / 390g C" },
+    { shortCal: "3.7m Easy", brief: "6.0 km Easy (36m)", imp: "LOW", mi: 3.73, durMin: 36, rpe: "3", pace: "5:45-6:05/km", vert: "55 m", fuel: "Water", str: "10m mobility", nut: "130g P / 365g C" },
+    { shortCal: "6.2m Med-Lg", brief: "10.0 km Med-Long (56m)", imp: "MEDIUM", mi: 6.21, durMin: 56, rpe: "4-5", pace: "5:25-5:45/km", vert: "100 m", fuel: "Water", str: "15m core", nut: "135g P / 395g C" },
+    { shortCal: "Rest", brief: "Deload Rest", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 365g C" },
+    { shortCal: "9.3m Long", brief: "15.0 km Long (84m)", imp: "MEDIUM", mi: 9.32, durMin: 84, rpe: "5", pace: "5:25-5:45/km", vert: "160 m", fuel: "500 mL/hr + Na", str: "15m stretch", nut: "140g P / 440g C" },
+    { shortCal: "3.1m Shake", brief: "5.0 km Shakeout (30m)", imp: "LOW", mi: 3.11, durMin: 30, rpe: "2", pace: "5:50-6:10/km", vert: "40 m", fuel: "Water", str: "15m yoga", nut: "130g P / 365g C" }
   ]),
   ...makeWeek(6, "Peak B2B 1", "2027-01-25", [
-    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m foam roll", nut: "130g P / 380g C" },
-    { shortCal: "6.8m LT+Hill", brief: "11.0 km LT + hill surges + Lift", imp: "UNSKIPPABLE", type: "Threshold+Hills", mi: 6.84, durMin: 58, rpe: "8", pace: "4:10-4:20/km", vert: "165 m", fuel: "Water", str: "PM Deadlifts 4x4, step-ups", nut: "140g P / 480g C" },
-    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", type: "Easy", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "135g P / 410g C" },
-    { shortCal: "9.3m Med-Lg", brief: "15.0 km Med-Long (81m)", imp: "MEDIUM", type: "Medium-Long", mi: 9.32, durMin: 81, rpe: "6", pace: "5:15-5:35/km", vert: "170 m", fuel: "60g/hr CHO + Na", str: "20m core", nut: "140g P / 510g C" },
-    { shortCal: "Rest", brief: "Carb Top-Off", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.8 L water + Na", str: "15m mobility", nut: "135g P / 515g C" },
-    { shortCal: "18.6m B2B 1", brief: "30.0 km B2B Day 1 (165m)", imp: "UNSKIPPABLE", type: "Peak Long 1", mi: 18.64, durMin: 165, rpe: "7", pace: "5:20-5:40/km", vert: "330 m", fuel: "75-85g/hr CHO + 700mg Na", str: "15m stretch", nut: "145g P / 650g C" },
-    { shortCal: "8.1m B2B 2", brief: "13.0 km B2B Day 2 (74m)", imp: "UNSKIPPABLE", type: "Back-to-Back 2", mi: 8.08, durMin: 74, rpe: "5-6", pace: "5:35-5:55/km", vert: "130 m", fuel: "500 mL/hr + Na", str: "20m yoga", nut: "140g P / 530g C" }
+    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m foam roll", nut: "130g P / 380g C" },
+    { shortCal: "6.8m LT+Hill", brief: "11.0 km LT + hills + Lift", imp: "UNSKIPPABLE", mi: 6.84, durMin: 58, rpe: "8", pace: "4:10-4:20/km", vert: "165 m", fuel: "Water", str: "PM Deadlifts 4x4, step-ups", nut: "140g P / 480g C" },
+    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "135g P / 410g C" },
+    { shortCal: "9.3m Med-Lg", brief: "15.0 km Med-Long (81m)", imp: "MEDIUM", mi: 9.32, durMin: 81, rpe: "6", pace: "5:15-5:35/km", vert: "170 m", fuel: "60g/hr CHO + Na", str: "20m core", nut: "140g P / 510g C" },
+    { shortCal: "Rest", brief: "Carb Top-Off", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.8 L water + Na", str: "15m mobility", nut: "135g P / 515g C" },
+    { shortCal: "18.6m B2B 1", brief: "30.0 km B2B Day 1 (165m)", imp: "UNSKIPPABLE", mi: 18.64, durMin: 165, rpe: "7", pace: "5:20-5:40/km", vert: "330 m", fuel: "75-85g/hr CHO + 700mg Na", str: "15m stretch", nut: "145g P / 650g C" },
+    { shortCal: "8.1m B2B 2", brief: "13.0 km B2B Day 2 (74m)", imp: "UNSKIPPABLE", mi: 8.08, durMin: 74, rpe: "5-6", pace: "5:35-5:55/km", vert: "130 m", fuel: "500 mL/hr + Na", str: "20m yoga", nut: "140g P / 530g C" }
   ]),
   ...makeWeek(7, "Peak B2B 2", "2027-02-01", [
-    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "30m foam roll", nut: "130g P / 380g C" },
-    { shortCal: "6.8m 50K SS", brief: "11.0 km 50K pace + Final Lift", imp: "UNSKIPPABLE", type: "50K Steady", mi: 6.84, durMin: 57, rpe: "7", pace: "4:45-5:00/km", vert: "150 m", fuel: "Water", str: "PM Final Heavy Lift 3x4", nut: "140g P / 480g C" },
-    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", type: "Easy", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "135g P / 410g C" },
-    { shortCal: "9.3m Med-Lg", brief: "15.0 km Med-Long (81m)", imp: "MEDIUM", type: "Medium-Long", mi: 9.32, durMin: 81, rpe: "6", pace: "5:15-5:35/km", vert: "170 m", fuel: "60g/hr CHO + Na", str: "20m core", nut: "140g P / 510g C" },
-    { shortCal: "Rest", brief: "Carb Top-Off", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.8 L water + Na", str: "15m mobility", nut: "135g P / 520g C" },
-    { shortCal: "20.5m B2B 1", brief: "33.0 km Peak Long (182m)", imp: "UNSKIPPABLE", type: "Peak Long 1", mi: 20.51, durMin: 182, rpe: "7-8", pace: "5:20-5:40/km", vert: "360 m", fuel: "75-85g/hr CHO + 750mg Na", str: "15m stretch", nut: "145g P / 680g C" },
-    { shortCal: "9.3m B2B 2", brief: "15.0 km B2B Day 2 (85m)", imp: "UNSKIPPABLE", type: "Back-to-Back 2", mi: 9.32, durMin: 85, rpe: "6", pace: "5:35-5:55/km", vert: "150 m", fuel: "500-700 mL/hr + Na", str: "20m yoga", nut: "140g P / 540g C" }
+    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "30m foam roll", nut: "130g P / 380g C" },
+    { shortCal: "6.8m 50K SS", brief: "11.0 km 50K pace + Lift", imp: "UNSKIPPABLE", mi: 6.84, durMin: 57, rpe: "7", pace: "4:45-5:00/km", vert: "150 m", fuel: "Water", str: "PM Final Heavy Lift 3x4", nut: "140g P / 480g C" },
+    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "135g P / 410g C" },
+    { shortCal: "9.3m Med-Lg", brief: "15.0 km Med-Long (81m)", imp: "MEDIUM", mi: 9.32, durMin: 81, rpe: "6", pace: "5:15-5:35/km", vert: "170 m", fuel: "60g/hr CHO + Na", str: "20m core", nut: "140g P / 510g C" },
+    { shortCal: "Rest", brief: "Carb Top-Off", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.8 L water + Na", str: "15m mobility", nut: "135g P / 520g C" },
+    { shortCal: "20.5m B2B 1", brief: "33.0 km Peak Long (182m)", imp: "UNSKIPPABLE", mi: 20.51, durMin: 182, rpe: "7-8", pace: "5:20-5:40/km", vert: "360 m", fuel: "75-85g/hr CHO + 750mg Na", str: "15m stretch", nut: "145g P / 680g C" },
+    { shortCal: "9.3m B2B 2", brief: "15.0 km B2B Day 2 (85m)", imp: "UNSKIPPABLE", mi: 9.32, durMin: 85, rpe: "6", pace: "5:35-5:55/km", vert: "150 m", fuel: "500-700 mL/hr + Na", str: "20m yoga", nut: "140g P / 540g C" }
   ]),
   ...makeWeek(8, "Overload Cap", "2027-02-08", [
-    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m mobility", nut: "130g P / 375g C" },
-    { shortCal: "6.2m LT", brief: "10.0 km 3x6m LT + BW only", imp: "MEDIUM", type: "LT Maint", mi: 6.21, durMin: 52, rpe: "7", pace: "4:10-4:20/km", vert: "110 m", fuel: "Water", str: "PM Bodyweight step-downs", nut: "135g P / 440g C" },
-    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", type: "Easy", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "130g P / 390g C" },
-    { shortCal: "8.7m Med-Lg", brief: "14.0 km Med-Long (76m)", imp: "MEDIUM", type: "Medium-Long", mi: 8.7, durMin: 76, rpe: "5-6", pace: "5:20-5:40/km", vert: "150 m", fuel: "60g/hr CHO + Na", str: "15m core", nut: "135g P / 460g C" },
-    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 380g C" },
-    { shortCal: "15.5m Long", brief: "25.0 km Long + 75g/hr CHO", imp: "UNSKIPPABLE", type: "Long Run", mi: 15.53, durMin: 136, rpe: "6-7", pace: "5:20-5:40/km", vert: "280 m", fuel: "75g/hr CHO + 700mg Na", str: "15m stretch", nut: "145g P / 580g C" },
-    { shortCal: "5.0m Shake", brief: "8.0 km Shakeout (46m)", imp: "LOW", type: "Shakeout", mi: 4.97, durMin: 46, rpe: "3", pace: "5:45-6:05/km", vert: "75 m", fuel: "Water", str: "15m yoga", nut: "130g P / 400g C" }
+    { shortCal: "Rest", brief: "Rest · Mobility", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "25m mobility", nut: "130g P / 375g C" },
+    { shortCal: "6.2m LT", brief: "10.0 km 3x6m LT + BW", imp: "MEDIUM", mi: 6.21, durMin: 52, rpe: "7", pace: "4:10-4:20/km", vert: "110 m", fuel: "Water", str: "PM Bodyweight step-downs", nut: "135g P / 440g C" },
+    { shortCal: "4.3m Easy", brief: "7.0 km Easy (41m)", imp: "LOW", mi: 4.35, durMin: 41, rpe: "3", pace: "5:45-6:05/km", vert: "70 m", fuel: "Water", str: "10m mobility", nut: "130g P / 390g C" },
+    { shortCal: "8.7m Med-Lg", brief: "14.0 km Med-Long (76m)", imp: "MEDIUM", mi: 8.7, durMin: 76, rpe: "5-6", pace: "5:20-5:40/km", vert: "150 m", fuel: "60g/hr CHO + Na", str: "15m core", nut: "135g P / 460g C" },
+    { shortCal: "Rest", brief: "Rest · Pre-hab", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 380g C" },
+    { shortCal: "15.5m Long", brief: "25.0 km Long (136m)", imp: "UNSKIPPABLE", mi: 15.53, durMin: 136, rpe: "6-7", pace: "5:20-5:40/km", vert: "280 m", fuel: "75g/hr CHO + 700mg Na", str: "15m stretch", nut: "145g P / 580g C" },
+    { shortCal: "5.0m Shake", brief: "8.0 km Shakeout (46m)", imp: "LOW", mi: 4.97, durMin: 46, rpe: "3", pace: "5:45-6:05/km", vert: "75 m", fuel: "Water", str: "15m yoga", nut: "130g P / 400g C" }
   ]),
   ...makeWeek(9, "Taper 1", "2027-02-15", [
-    { shortCal: "Rest", brief: "Taper Rest", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "20m mobility", nut: "130g P / 375g C" },
-    { shortCal: "5.6m Rehearsal", brief: "9.0 km 50K Dress Rehearsal", imp: "UNSKIPPABLE", type: "Rehearsal", mi: 5.59, durMin: 48, rpe: "6", pace: "5:05-5:15/km + strides", vert: "95 m", fuel: "1 gel + water", str: "Light mobility only", nut: "135g P / 430g C" },
-    { shortCal: "3.7m Easy", brief: "6.0 km Easy (36m)", imp: "LOW", type: "Easy", mi: 3.73, durMin: 36, rpe: "3", pace: "5:50-6:10/km", vert: "55 m", fuel: "Water", str: "10m mobility", nut: "130g P / 385g C" },
-    { shortCal: "5.6m Strides", brief: "9.0 km Easy + 4x20s strides", imp: "MEDIUM", type: "Easy + Strides", mi: 5.59, durMin: 50, rpe: "4", pace: "5:30-5:50/km", vert: "85 m", fuel: "Water", str: "10m core", nut: "130g P / 410g C" },
-    { shortCal: "Rest", brief: "Taper Rest", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 380g C" },
-    { shortCal: "9.9m Taper Lg", brief: "16.0 km Taper Long (90m)", imp: "MEDIUM", type: "Taper Long", mi: 9.94, durMin: 90, rpe: "5", pace: "5:25-5:45/km", vert: "170 m", fuel: "60-70g/hr CHO + Na", str: "15m stretch", nut: "140g P / 490g C" },
-    { shortCal: "3.1m Shake", brief: "5.0 km Shakeout (30m)", imp: "LOW", type: "Shakeout", mi: 3.11, durMin: 30, rpe: "2", pace: "5:50-6:10/km", vert: "40 m", fuel: "Water", str: "15m yoga", nut: "130g P / 385g C" }
+    { shortCal: "Rest", brief: "Taper Rest", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "20m mobility", nut: "130g P / 375g C" },
+    { shortCal: "5.6m Rehearsal", brief: "9.0 km Dress Rehearsal", imp: "UNSKIPPABLE", mi: 5.59, durMin: 48, rpe: "6", pace: "5:05-5:15/km + strides", vert: "95 m", fuel: "1 gel + water", str: "Light mobility", nut: "135g P / 430g C" },
+    { shortCal: "3.7m Easy", brief: "6.0 km Easy (36m)", imp: "LOW", mi: 3.73, durMin: 36, rpe: "3", pace: "5:50-6:10/km", vert: "55 m", fuel: "Water", str: "10m mobility", nut: "130g P / 385g C" },
+    { shortCal: "5.6m Strides", brief: "9.0 km + 4x20s strides", imp: "MEDIUM", mi: 5.59, durMin: 50, rpe: "4", pace: "5:30-5:50/km", vert: "85 m", fuel: "Water", str: "10m core", nut: "130g P / 410g C" },
+    { shortCal: "Rest", brief: "Taper Rest", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 380g C" },
+    { shortCal: "9.9m Taper Lg", brief: "16.0 km Taper Long (90m)", imp: "MEDIUM", mi: 9.94, durMin: 90, rpe: "5", pace: "5:25-5:45/km", vert: "170 m", fuel: "60-70g/hr CHO + Na", str: "15m stretch", nut: "140g P / 490g C" },
+    { shortCal: "3.1m Shake", brief: "5.0 km Shakeout (30m)", imp: "LOW", mi: 3.11, durMin: 30, rpe: "2", pace: "5:50-6:10/km", vert: "40 m", fuel: "Water", str: "15m yoga", nut: "130g P / 385g C" }
   ]),
   ...makeWeek(10, "Race Week", "2027-02-22", [
-    { shortCal: "Rest", brief: "Race Week Rest", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 385g C" },
-    { shortCal: "4.3m Sharp", brief: "7.0 km 5x30s strides", imp: "MEDIUM", type: "Sharpening", mi: 4.35, durMin: 39, rpe: "4-5", pace: "5:30/km + strides", vert: "65 m", fuel: "Water", str: "10m mobility", nut: "130g P / 410g C" },
-    { shortCal: "3.1m Easy", brief: "5.0 km Easy (30m)", imp: "LOW", type: "Easy", mi: 3.11, durMin: 30, rpe: "2-3", pace: "5:50-6:10/km", vert: "40 m", fuel: "Water", str: "Rest feet", nut: "130g P / 420g C" },
-    { shortCal: "2.5m CarbLd", brief: "4.0 km Shake + Carb Load", imp: "LOW", type: "Shakeout", mi: 2.49, durMin: 24, rpe: "2", pace: "5:50-6:10/km", vert: "30 m", fuel: "Electrolytes", str: "Start 580-726g carb load", nut: "125g P / 620g C" },
-    { shortCal: "Rest", brief: "Carb Load (650g)", imp: "ZERO", type: "Rest", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "3.0 L water + Na", str: "10m walk; pack kit", nut: "125g P / 650g C" },
-    { shortCal: "1.9m PreRace", brief: "3.0 km Pre-Race Shakeout", imp: "LOW", type: "Pre-Race", mi: 1.86, durMin: 18, rpe: "2", pace: "5:45/km + 2x15s", vert: "25 m", fuel: "Electrolytes", str: "Dinner by 6:00 PM", nut: "120g P / 650g C" },
-    { shortCal: "31.1m 50K", brief: "Cowtown 50K Ultra (50.0 km)", imp: "UNSKIPPABLE", type: "50K Race", mi: 31.1, durMin: 262, rpe: "8-9", pace: "5:10-5:25/km avg", vert: "240 m", fuel: "75-85g/hr CHO + 700mg Na", str: "Post-race walk + refuel", nut: "Race + recovery", isRace: true }
+    { shortCal: "Rest", brief: "Race Week Rest", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "2.5 L water", str: "15m mobility", nut: "130g P / 385g C" },
+    { shortCal: "4.3m Sharp", brief: "7.0 km 5x30s strides", imp: "MEDIUM", mi: 4.35, durMin: 39, rpe: "4-5", pace: "5:30/km + strides", vert: "65 m", fuel: "Water", str: "10m mobility", nut: "130g P / 410g C" },
+    { shortCal: "3.1m Easy", brief: "5.0 km Easy (30m)", imp: "LOW", mi: 3.11, durMin: 30, rpe: "2-3", pace: "5:50-6:10/km", vert: "40 m", fuel: "Water", str: "Rest feet", nut: "130g P / 420g C" },
+    { shortCal: "2.5m CarbLd", brief: "4.0 km + Carb Load", imp: "LOW", mi: 2.49, durMin: 24, rpe: "2", pace: "5:50-6:10/km", vert: "30 m", fuel: "Electrolytes", str: "Carb load", nut: "125g P / 620g C" },
+    { shortCal: "Rest", brief: "Carb Load (650g)", imp: "ZERO", mi: 0, durMin: 0, rpe: "1", pace: "Rest", vert: "0 m", fuel: "3.0 L water + Na", str: "10m walk", nut: "125g P / 650g C" },
+    { shortCal: "1.9m PreRace", brief: "3.0 km Pre-Race", imp: "LOW", mi: 1.86, durMin: 18, rpe: "2", pace: "5:45/km + 2x15s", vert: "25 m", fuel: "Electrolytes", str: "Early dinner", nut: "120g P / 650g C" },
+    { shortCal: "31.1m 50K", brief: "Cowtown 50K (50.0 km)", imp: "UNSKIPPABLE", mi: 31.1, durMin: 283, rpe: "8-9", pace: "8:56-9:29/mi avg", vert: "240 m", fuel: "75-85g/hr CHO + 700mg Na", str: "Post-race walk", nut: "Race + refuel", isRace: true }
   ]),
-  {
-    wk: 11,
-    phase: "Post-Race",
-    date: "2027-03-01",
-    label: "Post-Race · Mon, Mar 1",
-    shortCal: "Post-Race",
-    brief: "Post-Race Recovery · Walk & refuel",
-    imp: "ZERO",
-    type: "Post-Race Recovery",
-    mi: 0,
-    durMin: 0,
-    rpe: "1-2",
-    pace: "Zero running",
-    vert: "0 m",
-    fuel: "3.0 L water + Na + refuel",
-    str: "10-15m gentle walk + elevate legs",
-    nut: "145g P / 480g C"
-  }
+  { wk: 11, phase: "Post-Race", date: "2027-03-01", label: "Post-Race · Mon, Mar 1", shortCal: "Post-Race", brief: "Recovery walk + refuel", imp: "ZERO", mi: 0, durMin: 0, rpe: "1-2", pace: "Zero running", vert: "0 m", fuel: "3.0 L water + Na", str: "10-15m walk", nut: "145g P / 480g C" }
 ];
 
 function buildRaceSplits() {
@@ -825,85 +504,53 @@ function buildRaceSplits() {
     const dist = m === 32 ? 0.1 : 1.0;
     const endMi = m === 32 ? 31.1 : m;
     const endKm = +(endMi * 1.609344).toFixed(1);
-    let paceSec = 502;
-    let action = "Steady aerobic rhythm on rollers";
-    let isFuel = false;
+    let paceSec = 534, action = "Steady aerobic rhythm", isFuel = false;
     if (m <= 10) {
-      paceSec = 520;
-      if (m === 1) action = "Restrained start - hold back early";
-      else if (m === 3 || m === 6 || m === 9) { isFuel = true; action = `FUEL: ~25g CHO gel + water/Na @ Mi ${m}`; }
-      else action = "Controlled opening restraint (Mi 1-10)";
-    } else if (m <= 22) {
-      paceSec = 500;
-      if (m % 3 === 0) { isFuel = true; action = `FUEL: ~25g CHO gel + 700mg/hr Na @ Mi ${m}`; }
-      else if (m === 16) action = "Checkpoint: Pass 15.5-mi fade zone cleanly";
-      else action = "50K cruise pace - quick cadence up hills";
+      paceSec = 528;
+      if (m === 1) action = "Hold back early";
+      else if (m === 3 || m === 6 || m === 9) { isFuel = true; action = `Gel (~25g CHO) + water/Na @ Mi ${m}`; }
+      else action = "Restrained start (Mi 1-10)";
+    } else if (m <= 18) {
+      paceSec = 534;
+      if (m % 3 === 0) { isFuel = true; action = `Gel (~25g CHO) + 700mg/hr Na @ Mi ${m}`; }
+      else if (m === 16) action = "15.5-mi fade checkpoint";
+      else action = "50K cruise";
+    } else if (m <= 25) {
+      paceSec = 556;
+      if (m === 21 || m === 24) { isFuel = true; action = `Gel + water @ Mi ${m} (25mg caf @ Mi 24)`; }
+      else action = "Late-race fade hold";
     } else {
-      paceSec = 503;
-      if (m === 24 || m === 27 || m === 29) { isFuel = true; action = `FUEL: Gel + water @ Mi ${m} (25mg caf @ Mi 24 and 27)`; }
-      else if (m >= 30) action = m === 32 ? "Finish at Will Rogers (~4:21:30 target)" : "Final climb - shorten stride, drive arms";
-      else action = "Late-race durability hold";
+      paceSec = 580;
+      if (m === 27 || m === 29) { isFuel = true; action = `Gel + water/Na @ Mi ${m} (25mg caf @ Mi 27)`; }
+      else if (m >= 30) action = m === 32 ? "Finish (~4:42:40 mid)" : "Final climb";
+      else action = "Trinity out-and-back";
     }
     cumSec += dist * paceSec;
-    const pMin = Math.floor(paceSec / 60);
-    const pSec = Math.round(paceSec % 60);
+    const pMin = Math.floor(paceSec / 60), pSec = Math.round(paceSec % 60);
     const kmPace = paceSec / 1.609344;
-    const kMin = Math.floor(kmPace / 60);
-    const kSec = Math.round(kmPace % 60);
-    const h = Math.floor(cumSec / 3600);
-    const min = Math.floor((cumSec % 3600) / 60);
-    const s = Math.round(cumSec % 60);
+    const kMin = Math.floor(kmPace / 60), kSec = Math.round(kmPace % 60);
+    const h = Math.floor(cumSec / 3600), min = Math.floor((cumSec % 3600) / 60), s = Math.round(cumSec % 60);
     rows.push({
       miLabel: m === 32 ? "31.0-31.1 mi" : `Mile ${m}`,
       kmLabel: `${endKm} km`,
       paceStr: `${pMin}:${String(pSec).padStart(2, "0")}/mi (${kMin}:${String(kSec).padStart(2, "0")}/km)`,
       cumStr: `${h}:${String(min).padStart(2, "0")}:${String(s).padStart(2, "0")}`,
-      action,
-      isFuel,
-      isLate: m >= 16,
-      isEnd: m === 32
+      action, isFuel, isLate: m >= 16, isEnd: m === 32
     });
   }
   return rows;
 }
 
 const raceSplits = buildRaceSplits();
-const STATUS_KEY = "cowtown_v5_status";
-const OPEN_KEY = "cowtown_v5_open";
-let calMonth = new Date(2026, 11, 1);
-let selectedCalDate = "2026-12-20";
+const STATUS_KEY = "cowtown_v6_status", OPEN_KEY = "cowtown_v6_open";
+let calMonth = new Date(2026, 11, 1), selectedCalDate = "2026-12-21";
 
-function readMap(k) {
-  try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; }
-}
-function writeMap(k, v) {
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
-}
-
-function setStatus(dateStr, status) {
-  const m = readMap(STATUS_KEY);
-  if (m[dateStr] === status) delete m[dateStr];
-  else m[dateStr] = status;
-  writeMap(STATUS_KEY, m);
-  renderAll();
-}
-
-function resetStatuses() {
-  writeMap(STATUS_KEY, {});
-  renderAll();
-}
-
-function toggleFold(dateStr) {
-  const m = readMap(OPEN_KEY);
-  m[dateStr] = !m[dateStr];
-  writeMap(OPEN_KEY, m);
-  renderAll();
-}
-
-function collapseAllFolds() {
-  writeMap(OPEN_KEY, {});
-  renderAll();
-}
+function readMap(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } }
+function writeMap(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+function setStatus(dateStr, st) { const m = readMap(STATUS_KEY); m[dateStr] === st ? delete m[dateStr] : (m[dateStr] = st); writeMap(STATUS_KEY, m); renderAll(); }
+function resetStatuses() { writeMap(STATUS_KEY, {}); renderAll(); }
+function toggleFold(dateStr) { const m = readMap(OPEN_KEY); m[dateStr] = !m[dateStr]; writeMap(OPEN_KEY, m); renderAll(); }
+function collapseAllFolds() { writeMap(OPEN_KEY, {}); renderAll(); }
 
 function showTab(id, btn) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
@@ -913,64 +560,37 @@ function showTab(id, btn) {
 }
 
 function getRealDateStr(now = new Date()) {
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
 function computeDynamicPlan(statusMap) {
-  const weekSignals = {};
+  const sigs = {};
   baseSchedule.forEach(d => {
     const st = statusMap[d.date];
     if (!st) return;
-    const nextWk = d.wk + 1;
-    if (!weekSignals[nextWk]) weekSignals[nextWk] = { skipUn: 0, skipMed: 0, failCount: 0, okCount: 0, notes: [] };
-    if (st === "skipped") {
-      if (d.imp === "UNSKIPPABLE") {
-        weekSignals[nextWk].skipUn++;
-        weekSignals[nextWk].notes.push(`Keep long-run stimulus (missed ${d.label} UNSKIPPABLE)`);
-      } else if (d.imp === "MEDIUM") {
-        weekSignals[nextWk].skipMed++;
-        weekSignals[nextWk].notes.push(`Add +8% easy/midweek top-up (missed ${d.label} MEDIUM)`);
-      }
-    } else if (st === "failed") {
-      weekSignals[nextWk].failCount++;
-      weekSignals[nextWk].notes.push(`Trim quality ~15% + add 10-15g/hr CHO (failed ${d.label})`);
-    } else if (st === "succeeded") {
-      weekSignals[nextWk].okCount++;
-    }
+    const nw = d.wk + 1;
+    if (!sigs[nw]) sigs[nw] = { skipUn: 0, skipMed: 0, failCount: 0, notes: [] };
+    if (st === "skipped" && d.imp === "UNSKIPPABLE") { sigs[nw].skipUn++; sigs[nw].notes.push(`Keep long stimulus (${d.label})`); }
+    else if (st === "skipped" && d.imp === "MEDIUM") { sigs[nw].skipMed++; sigs[nw].notes.push(`+8% easy top-up (${d.label})`); }
+    else if (st === "failed") { sigs[nw].failCount++; sigs[nw].notes.push(`-15% quality, +10-15g/hr CHO (${d.label})`); }
   });
-
   return baseSchedule.map(d => {
-    const sig = weekSignals[d.wk];
-    let adjMi = d.mi;
-    let adjDur = d.durMin;
-    let adjFuel = d.fuel;
-    let adjNote = "";
-    let adjLevel = "";
-
+    const sig = sigs[d.wk];
+    let adjMi = d.mi, adjDur = d.durMin, adjFuel = d.fuel, adjNote = "", adjLevel = "";
     if (sig && d.mi > 0 && !d.isRace) {
       if (sig.failCount > 0) {
         adjLevel = "alert";
-        if (d.imp === "UNSKIPPABLE" || d.imp === "MEDIUM") {
-          adjMi = +(d.mi * 0.85).toFixed(2);
-          adjDur = Math.round(d.durMin * 0.85);
-        }
+        if (d.imp === "UNSKIPPABLE" || d.imp === "MEDIUM") { adjMi = +(d.mi * 0.85).toFixed(2); adjDur = Math.round(d.durMin * 0.85); }
         adjFuel = `${d.fuel} · +10-15g/hr CHO`;
-        adjNote = `Dynamic Wk ${d.wk} adjustment: ${sig.notes[0]}`;
+        adjNote = `Wk ${d.wk}: ${sig.notes[0]}`;
       } else if (sig.skipUn > 0) {
         adjLevel = "alert";
-        if (d.imp === "MEDIUM") {
-          adjMi = +(d.mi * 0.9).toFixed(2);
-          adjDur = Math.round(d.durMin * 0.9);
-        }
-        adjNote = `Dynamic Wk ${d.wk} adjustment: ${sig.notes[0]}`;
+        if (d.imp === "MEDIUM") { adjMi = +(d.mi * 0.9).toFixed(2); adjDur = Math.round(d.durMin * 0.9); }
+        adjNote = `Wk ${d.wk}: ${sig.notes[0]}`;
       } else if (sig.skipMed > 0 && d.imp === "LOW") {
         adjLevel = "warn";
-        adjMi = +(d.mi * 1.08).toFixed(2);
-        adjDur = Math.round(d.durMin * 1.08);
-        adjNote = `Dynamic Wk ${d.wk} adjustment: ${sig.notes[0]}`;
+        adjMi = +(d.mi * 1.08).toFixed(2); adjDur = Math.round(d.durMin * 1.08);
+        adjNote = `Wk ${d.wk}: ${sig.notes[0]}`;
       }
     }
     return { ...d, adjMi, adjDur, adjFuel, adjNote, adjLevel };
@@ -978,52 +598,30 @@ function computeDynamicPlan(statusMap) {
 }
 
 function renderEngineSummary(plan, statusMap) {
-  let score = 100;
-  let counts = { succeeded: 0, failed: 0, skipped: 0 };
+  let score = 100, c = { succeeded: 0, failed: 0, skipped: 0 };
   const logs = [];
-
   plan.forEach(d => {
     const st = statusMap[d.date];
     if (!st) return;
-    counts[st]++;
+    c[st]++;
     const m = IMP_META[d.imp];
-    if (st === "skipped") {
-      score -= m.skipPen;
-      logs.push(`<li><span class="st-pill st-skipped">SKIPPED</span> <span class="imp-code ${m.cls}">${m.code}</span> <strong>${d.label}</strong>: ${d.imp === "UNSKIPPABLE" ? "Preserves long-run stimulus next week; caps midweek ramp." : d.imp === "MEDIUM" ? "Triggers +8% easy top-up next week if not deload." : "Low impact."}</li>`);
-    } else if (st === "failed") {
-      score -= m.failPen;
-      logs.push(`<li><span class="st-pill st-failed">FAILED</span> <strong>${d.label}</strong>: Trims next-week quality volume ~15% and raises CHO target +10-15g/hr.</li>`);
-    } else if (st === "succeeded") {
-      score += m.okBonus;
-    }
+    if (st === "skipped") { score -= m.skipPen; logs.push(`<li><span class="st-pill st-skipped">SKIP</span> <strong>${d.label}</strong> (${m.code})</li>`); }
+    else if (st === "failed") { score -= m.failPen; logs.push(`<li><span class="st-pill st-failed">FAIL</span> <strong>${d.label}</strong>: -15% quality, +10-15g/hr CHO next wk</li>`); }
+    else score += m.okBonus;
   });
-
   score = Math.max(40, Math.min(100, score));
-  let cls = "";
-  if (score < 75) cls = "alert";
-  else if (score < 95) cls = "warn";
-
-  return `
-    <div class="engine-top">
-      <div class="engine-title">Dynamic Plan Engine · OK ${counts.succeeded} · Fail ${counts.failed} · Skip ${counts.skipped}</div>
-      <span class="score-pill ${cls}">Readiness ${score}/100</span>
-    </div>
-    ${logs.length ? `<ul class="adj-list">${logs.join("")}</ul>` : `<div style="font-size:0.78rem;color:var(--muted);">Log Succeeded, Failed, or Skipped on any workout to recalculate next week automatically.</div>`}
-  `;
+  const cls = score < 75 ? "alert" : (score < 95 ? "warn" : "");
+  return `<div class="engine-top"><div class="engine-title">OK ${c.succeeded} · Fail ${c.failed} · Skip ${c.skipped}</div><span class="score-pill ${cls}">Readiness ${score}/100</span></div>${logs.length ? `<ul class="adj-list">${logs.join("")}</ul>` : ""}`;
 }
 
 function formatTimingBanner(d) {
-  const sunsetMin = getFWSunsetMinutes(d.date);
-  const sunsetClock = fmtClock(sunsetMin);
-  if (d.isRace) return `RACE DAY 50K · Target 4:21:30 · FW Sunset: ${sunsetClock} CST`;
-  if (d.adjMi > 0) {
-    const startClock = fmtClock(sunsetMin - d.adjDur);
-    return `START ${startClock} CST -> FINISH SUNSET ${sunsetClock} CST (${d.adjDur} min)`;
-  }
-  return `NO RUN · FW Sunset: ${sunsetClock} CST`;
+  const sun = getFWSunsetMinutes(d.date), sunStr = fmtClock(sun);
+  if (d.isRace) return `50K START · Sunset ${sunStr} CST`;
+  if (d.adjMi > 0) return `START ${fmtClock(sun - d.adjDur)} CST -> SUNSET ${sunStr} CST (${d.adjDur}m)`;
+  return `NO RUN · Sunset ${sunStr} CST`;
 }
 
-function renderStatusControls(d, st) {
+function renderExpandedBody(d, st) {
   return `
     <div class="status-btns">
       <button type="button" class="st-btn ${st === "succeeded" ? "active-succeeded" : ""}" onclick="setStatus('${d.date}','succeeded')">Succeeded</button>
@@ -1031,133 +629,54 @@ function renderStatusControls(d, st) {
       <button type="button" class="st-btn ${st === "skipped" ? "active-skipped" : ""}" onclick="setStatus('${d.date}','skipped')">Skipped</button>
     </div>
     ${d.adjNote ? `<div class="adj-banner ${d.adjLevel}">${d.adjNote}</div>` : ""}
-  `;
-}
-
-function renderExpandedBody(d, st) {
-  return `
-    ${renderStatusControls(d, st)}
     <div class="sunset-line">${formatTimingBanner(d)}</div>
     <div class="metrics-2">
-      <div class="m-box">
-        <div class="m-lbl">Distance / Duration</div>
-        <div class="m-val c-blue">${d.adjMi > 0 ? `${d.adjMi.toFixed(2)} mi (${(d.adjMi * 1.609344).toFixed(2)} km) · ${d.adjDur} min` : "0 mi (Rest)"}</div>
-      </div>
-      <div class="m-box">
-        <div class="m-lbl">Pace / RPE / Vert</div>
-        <div class="m-val c-green">${d.pace} · RPE ${d.rpe} · ${d.vert}</div>
-      </div>
+      <div class="m-box"><div class="m-lbl">Distance / Time</div><div class="m-val c-blue">${d.adjMi > 0 ? `${d.adjMi.toFixed(2)} mi (${(d.adjMi * 1.609344).toFixed(2)} km) · ${d.adjDur}m` : "0 mi"}</div></div>
+      <div class="m-box"><div class="m-lbl">Pace / RPE / Vert</div><div class="m-val c-green">${d.pace} · RPE ${d.rpe} · ${d.vert}</div></div>
     </div>
     <ul class="detail-list">
-      <li><strong>Fuel / Fluids:</strong> ${d.adjFuel}</li>
-      <li><strong>Strength / Mobility:</strong> ${d.str}</li>
-      <li><strong>Daily Nutrition:</strong> ${d.nut}</li>
+      <li><strong>Fuel:</strong> ${d.adjFuel}</li>
+      <li><strong>Strength:</strong> ${d.str}</li>
+      <li><strong>Macros:</strong> ${d.nut}</li>
     </ul>
   `;
 }
 
 function renderFoldRow(d, realTodayStr, statusMap, openMap) {
-  const st = statusMap[d.date] || "";
-  const isOpen = !!openMap[d.date];
-  const isToday = d.date === realTodayStr;
-  const meta = IMP_META[d.imp];
-  return `
-    <div class="fold-item ${isOpen ? "open" : ""} ${st ? `st-${st}` : ""}">
-      <button class="fold-trigger" type="button" onclick="toggleFold('${d.date}')">
-        <span class="fold-main">
-          <span class="fold-top">
-            <span class="imp-code ${meta.cls}">${meta.code}</span>
-            <span>${d.label}</span>
-            ${isToday ? '<span class="pill-today">Today</span>' : ""}
-            ${st ? `<span class="st-pill st-${st}">${st.toUpperCase()}</span>` : ""}
-          </span>
-          <span class="fold-brief">${d.brief}${d.adjNote ? " · Adjusted" : ""}</span>
-        </span>
-        <span class="fold-sign">${isOpen ? "-" : "+"}</span>
-      </button>
-      <div class="fold-body">${renderExpandedBody(d, st)}</div>
-    </div>
-  `;
+  const st = statusMap[d.date] || "", isOpen = !!openMap[d.date], isToday = d.date === realTodayStr, meta = IMP_META[d.imp];
+  return `<div class="fold-item ${isOpen ? "open" : ""} ${st ? `st-${st}` : ""}"><button class="fold-trigger" type="button" onclick="toggleFold('${d.date}')"><span class="fold-main"><span class="fold-top"><span class="imp-code ${meta.cls}">${meta.code}</span><span>${d.label}</span>${isToday ? '<span class="pill-today">Today</span>' : ""}${st ? `<span class="st-pill st-${st}">${st.toUpperCase()}</span>` : ""}</span><span class="fold-brief">${d.brief}${d.adjNote ? " · Adj" : ""}</span></span><span class="fold-sign">${isOpen ? "-" : "+"}</span></button><div class="fold-body">${renderExpandedBody(d, st)}</div></div>`;
 }
 
 function renderCalendar(plan, realTodayStr, statusMap) {
-  const y = calMonth.getFullYear();
-  const m = calMonth.getMonth();
-  document.getElementById("calMonthTitle").textContent =
-    calMonth.toLocaleString("en-US", { month: "long", year: "numeric" });
-
-  const firstDow = new Date(y, m, 1).getDay();
-  const daysInMonth = new Date(y, m + 1, 0).getDate();
-  const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  document.getElementById("calMonthTitle").textContent = calMonth.toLocaleString("en-US", { month: "long", year: "numeric" });
+  const firstDow = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m + 1, 0).getDate();
   const mapByDate = Object.fromEntries(plan.map(d => [d.date, d]));
-
-  let html = dows.map(x => `<div class="cal-dow">${x}</div>`).join("");
+  let html = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x => `<div class="cal-dow">${x}</div>`).join("");
   for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
-
   for (let day = 1; day <= daysInMonth; day++) {
     const ds = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    const item = mapByDate[ds];
-    const st = statusMap[ds] || "";
-    const isToday = ds === realTodayStr;
-    if (!item) {
-      html += `<div class="cal-cell empty"><div class="cal-num" style="color:var(--muted)">${day}</div></div>`;
-      continue;
-    }
-    html += `
-      <div class="cal-cell ${isToday ? "today-cell" : ""} ${item.isRace ? "race-cell" : ""} ${st ? `st-${st}` : ""}" onclick="selectedCalDate='${ds}';renderAll();">
-        <div class="cal-num">
-          <span>${day}</span>
-          <span class="cal-dot dot-${item.imp}"></span>
-        </div>
-        <div class="cal-desc">${item.shortCal}</div>
-      </div>
-    `;
+    const item = mapByDate[ds], st = statusMap[ds] || "";
+    if (!item) { html += `<div class="cal-cell empty"><div class="cal-num" style="color:var(--muted)">${day}</div></div>`; continue; }
+    html += `<div class="cal-cell ${ds === realTodayStr ? "today-cell" : ""} ${item.isRace ? "race-cell" : ""} ${st ? `st-${st}` : ""}" onclick="selectedCalDate='${ds}';renderAll();"><div class="cal-num"><span>${day}</span><span class="cal-dot dot-${item.imp}"></span></div><div class="cal-desc">${item.shortCal}</div></div>`;
   }
   document.getElementById("calGrid").innerHTML = html;
-
-  const sel = mapByDate[selectedCalDate] || plan[0];
-  const selSt = statusMap[sel.date] || "";
-  const meta = IMP_META[sel.imp];
-  document.getElementById("calDetail").innerHTML = `
-    <div class="day-head">
-      <div class="day-date">${sel.label}</div>
-      <span class="imp-code ${meta.cls}">${meta.code} · ${sel.phase}</span>
-    </div>
-    ${renderExpandedBody(sel, selSt)}
-  `;
+  const sel = mapByDate[selectedCalDate] || plan[0], meta = IMP_META[sel.imp];
+  document.getElementById("calDetail").innerHTML = `<div class="day-head"><div class="day-date">${sel.label}</div><span class="imp-code ${meta.cls}">${meta.code} · ${sel.phase}</span></div>${renderExpandedBody(sel, statusMap[sel.date] || "")}`;
 }
 
-function changeMonth(delta) {
-  calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + delta, 1);
-  renderAll();
-}
+function changeMonth(delta) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + delta, 1); renderAll(); }
 
 function renderRaceSplits(mode, btn) {
-  if (btn) {
-    document.querySelectorAll("#raceFilters button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  }
-  const filtered = raceSplits.filter(r => {
-    if (mode === "fuel") return r.isFuel;
-    if (mode === "late") return r.isLate;
-    return true;
-  });
-  document.getElementById("raceBody").innerHTML = filtered.map(r => {
-    const cls = r.isEnd ? "race-end" : (r.isFuel ? "gel-row" : "");
-    return `<tr class="${cls}"><td><strong>${r.miLabel}</strong><br><span style="color:var(--muted)">${r.kmLabel}</span></td><td><strong style="color:var(--green)">${r.paceStr}</strong></td><td><strong>${r.cumStr}</strong></td><td>${r.action}</td></tr>`;
-  }).join("");
+  if (btn) { document.querySelectorAll("#raceFilters button").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+  const filtered = raceSplits.filter(r => mode === "fuel" ? r.isFuel : (mode === "late" ? r.isLate : true));
+  document.getElementById("raceBody").innerHTML = filtered.map(r => `<tr class="${r.isEnd ? "race-end" : (r.isFuel ? "gel-row" : "")}"><td><strong>${r.miLabel}</strong><br><span style="color:var(--muted)">${r.kmLabel}</span></td><td><strong style="color:var(--green)">${r.paceStr}</strong></td><td><strong>${r.cumStr}</strong></td><td>${r.action}</td></tr>`).join("");
 }
 
 function renderAll() {
-  const now = new Date();
-  const realTodayStr = getRealDateStr(now);
-  const statusMap = readMap(STATUS_KEY);
-  const openMap = readMap(OPEN_KEY);
+  const now = new Date(), realTodayStr = getRealDateStr(now), statusMap = readMap(STATUS_KEY), openMap = readMap(OPEN_KEY);
   const plan = computeDynamicPlan(statusMap);
-
-  document.getElementById("liveClock").textContent =
-    `${realTodayStr} · ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
-
+  document.getElementById("liveClock").textContent = `${realTodayStr} · ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
   const engHtml = renderEngineSummary(plan, statusMap);
   document.getElementById("engineToday").innerHTML = engHtml;
   document.getElementById("engineFull").innerHTML = engHtml;
@@ -1169,37 +688,17 @@ function renderAll() {
   let todayHtml = "";
   if (todayItem) {
     const meta = IMP_META[todayItem.imp];
-    const st = statusMap[todayItem.date] || "";
-    todayHtml += `
-      <div class="section-lbl">Today</div>
-      <div class="today-hero">
-        <div class="day-head">
-          <div class="day-date">${todayItem.label}<span class="pill-today">Today</span></div>
-          <span class="imp-code ${meta.cls}">${meta.code} · ${todayItem.phase}</span>
-        </div>
-        ${renderExpandedBody(todayItem, st)}
-      </div>
-    `;
+    todayHtml += `<div class="section-lbl">Today</div><div class="today-hero"><div class="day-head"><div class="day-date">${todayItem.label}<span class="pill-today">Today</span></div><span class="imp-code ${meta.cls}">${meta.code} · ${todayItem.phase}</span></div>${renderExpandedBody(todayItem, statusMap[todayItem.date] || "")}</div>`;
   }
-  todayHtml += `<div class="section-lbl">Next 7 Upcoming Days</div>`;
-  todayHtml += next7.length
-    ? next7.map(d => renderFoldRow(d, realTodayStr, statusMap, openMap)).join("")
-    : `<div class="adj-banner">Plan complete through Mar 1, 2027.</div>`;
+  todayHtml += `<div class="section-lbl">Next 7 Days</div>` + (next7.length ? next7.map(d => renderFoldRow(d, realTodayStr, statusMap, openMap)).join("") : `<div class="adj-banner">Complete.</div>`);
   document.getElementById("todayAndNext7View").innerHTML = todayHtml;
-
-  document.getElementById("fullScheduleView").innerHTML =
-    plan.map(d => renderFoldRow(d, realTodayStr, statusMap, openMap)).join("");
-
+  document.getElementById("fullScheduleView").innerHTML = plan.map(d => renderFoldRow(d, realTodayStr, statusMap, openMap)).join("");
   renderCalendar(plan, realTodayStr, statusMap);
 }
 
 function scheduleMidnightRollover() {
-  const now = new Date();
-  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
-  setTimeout(() => {
-    renderAll();
-    scheduleMidnightRollover();
-  }, Math.max(1000, nextMidnight.getTime() - now.getTime()));
+  const now = new Date(), nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+  setTimeout(() => { renderAll(); scheduleMidnightRollover(); }, Math.max(1000, nextMidnight.getTime() - now.getTime()));
 }
 
 renderAll();
